@@ -3,8 +3,8 @@
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
-
-use app\controllers\CategorieControlleur;
+use app\controllers\HomeControlleur;
+use app\controllers\CommandeControlleur;
 
 /** 
  * @var Router $router 
@@ -14,7 +14,8 @@ use app\controllers\CategorieControlleur;
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$categorieControlleur = new CategorieControlleur($app);
-	$router->get('/', [$categorieControlleur, 'getCategories']);
+	$router->get('/', [HomeControlleur::class, 'index']);
+	$router->get('/commande', [CommandeControlleur::class, 'create']);
+	$router->post('/commande', [CommandeControlleur::class, 'create']);
 	
-}, [ SecurityHeadersMiddleware::class ]);
+}, );

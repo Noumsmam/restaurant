@@ -1,0 +1,94 @@
+<?php
+    namespace app\models;
+    use Flight;
+
+    class CommandeModel{
+        private $db;
+
+         public function __construct(){
+            $this->db = Flight::db();
+        }
+
+        public function getAllCommande(){
+            $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande FROM commande JOIN status_commande  ON commande.id_status = status_commande.id ORDER BY commande.date_commande DESC";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute();
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
+
+        public function createCommande(int $idTable, array $lignes): int {
+            if ($lignes === []) {
+                throw new \InvalidArgumentException('Une commande doit contenir au moins un plat.');
+            }
+
+            foreach ($lignes as $ligne) {
+                if (
+                    !isset($ligne['id_plat'], $ligne['quantite'])
+                    || !is_int($ligne['id_plat'])
+                    || !is_int($ligne['quantite'])
+                    || $ligne['id_plat'] < 1
+                    || $ligne['quantite'] < 1
+                ) {
+                    throw new \InvalidArgumentException('Les plats et quantités de la commande sont invalides.');
+                }
+            }
+
+            $this->db->beginTransaction();
+
+            try {
+                $statusQuery = "INSERT INTO status_commande (libelle)
+                                SELECT 'En attente'
+                                WHERE NOT EXISTS (
+                                    SELECT 1 FROM status_commande WHERE libelle = 'En attente'
+                                )";
+                $this->db->exec($statusQuery);
+
+                $statusStmt = $this->db->prepare(
+                    "SELECT id FROM status_commande WHERE libelle = 'En attente' LIMIT 1"
+                );
+                $statusStmt->execute();
+                $idStatus = $statusStmt->fetchColumn();
+
+                $commandeStmt = $this->db->prepare(
+                    "INSERT INTO commande (id_table, id_status, date_commande)
+                     VALUES (:table, :status, datetime('now', 'localtime'))"
+                );
+                $commandeStmt->bindValue(':table', $idTable, \PDO::PARAM_INT);
+                $commandeStmt->bindValue(':status', (int) $idStatus, \PDO::PARAM_INT);
+                $commandeStmt->execute();
+                $idCommande = (int) $this->db->lastInsertId();
+
+                $platStmt = $this->db->prepare("SELECT prix FROM plats WHERE id = :id");
+                $ligneStmt = $this->db->prepare(
+                    "INSERT INTO ligne_commande (id_commande, id_plat, quantite, prix_unitaire)
+                     VALUES (:commande, :plat, :quantite, :prix)"
+                );
+
+                foreach ($lignes as $ligne) {
+                    $platStmt->bindValue(':id', $ligne['id_plat'], \PDO::PARAM_INT);
+                    $platStmt->execute();
+                    $prix = $platStmt->fetchColumn();
+
+                    if ($prix === false) {
+                        throw new \InvalidArgumentException('Un des plats sélectionnés est introuvable.');
+                    }
+
+                    $ligneStmt->bindValue(':commande', $idCommande, \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':plat', $ligne['id_plat'], \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':quantite', $ligne['quantite'], \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':prix', $prix);
+                    $ligneStmt->execute();
+                }
+
+                $this->db->commit();
+                return $idCommande;
+            } catch (\Throwable $exception) {
+                if ($this->db->inTransaction()) {
+                    $this->db->rollBack();
+                }
+
+                throw $exception;
+            }
+        }
+    }
+?>
