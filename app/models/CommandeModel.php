@@ -119,5 +119,32 @@
                 'lignes' => $lignes,
             ];
         }
+
+        public function deleteCommande(int $idCommande): bool {
+            $this->db->beginTransaction();
+
+            try {
+                $deleteLignesStmt = $this->db->prepare(
+                    "DELETE FROM ligne_commande WHERE id_commande = :id"
+                );
+                $deleteLignesStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $deleteLignesStmt->execute();
+
+                $deleteCommandeStmt = $this->db->prepare(
+                    "DELETE FROM commande WHERE id = :id"
+                );
+                $deleteCommandeStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $deleteCommandeStmt->execute();
+
+                $this->db->commit();
+                return true;
+            } catch (\Throwable $exception) {
+                if ($this->db->inTransaction()) {
+                    $this->db->rollBack();
+                }
+
+                throw $exception;
+            }
+        }
     }
 ?>

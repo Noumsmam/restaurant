@@ -87,4 +87,10 @@ class CommandeControlleur {
         $details = $commandeModel->getCommandeById($idCommande);
         Flight::render('commandeDetails', ['details' => $details]);
     }
+
+    public function supprimerCommande(int $idCommande): void {
+        $commandeModel = new CommandeModel();
+        $commandeModel->deleteCommande($idCommande);
+        Flight::redirect('/home');
+    }
 }

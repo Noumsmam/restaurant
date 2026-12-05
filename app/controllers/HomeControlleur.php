@@ -17,6 +17,7 @@ class HomeControlleur {
 	public function index() {
         $commandeModel = new CommandeModel();
         $liste = $commandeModel->getAllCommande();
-        Flight::render('home',['listeCommande' => $liste]);
+		$user = $_SESSION['user'];
+        Flight::render('home',['listeCommande' => $liste, 'user' => $user]);
     }
 }

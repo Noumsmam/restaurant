@@ -155,5 +155,5 @@ INSERT INTO resto_table (libelle) VALUES
 INSERT INTO role (libelle) VALUES ('Admin');
 INSERT INTO role (libelle) VALUES ('Client');
 
---mot de passe pour l'utilisateur admin est "admin" (haché avec bcrypt)
+--le mot de passe est "password"
 INSERT INTO utilisateur (nom, prenom, email, mot_de_passe, id_role) VALUES ('Admin', 'User', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1);

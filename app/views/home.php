@@ -51,7 +51,12 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                                     <td><span class="status-badge"><?= $escape($row['libelle']) ?></span></td>
                                     <td><?= $escape($row['date_commande']) ?></td>
                                     <td>
-                                        <a class="action-link" href="/payer?id=<?= $escape($row['id']) ?>">Payer</a>
+                                        <?php if ($user['id_role'] === 1){ ?>
+                                            <a class="action-link" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>
+                                        <?php } ?>
+                                        <?php if ($user['id_role'] === 2){ ?>
+                                            <a class="action-link" href="/payer?id=<?= $escape($row['id']) ?>">Payer</a>
+                                        <?php } ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
