@@ -1,5 +1,12 @@
 <?php
 $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+$categoriesFiltre = [];
+foreach ($plats as $plat) {
+    $categoriesFiltre[$plat['id_categorie']] = !empty($plat['categorie_mere'])
+        ?  $plat['categorie']
+        : $plat['categorie'];
+}
+asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -76,13 +83,29 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
             <div class="section-heading">
                 <div>
                     <h2>Plats enregistrés</h2>
-                    <p><?= count($plats) ?> plat<?= count($plats) === 1 ? '' : 's' ?></p>
+                    <p id="result-count"><?= count($plats) ?> plat<?= count($plats) === 1 ? '' : 's' ?></p>
                 </div>
             </div>
 
             <?php if ($plats === []): ?>
                 <p class="empty-state">Aucun plat n’est enregistré pour le moment.</p>
             <?php else: ?>
+                <section class="panel order-settings" aria-label="Recherche et filtres des plats">
+                    <div class="field">
+                        <label for="recherche-plat">Rechercher un plat</label>
+                        <input type="search" id="recherche-plat" placeholder="Nom du plat ou catégorie">
+                    </div>
+                    <div class="field">
+                        <label for="categorie-plat">Filtrer par catégorie</label>
+                        <select id="categorie-plat">
+                            <option value="">Toutes les catégories</option>
+                            <?php foreach ($categoriesFiltre as $idCategorie => $libelleCategorie): ?>
+                                <option value="<?= $escape($idCategorie) ?>"><?= $escape($libelleCategorie) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </section>
+
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -93,14 +116,15 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                                 <th scope="col">Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="plats-list">
                             <?php foreach ($plats as $plat): ?>
                                 <?php
                                 $categorie = !empty($plat['categorie_mere'])
-                                    ? $plat['categorie_mere'] . ' / ' . $plat['categorie']
+                                    ?  $plat['categorie']
                                     : $plat['categorie'];
                                 ?>
-                                <tr>
+                                <tr data-category="<?= $escape($plat['id_categorie']) ?>"
+                                    data-search="<?= $escape($plat['libelle'] . ' ' . $categorie) ?>">
                                     <th scope="row"><?= $escape($plat['libelle']) ?></th>
                                     <td><?= $escape($categorie) ?></td>
                                     <td><?= number_format((float) $plat['prix'], 0, ',', ' ') ?> Ar</td>
@@ -117,9 +141,12 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                             <?php endforeach; ?>
                         </tbody>
                     </table>
+                    <p class="empty-state" id="empty-state" hidden>Aucun plat ne correspond à votre recherche.</p>
                 </div>
+                <nav class="pagination" id="plats-pagination" aria-label="Pagination des plats"></nav>
             <?php endif; ?>
         </section>
     </main>
+    <script src="/js/plats.js" defer></script>
 </body>
 </html>
