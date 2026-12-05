@@ -19,7 +19,8 @@ class AuthMiddleware {
         }
 
         if (!empty($this->roles) && !in_array($_SESSION['user']['id_role'], $this->roles)) {
-            $this->app->halt(403, 'Accès refusé');
+            $page = $this->app->view()->fetch('erreurs/permission');
+            $this->app->halt(403, $page);
         }
     }
 }

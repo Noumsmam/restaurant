@@ -42,5 +42,4 @@ $router->group('', function(Router $router) use ($app) {
 		Flight::response()->status(404);
 		Flight::render('erreurs/notFound');
 	});
-		
 }, );
