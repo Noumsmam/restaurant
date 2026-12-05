@@ -1,0 +1,81 @@
+/* Menu page styles */
+.menu-page {
+    min-height: calc(100vh - 70px);
+    padding: 90px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #f7fafc 0%, #ffffff 60%);
+}
+
+.menu-grid {
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.menu-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: #222;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+    transition: transform .20s ease, box-shadow .20s ease;
+    border: 1px solid rgba(16,24,40,0.03);
+}
+
+.menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(16,24,40,0.12);
+}
+
+.menu-card .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#f0f0f3,#ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #111;
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.menu-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: -0.2px;
+}
+
+.menu-card p {
+    margin: 4px 0 0;
+    color: #556;
+    font-size: 0.92rem;
+    line-height: 1.2;
+}
+
+/* centered helper */
+.menu-header {
+    text-align: center;
+    margin-bottom: 18px;
+    color: #222;
+}
+.menu-header h1 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+.menu-header p { color: #667; margin: 0; }
+
+/* responsive tweaks */
+@media (max-width: 480px) {
+    .menu-page { padding: 60px 12px; }
+    .menu-card { padding: 14px; gap: 12px; }
+    .menu-card .icon { width: 48px; height: 48px; font-size: 18px; }
+}
