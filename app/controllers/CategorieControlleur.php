@@ -17,6 +17,6 @@ class CategorieControlleur {
 	public function getCategories() {
         $categorieModel = new CategorieModel();
         $categories = $categorieModel->getAllCategories();
-        Flight::render('categorie', ['liste'=>$categories]);
+        Flight::render('categorie', ['liste'=>$categories, 'user'=>$_SESSION['user']]);
     }
 }

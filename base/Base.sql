@@ -1,5 +1,20 @@
 PRAGMA foreign_keys = ON;
 
+CREATE TABLE role (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL
+);
+
+CREATE TABLE utilisateur (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    prenom TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    mot_de_passe TEXT NOT NULL,
+    id_role INTEGER NOT NULL,
+    FOREIGN KEY (id_role) REFERENCES role(id)
+);
+
 CREATE TABLE categorie (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     libelle TEXT NOT NULL
@@ -45,3 +60,9 @@ CREATE TABLE ligne_commande (
 INSERT INTO categorie (libelle) VALUES ('Entrées');
 INSERT INTO categorie (libelle) VALUES ('Plats principaux');
 INSERT INTO categorie (libelle) VALUES ('Desserts');
+
+INSERT INTO role (libelle) VALUES ('Admin');
+INSERT INTO role (libelle) VALUES ('Client');
+
+--mot de passe pour l'utilisateur admin est "admin" (haché avec bcrypt)
+INSERT INTO utilisateur (nom, prenom, email, mot_de_passe, id_role) VALUES ('Admin', 'User', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1);
