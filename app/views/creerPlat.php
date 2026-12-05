@@ -18,7 +18,7 @@ $prix = $prix ?? '';
     <main class="page">
         <header class="page-header">
             <div>
-                <a class="back-link" href="/plats">← Retour aux plats</a>
+                <a class="back-link" href="/plat">← Retour aux plats</a>
                 <h1>Ajouter un plat</h1>
                 <p>Renseignez les informations du nouveau plat.</p>
             </div>
@@ -74,7 +74,7 @@ $prix = $prix ?? '';
             </section>
 
             <footer class="order-footer">
-                <a class="back-link" href="/plats">Annuler</a>
+                <a class="back-link" href="/plat">Annuler</a>
                 <button type="submit">Enregistrer le plat</button>
             </footer>
         </form>
