@@ -9,5 +9,7 @@
     <?php foreach ($liste as $categorie): ?>
         <p><?php echo $categorie['libelle']; ?></p>
     <?php endforeach; ?>
+    <?= $user['nom'] ?> <?= $user['prenom'] ?>
+    <a href="/logout">Se deconnecter</a>
 </body>
 </html>
