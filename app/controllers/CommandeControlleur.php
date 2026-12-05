@@ -81,4 +81,10 @@ class CommandeControlleur {
             'success' => ($_GET['success'] ?? '') === '1',
         ]);
     }
+
+    public function getCommandeDetails(int $idCommande) {
+        $commandeModel = new CommandeModel();
+        $details = $commandeModel->getCommandeById($idCommande);
+        Flight::render('commandeDetails', ['details' => $details]);
+    }
 }

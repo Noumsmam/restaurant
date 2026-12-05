@@ -90,5 +90,34 @@
                 throw $exception;
             }
         }
+
+        public function getCommandeById(int $idCommande): ?array {
+            $query = "SELECT commande.id, id_table, status_commande.libelle AS statut, date_commande
+                      FROM commande
+                      JOIN status_commande ON commande.id_status = status_commande.id
+                      WHERE commande.id = :id";
+            $stmt = $this->db->prepare($query);
+            $stmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+            $stmt->execute();
+            $commande = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+            if (!$commande) {
+                return null;
+            }
+
+            $ligneQuery = "SELECT plats.libelle AS plat, ligne_commande.quantite, ligne_commande.prix_unitaire
+                           FROM ligne_commande
+                           JOIN plats ON ligne_commande.id_plat = plats.id
+                           WHERE ligne_commande.id_commande = :id";
+            $ligneStmt = $this->db->prepare($ligneQuery);
+            $ligneStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+            $ligneStmt->execute();
+            $lignes = $ligneStmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            return [
+                'commande' => $commande,
+                'lignes' => $lignes,
+            ];
+        }
     }
 ?>

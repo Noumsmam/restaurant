@@ -46,7 +46,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                         <tbody>
                             <?php foreach ($listeCommande as $row): ?>
                                 <tr>
-                                    <th scope="row">#<?= $escape($row['id']) ?></th>
+                                    <th scope="row"><a href="/commande/<?= $row['id'] ?>"><?= $escape($row['id']) ?></a></th>
                                     <td>Table <?= $escape($row['id_table']) ?></td>
                                     <td><span class="status-badge"><?= $escape($row['libelle']) ?></span></td>
                                     <td><?= $escape($row['date_commande']) ?></td>

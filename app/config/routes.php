@@ -29,6 +29,7 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/home', [HomeControlleur::class, 'index']);
 		$router->get('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
+		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
     }, [$authMiddleware, 'before']);
 
 	$app->map('notFound', function () {
