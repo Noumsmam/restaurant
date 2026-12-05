@@ -1,9 +1,10 @@
 <?php
 
-use app\controllers\BeneficeControlleur;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
+
+use app\controllers\CategorieControlleur;
 
 /** 
  * @var Router $router 
@@ -13,10 +14,7 @@ use flight\net\Router;
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$router->get('/', function() use ($app) {
-		$app->render('menu');
-	});
-	$BenefController = new BeneficeControlleur($app);
-	$router->get('/benefice/@critere', [$BenefController, 'getBenef']);
+	$categorieControlleur = new CategorieControlleur($app);
+	$router->get('/', [$categorieControlleur, 'getCategories']);
 	
 }, [ SecurityHeadersMiddleware::class ]);

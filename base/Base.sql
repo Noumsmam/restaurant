@@ -2,9 +2,7 @@ PRAGMA foreign_keys = ON;
 
 CREATE TABLE categorie (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    libelle TEXT NOT NULL,
-    id_mere INTEGER,
-    FOREIGN KEY (id_mere) REFERENCES categorie(id)
+    libelle TEXT NOT NULL
 );
 
 CREATE TABLE plats (
@@ -43,3 +41,7 @@ CREATE TABLE ligne_commande (
     FOREIGN KEY (id_commande) REFERENCES commande(id),
     FOREIGN KEY (id_plat) REFERENCES plats(id)
 );
+
+INSERT INTO categorie (libelle) VALUES ('Entrées');
+INSERT INTO categorie (libelle) VALUES ('Plats principaux');
+INSERT INTO categorie (libelle) VALUES ('Desserts');

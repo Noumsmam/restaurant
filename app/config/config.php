@@ -73,7 +73,7 @@ return [
 			// 'password' => '',  // Database password (never commit real passwords)
 
 		// SQLite Example:
-		'file_path' => __DIR__ . $ds . '..' . $ds . 'livraison.db', // Path to SQLite file
+		'file_path' => __DIR__ . $ds . '..' . $ds . 'resto.db', // Path to SQLite file
 	],
 
 	// Google OAuth Credentials
