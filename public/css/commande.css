@@ -194,6 +194,39 @@ td .quantity {
     text-align: center;
 }
 
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.pagination:empty {
+    display: none;
+}
+
+.pagination button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+}
+
+.pagination button:hover:not(:disabled),
+.pagination button[aria-current="page"] {
+    border-color: #0f766e;
+    background: #0f766e;
+    color: #fff;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
 .order-footer {
     position: sticky;
     bottom: 0;

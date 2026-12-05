@@ -52,7 +52,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                         <?php foreach ($categories as $categorie): ?>
                             <?php
                             $categoryLabel = $categorie['categorie_mere']
-                                ? $categorie['categorie_mere'] . ' / ' . $categorie['libelle']
+                                ?  $categorie['libelle']
                                 : $categorie['libelle'];
                             ?>
                             <option value="<?= $escape($categorie['id']) ?>"><?= $escape($categoryLabel) ?></option>
@@ -84,7 +84,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                             <?php foreach ($plats as $plat): ?>
                                 <?php
                                 $categoryLabel = $plat['categorie_mere']
-                                    ? $plat['categorie_mere'] . ' / ' . $plat['categorie']
+                                    ? $plat['categorie']
                                     : $plat['categorie'];
                                 $quantity = $quantites[(int) $plat['id']] ?? 0;
                                 ?>
@@ -106,6 +106,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                     </table>
                     <p class="empty-state" id="empty-state" hidden>Aucun plat ne correspond à votre recherche.</p>
                 </div>
+                <nav class="pagination" id="pagination" aria-label="Pagination des plats"></nav>
             </section>
 
             <footer class="order-footer">
@@ -115,49 +116,6 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
         </form>
     </main>
 
-    <script>
-        const searchInput = document.getElementById('recherche');
-        const categoryInput = document.getElementById('categorie');
-        const rows = [...document.querySelectorAll('#plats-list tr')];
-        const quantityInputs = [...document.querySelectorAll('.quantity')];
-        const resultCount = document.getElementById('result-count');
-        const emptyState = document.getElementById('empty-state');
-        const grandTotal = document.getElementById('grand-total');
-        const formatPrice = amount => `${new Intl.NumberFormat('fr-FR').format(amount)} Ar`;
-        const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
-        function updateTotals() {
-            let total = 0;
-            for (const row of rows) {
-                const price = Number(row.querySelector('.price').textContent.replace(/[^\d]/g, ''));
-                const quantity = Math.max(0, Number(row.querySelector('.quantity').value) || 0);
-                const lineTotal = price * quantity;
-                total += lineTotal;
-                row.querySelector('.line-total').textContent = formatPrice(lineTotal);
-            }
-            grandTotal.textContent = formatPrice(total);
-        }
-
-        function filterPlats() {
-            const search = normalize(searchInput.value.trim());
-            const categoryId = categoryInput.value;
-            let visible = 0;
-
-            for (const row of rows) {
-                const matchesSearch = normalize(row.dataset.search).includes(search);
-                const matchesCategory = !categoryId || row.dataset.category === categoryId;
-                row.hidden = !(matchesSearch && matchesCategory);
-                if (!row.hidden) visible += 1;
-            }
-
-            resultCount.textContent = `${visible} plat${visible === 1 ? '' : 's'}`;
-            emptyState.hidden = visible > 0;
-        }
-
-        searchInput.addEventListener('input', filterPlats);
-        categoryInput.addEventListener('change', filterPlats);
-        quantityInputs.forEach(input => input.addEventListener('input', updateTotals));
-        updateTotals();
-    </script>
+    <script src="/js/commande.js" defer></script>
 </body>
 </html>

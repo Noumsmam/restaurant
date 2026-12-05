@@ -18,9 +18,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                 <h1>Gestion des commandes</h1>
                 <p>Consultez les commandes du restaurant et leur statut.</p>
             </div>
-            <?php if ($user['id_role'] === 2) { ?>
                 <a class="button-link" href="/commande">+ Créer une commande</a>
-            <?php } ?>
             <?php if ($user['id_role'] === 1) { ?>
                 <a class="button-link" href="/plat">Gérer les plats</a>
             <?php } ?>
