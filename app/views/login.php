@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f3ed">
+    <meta name="theme-color" content="#f5f7fa">
     <title>Connexion | Resto</title>
     <style>
         :root {
             color-scheme: light;
-            --ink: #29241f;
-            --muted: #827a71;
-            --accent: #bd603d;
-            --accent-dark: #98472d;
-            --line: #e8e2d9;
-            --paper: #fffefa;
+            --ink: #1f2937;
+            --muted: #64748b;
+            --accent: #0f766e;
+            --accent-dark: #115e59;
+            --line: #dbe3ea;
+            --paper: #ffffff;
         }
 
         * {
@@ -28,7 +28,7 @@
             place-items: center;
             padding: 32px 20px;
             color: var(--ink);
-            background: #f7f3ed;
+            background: #f5f7fa;
             font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
@@ -39,9 +39,9 @@
             grid-template-columns: 0.9fr 1.1fr;
             overflow: hidden;
             background: var(--paper);
-            border: 1px solid rgba(81, 60, 42, 0.08);
-            border-radius: 22px;
-            box-shadow: 0 28px 80px rgba(67, 47, 31, 0.12);
+            border: 1px solid rgba(31, 41, 55, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
         }
 
         .welcome-panel {
@@ -53,8 +53,8 @@
             overflow: hidden;
             color: #fffaf3;
             background:
-                radial-gradient(ellipse at 70% 72%, rgba(245, 180, 119, 0.25), transparent 40%),
-                linear-gradient(145deg, #432c25, #633c2d 55%, #8d5035);
+                radial-gradient(ellipse at 70% 72%, rgba(153, 246, 228, 0.2), transparent 40%),
+                linear-gradient(145deg, #134e4a, #0f766e 55%, #0d9488);
         }
 
         .brand {
@@ -64,7 +64,7 @@
             gap: 10px;
             width: fit-content;
             color: inherit;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: inherit;
             font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: -0.06em;
@@ -82,7 +82,7 @@
         }
 
         .brand-dot {
-            color: #f5b477;
+            color: #99f6e4;
         }
 
         .welcome-copy {
@@ -93,7 +93,7 @@
 
         .welcome-copy p {
             margin: 0 0 14px;
-            color: #f3b77f;
+            color: #99f6e4;
             font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 0.15em;
@@ -102,7 +102,7 @@
 
         .welcome-copy h1 {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: inherit;
             font-size: clamp(2.4rem, 4vw, 3.25rem);
             font-weight: 500;
             letter-spacing: -0.045em;
@@ -126,9 +126,9 @@
             bottom: 36px;
             width: 220px;
             aspect-ratio: 1;
-            border: 1px solid rgba(255, 244, 224, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 50%;
-            box-shadow: 0 0 0 12px rgba(255, 244, 224, 0.035);
+            box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.035);
         }
 
         .plate-art::before,
@@ -140,13 +140,13 @@
 
         .plate-art::before {
             inset: 24px;
-            border: 1px solid rgba(255, 244, 224, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.32);
         }
 
         .plate-art::after {
             inset: 48px;
-            background: radial-gradient(circle at 38% 36%, #edbd83, #b96642 68%, #81452f);
-            box-shadow: inset 0 0 18px rgba(74, 37, 24, 0.2);
+            background: radial-gradient(circle at 38% 36%, #99f6e4, #14b8a6 68%, #0f766e);
+            box-shadow: inset 0 0 18px rgba(15, 23, 42, 0.2);
         }
 
         .form-panel {
@@ -171,7 +171,7 @@
 
         .form-heading h2 {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: inherit;
             font-size: clamp(2rem, 3.5vw, 2.6rem);
             font-weight: 500;
             letter-spacing: -0.04em;
@@ -208,7 +208,7 @@
         }
 
         .form-field label {
-            color: #403831;
+            color: #334155;
             font-size: 0.82rem;
             font-weight: 650;
         }
@@ -228,12 +228,12 @@
         }
 
         .form-field input::placeholder {
-            color: #aaa198;
+            color: #94a3b8;
         }
 
         .form-field input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(189, 96, 61, 0.12);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
         }
 
         .submit-button {
@@ -256,12 +256,12 @@
 
         .submit-button:hover {
             background: var(--accent-dark);
-            box-shadow: 0 8px 18px rgba(152, 71, 45, 0.2);
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.2);
             transform: translateY(-1px);
         }
 
         .submit-button:focus-visible {
-            outline: 3px solid rgba(189, 96, 61, 0.3);
+            outline: 3px solid rgba(15, 118, 110, 0.3);
             outline-offset: 3px;
         }
 

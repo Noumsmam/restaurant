@@ -20,7 +20,7 @@ $router->group('', function(Router $router) use ($app) {
 
 	$categorieControlleur = new CategorieControlleur($app);
 	$utilisateurControlleur = new UtilisateurControlleur($app);
-	$authMiddleware = new AuthMiddleware($app, [1]);
+	$authMiddleware = new AuthMiddleware($app, []);
 
 	$router->get('/inscription', [$utilisateurControlleur, 'inscriptionPage']);
 	$router->post('/inscription', [$utilisateurControlleur, 'inscrire']);

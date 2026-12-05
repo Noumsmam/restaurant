@@ -13,9 +13,10 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
     <main class="page">
         <header class="page-header">
             <div>
-                <a class="back-link" href="/">← Retour aux commandes</a>
+                <a class="back-link" href="/home">← Retour aux commandes</a>
                 <h1>Creer une commande</h1>
             </div>
+            <a class="action-link" href="/logout">Se déconnecter</a>
         </header>
 
         <?php if ($success): ?>
