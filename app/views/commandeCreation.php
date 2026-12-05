@@ -7,16 +7,17 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Créer une commande</title>
+    <link rel="stylesheet" href="/css/topbar.css">
     <link rel="stylesheet" href="/css/commande.css">
 </head>
 <body>
+    <?php include __DIR__ . '/partials/topbar.php'; ?>
     <main class="page">
         <header class="page-header">
             <div>
                 <a class="back-link" href="/home">← Retour aux commandes</a>
                 <h1>Creer une commande</h1>
             </div>
-            <a class="action-link" href="/logout">Se déconnecter</a>
         </header>
 
         <?php if ($success): ?>
