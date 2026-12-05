@@ -67,7 +67,7 @@ class PdoQueryCaptureStatement extends PDOStatement {
 
 	public function bindParam($param, &$var, $type = PDO::PARAM_STR, $maxLength = 0, $driverOptions = null): bool
 	{
-		$result = parent::bindParam($param, $param, $type, $maxLength, $driverOptions);
+		$result = parent::bindParam($param, $var, $type, $maxLength, $driverOptions);
 		PdoQueryCapture::$query_data[$this->unique_value]['params'][$param] = $param;
 		return $result;
 	}

@@ -1,9 +1,13 @@
 <?php
 
-use app\controllers\BeneficeControlleur;
 use app\middlewares\SecurityHeadersMiddleware;
+use app\middlewares\AuthMiddleware;
 use flight\Engine;
 use flight\net\Router;
+use app\controllers\HomeControlleur;
+use app\controllers\CommandeControlleur;
+use app\controllers\UtilisateurControlleur;
+use app\controllers\PlatControlleur;
 
 /** 
  * @var Router $router 
@@ -13,10 +17,37 @@ use flight\net\Router;
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$router->get('/', function() use ($app) {
-		$app->render('menu');
-	});
-	$BenefController = new BeneficeControlleur($app);
-	$router->get('/benefice/@critere', [$BenefController, 'getBenef']);
+	$utilisateurControlleur = new UtilisateurControlleur($app);
+	$authMiddleware = new AuthMiddleware($app, []);
+	$adminMiddleware = new AuthMiddleware($app, [1]);
+
+	$router->get('/inscription', [$utilisateurControlleur, 'inscriptionPage']);
+	$router->post('/inscription', [$utilisateurControlleur, 'inscrire']);
+	$router->get('/', [$utilisateurControlleur, 'loginPage']);
+	$router->post('/login', [$utilisateurControlleur, 'login']);
 	
-}, [ SecurityHeadersMiddleware::class ]);
+	$router->group('', function (Router $router) use ($utilisateurControlleur) {
+		$router->get('/logout', [$utilisateurControlleur, 'logout']);
+		$router->get('/home', [HomeControlleur::class, 'index']);
+		$router->get('/commande', [CommandeControlleur::class, 'create']);
+		$router->post('/commande', [CommandeControlleur::class, 'create']);
+		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
+		$router->delete('/commande/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+    }, [$authMiddleware, 'before']);
+
+	$router->group('', function (Router $router) {
+		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
+		$router->post('/plat', [PlatControlleur::class, 'createPlat']);
+		$router->get('/plat/supprimer/@id', [PlatControlleur::class, 'supprimerPlat']);
+		$router->get('/plats/ajouter', [PlatControlleur::class, 'ajouterPlat']);
+		$router->post('/plats/ajouter', [PlatControlleur::class, 'createPlat']);
+		$router->get('/plats/modifier/@id', [PlatControlleur::class, 'modifierPlat']);
+		$router->post('/plats/modifier/@id', [PlatControlleur::class, 'updatePlat']);
+    }, [$adminMiddleware, 'before']);
+
+	$app->map('notFound', function () {
+		Flight::response()->status(404);
+		Flight::render('erreurs/notFound');
+	});
+}, );

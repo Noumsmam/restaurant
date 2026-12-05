@@ -1,0 +1,96 @@
+<?php
+
+namespace app\controllers;
+
+use app\models\CommandeModel;
+use app\models\PlatModel;
+use app\models\TableModel;
+use Flight;
+
+class CommandeControlleur {
+
+    public function create(): void {
+        $platModel = new PlatModel();
+        $commandeModel = new CommandeModel();
+        $tables = (new TableModel())->getAllTable();
+        $plats = $platModel->getAllPlats();
+        $categories = $platModel->getCategoriesWithPlats();
+        $selectedTable = '';
+        $quantites = [];
+        $errorMessage = null;
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $selectedTable = is_scalar($_POST['table'] ?? null) ? (string) $_POST['table'] : '';
+            $tableId = filter_var($selectedTable, FILTER_VALIDATE_INT);
+            $tableIds = array_column($tables, 'id');
+            $quantitiesInput = $_POST['quantites'] ?? [];
+            $lignes = [];
+
+            if (is_array($quantitiesInput)) {
+                foreach ($quantitiesInput as $idPlat => $quantityInput) {
+                    $platId = filter_var((string) $idPlat, FILTER_VALIDATE_INT);
+                    $quantity = is_scalar($quantityInput)
+                        ? filter_var((string) $quantityInput, FILTER_VALIDATE_INT)
+                        : false;
+
+                    if ($platId === false || $quantity === false || $quantity < 0) {
+                        $errorMessage = 'Les quantités saisies doivent être des nombres entiers positifs.';
+                        break;
+                    }
+
+                    $quantites[(int) $platId] = (int) $quantity;
+
+                    if ($quantity > 0) {
+                        $lignes[] = ['id_plat' => (int) $platId, 'quantite' => (int) $quantity];
+                    }
+                }
+            } else {
+                $errorMessage = 'La sélection des plats est invalide.';
+            }
+
+            if ($errorMessage === null && ($tableId === false || !in_array((int) $tableId, $tableIds, true))) {
+                $errorMessage = 'Veuillez choisir une table valide.';
+            }
+
+            $platIds = array_map('intval', array_column($plats, 'id'));
+            if ($errorMessage === null && $lignes === []) {
+                $errorMessage = 'Veuillez ajouter au moins un plat à la commande.';
+            }
+
+            foreach ($lignes as $ligne) {
+                if (!in_array($ligne['id_plat'], $platIds, true)) {
+                    $errorMessage = 'Un des plats sélectionnés est introuvable.';
+                    break;
+                }
+            }
+
+            if ($errorMessage === null) {
+                $commandeModel->createCommande((int) $tableId, $lignes);
+                Flight::redirect('/commande?success=1');
+                return;
+            }
+        }
+
+        Flight::render('commandeCreation', [
+            'tables' => $tables,
+            'plats' => $plats,
+            'categories' => $categories,
+            'selectedTable' => $selectedTable,
+            'quantites' => $quantites,
+            'errorMessage' => $errorMessage,
+            'success' => ($_GET['success'] ?? '') === '1',
+        ]);
+    }
+
+    public function getCommandeDetails(int $idCommande) {
+        $commandeModel = new CommandeModel();
+        $details = $commandeModel->getCommandeById($idCommande);
+        Flight::render('commandeDetails', ['details' => $details]);
+    }
+
+    public function supprimerCommande(int $idCommande): void {
+        $commandeModel = new CommandeModel();
+        $commandeModel->deleteCommande($idCommande);
+        Flight::redirect('/home');
+    }
+}
