@@ -57,5 +57,15 @@
             $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
             return $stmt->execute();
         }
+
+        public function updatePlats($id, $libelle, $idCategorie, $prix){
+            $query = "UPDATE plats SET libelle = :libelle, id_categorie = :idCategorie, prix = :prix WHERE id = :id";
+            $stmt = $this->db->prepare($query);
+            $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
+            $stmt->bindParam(':libelle', $libelle, \PDO::PARAM_STR);
+            $stmt->bindParam(':idCategorie', $idCategorie, \PDO::PARAM_STR);
+            $stmt->bindParam(':prix', $prix, \PDO::PARAM_STR);
+            return $stmt->execute();
+        }
     }
 ?>

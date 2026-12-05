@@ -7,6 +7,7 @@ use flight\net\Router;
 use app\controllers\HomeControlleur;
 use app\controllers\CommandeControlleur;
 use app\controllers\UtilisateurControlleur;
+use app\controllers\PlatControlleur;
 
 /** 
  * @var Router $router 
@@ -36,6 +37,13 @@ $router->group('', function(Router $router) use ($app) {
 
 	$router->group('', function (Router $router) {
 		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
+		$router->post('/plat', [PlatControlleur::class, 'createPlat']);
+		$router->get('/plat/supprimer/@id', [PlatControlleur::class, 'supprimerPlat']);
+		$router->get('/plats/ajouter', [PlatControlleur::class, 'ajouterPlat']);
+		$router->post('/plats/ajouter', [PlatControlleur::class, 'createPlat']);
+		$router->get('/plats/modifier/@id', [PlatControlleur::class, 'modifierPlat']);
+		$router->post('/plats/modifier/@id', [PlatControlleur::class, 'updatePlat']);
     }, [$adminMiddleware, 'before']);
 
 	$app->map('notFound', function () {

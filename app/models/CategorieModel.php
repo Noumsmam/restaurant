@@ -24,18 +24,20 @@
             return $stmt->fetch(\PDO::FETCH_ASSOC);
         }
 
-        public function createCategorie($libelle){
-            $query = "INSERT INTO categorie (libelle) VALUES (:libelle)";
+        public function createCategorie($libelle, $id_mere){
+            $query = "INSERT INTO categorie (libelle, id_mere) VALUES (:libelle, :id_mere)";
             $stmt = $this->db->prepare($query);
             $stmt->bindParam(':libelle', $libelle, \PDO::PARAM_STR);
+            $stmt->bindParam(':id_mere', $id_mere, \PDO::PARAM_INT);
             return $stmt->execute();
         }
 
-        public function updateCategorie($id, $libelle){
-            $query = "UPDATE categorie SET libelle = :libelle WHERE id = :id";
+        public function updateCategorie($id, $libelle, $id_mere){
+            $query = "UPDATE categorie SET libelle = :libelle, id_mere = :id_mere WHERE id = :id";
             $stmt = $this->db->prepare($query);
             $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
             $stmt->bindParam(':libelle', $libelle, \PDO::PARAM_STR);
+            $stmt->bindParam(':id_mere', $id_mere, \PDO::PARAM_INT);
             return $stmt->execute();
         }
 
