@@ -6,8 +6,6 @@ use flight\Engine;
 use flight\net\Router;
 use app\controllers\HomeControlleur;
 use app\controllers\CommandeControlleur;
-
-use app\controllers\CategorieControlleur;
 use app\controllers\UtilisateurControlleur;
 
 /** 
@@ -18,7 +16,6 @@ use app\controllers\UtilisateurControlleur;
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$categorieControlleur = new CategorieControlleur($app);
 	$utilisateurControlleur = new UtilisateurControlleur($app);
 	$authMiddleware = new AuthMiddleware($app, []);
 
@@ -33,5 +30,10 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
     }, [$authMiddleware, 'before']);
-	
+
+	$app->map('notFound', function () {
+		Flight::response()->status(404);
+		Flight::render('erreurs/notFound');
+	});
+		
 }, );
