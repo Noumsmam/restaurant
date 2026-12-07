@@ -16,6 +16,29 @@
             return $stmt->fetchAll(\PDO::FETCH_ASSOC);
         }
 
+        public function getCommandeEnAttente() {
+            $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande FROM commande JOIN status_commande  ON commande.id_status = status_commande.id WHERE status_commande.id = 1 ORDER BY commande.date_commande DESC";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute();
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
+
+        public function getTodaySummary(): array {
+            $query = "SELECT COUNT(DISTINCT commande.id) AS nombre_commandes,
+                             COALESCE(SUM(ligne_commande.quantite * ligne_commande.prix_unitaire), 0) AS chiffre_affaires
+                      FROM commande
+                      LEFT JOIN ligne_commande ON ligne_commande.id_commande = commande.id
+                      WHERE date(commande.date_commande) = date('now', 'localtime')";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute();
+            $summary = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+            return [
+                'nombreCommandes' => (int) $summary['nombre_commandes'],
+                'chiffreAffaires' => (float) $summary['chiffre_affaires'],
+            ];
+        }
+
         public function createCommande(int $idTable, array $lignes): int {
             if ($lignes === []) {
                 throw new \InvalidArgumentException('Une commande doit contenir au moins un plat.');
@@ -144,6 +167,46 @@
                 }
 
                 throw $exception;
+            }
+        }
+
+        public function payerCommande(int $idCommande): bool {
+            $this->db->beginTransaction();
+
+            try {
+                $statusQuery = "INSERT INTO status_commande (libelle)
+                                SELECT 'Payée'
+                                WHERE NOT EXISTS (
+                                    SELECT 1 FROM status_commande WHERE libelle = 'Payée'
+                                )";
+                $this->db->exec($statusQuery);
+
+                $updateStmt = $this->db->prepare(
+                    "UPDATE commande
+                     SET id_status = (
+                         SELECT id FROM status_commande WHERE libelle = 'Payée' LIMIT 1
+                     )
+                     WHERE id = :id
+                       AND id_status = (
+                           SELECT id FROM status_commande WHERE libelle = 'En attente' LIMIT 1
+                       )"
+                );
+                $updateStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $updateStmt->execute();
+
+                if ($updateStmt->rowCount() !== 1) {
+                    $this->db->rollBack();
+                    return false;
+                }
+
+                $this->db->commit();
+                return true;
+            } catch (\Throwable $th) {
+                if ($this->db->inTransaction()) {
+                    $this->db->rollBack();
+                }
+
+                throw $th;
             }
         }
     }

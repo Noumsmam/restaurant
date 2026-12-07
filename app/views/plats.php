@@ -107,12 +107,12 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
                 </section>
 
                 <div class="table-wrap">
-                    <table>
+                    <table data-sortable>
                         <thead>
                             <tr>
-                                <th scope="col">Plat</th>
-                                <th scope="col">Catégorie</th>
-                                <th scope="col">Prix</th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="text">Plat</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="text">Catégorie</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Prix</button></th>
                                 <th scope="col">Actions</th>
                             </tr>
                         </thead>
@@ -147,6 +147,7 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
             <?php endif; ?>
         </section>
     </main>
+    <script src="/js/table-sort.js" defer></script>
     <script src="/js/plats.js" defer></script>
 </body>
 </html>

@@ -74,7 +74,7 @@ class UtilisateurModel
         $stmt->bindValue(':nom', $nom, \PDO::PARAM_STR);
         $stmt->bindValue(':prenom', $prenom, \PDO::PARAM_STR);
         $stmt->bindValue(':email', $email, \PDO::PARAM_STR);
-        $stmt->bindValue(':mot_de_passe', password_hash($motDePasse, PASSWORD_DEFAULT), \PDO::PARAM_STR);
+        $stmt->bindValue(':mot_de_passe', $motDePasse, \PDO::PARAM_STR);
         $stmt->bindValue(':id_role', $idRole, \PDO::PARAM_INT);
         return $stmt->execute();
     }
@@ -86,5 +86,16 @@ class UtilisateurModel
         $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
 
         return $stmt->execute();
+    }
+
+    public function utilisateurExists(string $email, string $emailChanger): bool
+    {
+        $query = 'SELECT COUNT(*) FROM utilisateur WHERE email = :email AND email != :emailChanger';
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':email', $email, \PDO::PARAM_STR);
+        $stmt->bindValue(':emailChanger', $emailChanger, \PDO::PARAM_STR);
+        $stmt->execute();
+
+        return (bool) $stmt->fetchColumn();
     }
 }

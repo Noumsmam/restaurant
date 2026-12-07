@@ -6,6 +6,7 @@ use app\models\CommandeModel;
 use app\models\PlatModel;
 use app\models\TableModel;
 use Flight;
+use Valitron\Validator;
 
 class CommandeControlleur {
 
@@ -20,6 +21,25 @@ class CommandeControlleur {
         $errorMessage = null;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $donnees = [
+                'table' => $_POST['table'] ?? '',
+                'quantites' => $_POST['quantites'] ?? [],
+            ];
+            $validator = new Validator($donnees, [], 'fr');
+            $validator->labels([
+                'table' => 'La table',
+                'quantites' => 'Les quantités',
+            ]);
+            $validator->rule('required', ['table']);
+            $validator->rule('integer', ['table']);
+
+            if (!$validator->validate()) {
+                $errorMessage = 'Valeur invalide pour la table.';
+                Flight::redirect('/commande?error=' . urlencode($errorMessage));
+                return;
+            }
+
             $selectedTable = is_scalar($_POST['table'] ?? null) ? (string) $_POST['table'] : '';
             $tableId = filter_var($selectedTable, FILTER_VALIDATE_INT);
             $tableIds = array_column($tables, 'id');
@@ -92,5 +112,21 @@ class CommandeControlleur {
         $commandeModel = new CommandeModel();
         $commandeModel->deleteCommande($idCommande);
         Flight::redirect('/home');
+    }
+
+    public function payeCommande(): void {
+        $idInput = $_POST['id'] ?? null;
+        $idCommande = is_scalar($idInput)
+            ? filter_var((string) $idInput, FILTER_VALIDATE_INT)
+            : false;
+
+        if ($idCommande === false || $idCommande < 1) {
+            Flight::redirect('/home?paiement=indisponible');
+            return;
+        }
+
+        $commandeModel = new CommandeModel();
+        $paiementEffectue = $commandeModel->payerCommande((int) $idCommande);
+        Flight::redirect($paiementEffectue ? '/home?paiement=success' : '/home?paiement=indisponible');
     }
 }

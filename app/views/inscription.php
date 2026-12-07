@@ -66,8 +66,18 @@
                                 type="text"
                                 autocomplete="family-name"
                                 placeholder="Ex. Dupont"
+                                minlength="2"
+                                maxlength="100"
+                                value="<?= htmlspecialchars($values['nom'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                aria-invalid="<?= !empty($errors['nom']) ? 'true' : 'false' ?>"
+                                <?= !empty($errors['nom']) ? 'aria-describedby="nom-error"' : '' ?>
                                 required
                             >
+                            <?php if (!empty($errors['nom'])): ?>
+                                <span class="field-error" id="nom-error" role="alert">
+                                    <?= htmlspecialchars(implode(' ', $errors['nom']), ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                            <?php endif; ?>
                         </div>
                         <div class="form-field">
                             <label for="prenom">Prénom</label>
@@ -77,8 +87,18 @@
                                 type="text"
                                 autocomplete="given-name"
                                 placeholder="Ex. Camille"
+                                minlength="2"
+                                maxlength="100"
+                                value="<?= htmlspecialchars($values['prenom'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                aria-invalid="<?= !empty($errors['prenom']) ? 'true' : 'false' ?>"
+                                <?= !empty($errors['prenom']) ? 'aria-describedby="prenom-error"' : '' ?>
                                 required
                             >
+                            <?php if (!empty($errors['prenom'])): ?>
+                                <span class="field-error" id="prenom-error" role="alert">
+                                    <?= htmlspecialchars(implode(' ', $errors['prenom']), ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                            <?php endif; ?>
                         </div>
                     </div>
 
@@ -90,8 +110,16 @@
                             type="email"
                             autocomplete="email"
                             placeholder="vous@exemple.com"
+                            value="<?= htmlspecialchars($values['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                            aria-invalid="<?= !empty($errors['email']) ? 'true' : 'false' ?>"
+                            <?= !empty($errors['email']) ? 'aria-describedby="email-error"' : '' ?>
                             required
                         >
+                        <?php if (!empty($errors['email'])): ?>
+                            <span class="field-error" id="email-error" role="alert">
+                                <?= htmlspecialchars(implode(' ', $errors['email']), ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                        <?php endif; ?>
                     </div>
 
                     <div class="form-field">
@@ -103,9 +131,16 @@
                             autocomplete="new-password"
                             minlength="8"
                             placeholder="8 caractères minimum"
+                            aria-invalid="<?= !empty($errors['mot_de_passe']) ? 'true' : 'false' ?>"
+                            <?= !empty($errors['mot_de_passe']) ? 'aria-describedby="mot-de-passe-error"' : '' ?>
                             required
                         >
                         <span class="field-hint">Choisissez au moins 8 caractères.</span>
+                        <?php if (!empty($errors['mot_de_passe'])): ?>
+                            <span class="field-error" id="mot-de-passe-error" role="alert">
+                                <?= htmlspecialchars(implode(' ', $errors['mot_de_passe']), ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                        <?php endif; ?>
                     </div>
 
                     <button class="submit-button" type="submit">

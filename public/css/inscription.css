@@ -278,6 +278,16 @@ a {
     box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
 }
 
+.form-field input[aria-invalid="true"] {
+    border-color: #b91c1c;
+}
+
+.field-error {
+    color: #b91c1c;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
 .field-hint {
     margin-top: -2px;
     color: var(--muted);

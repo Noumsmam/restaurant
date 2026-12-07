@@ -153,7 +153,7 @@ INSERT INTO resto_table (libelle) VALUES
 ('Table 4');
 
 INSERT INTO role (libelle) VALUES ('Admin');
-INSERT INTO role (libelle) VALUES ('Client');
+INSERT INTO role (libelle) VALUES ('Employé');
 
 --le mot de passe est "password"
 INSERT INTO utilisateur (nom, prenom, email, mot_de_passe, id_role) VALUES ('Admin', 'User', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1);

@@ -23,19 +23,27 @@ $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/inscription', [$utilisateurControlleur, 'inscriptionPage']);
 	$router->post('/inscription', [$utilisateurControlleur, 'inscrire']);
-	$router->get('/', [$utilisateurControlleur, 'loginPage']);
+	$router->get('/login', [$utilisateurControlleur, 'loginPage']);
 	$router->post('/login', [$utilisateurControlleur, 'login']);
+	$router->get('/', [PlatControlleur::class, 'menuPublic']);
 	
 	$router->group('', function (Router $router) use ($utilisateurControlleur) {
 		$router->get('/logout', [$utilisateurControlleur, 'logout']);
 		$router->get('/home', [HomeControlleur::class, 'index']);
+		$router->get('/profil', [$utilisateurControlleur, 'profil']);
 		$router->get('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
+		$router->post('/payer', [CommandeControlleur::class, 'payeCommande']);
 		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
 		$router->delete('/commande/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+		$router->get('/modifier-profil', [$utilisateurControlleur, 'modifierProfil']);
+		$router->post('/modifier-profil', [$utilisateurControlleur, 'updateProfil']);
+		$router->get('/nouveau-mot-de-passe', [$utilisateurControlleur, 'nouveauMotDePasse']);
+		$router->post('/nouveau-mot-de-passe', [$utilisateurControlleur, 'updateMotDePasse']);
     }, [$authMiddleware, 'before']);
 
 	$router->group('', function (Router $router) {
+		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
 		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
 		$router->post('/plat', [PlatControlleur::class, 'createPlat']);

@@ -7,7 +7,7 @@ $topbarPrenom = htmlspecialchars((string) ($_SESSION['user']['prenom'] ?? ''), E
         <span>Resto</span>
     </a>
     <div class="topbar-account">
-        <span class="topbar-user">Bonjour, <strong><?= $topbarPrenom ?></strong></span>
+        <a class="topbar-profile" href="/profil">Bonjour, <strong><?= $topbarPrenom ?></strong></a>
         <a class="topbar-logout" href="/logout">Se déconnecter</a>
     </div>
 </header>
