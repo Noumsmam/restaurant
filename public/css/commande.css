@@ -66,6 +66,41 @@ body {
     text-decoration: underline;
 }
 
+.payment-form {
+    display: inline;
+    margin-left: 10px;
+}
+
+.payment-form button.action-link {
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #0f766e;
+    font: inherit;
+    font-weight: 600;
+}
+
+.payment-form button.action-link:hover {
+    background: transparent;
+}
+
+.category-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.category-list li {
+    padding: 13px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.category-list li:last-child {
+    border-bottom: 0;
+}
+
 h1,
 h2,
 p {
@@ -165,6 +200,44 @@ thead th {
     color: #64748b;
     font-size: 0.82rem;
     font-weight: 600;
+}
+
+.table-sort-button {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+.table-sort-button:hover {
+    color: #0f766e;
+}
+
+.table-sort-button:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 3px;
+}
+
+.table-sort-button::after {
+    margin-left: 6px;
+    color: #94a3b8;
+    content: "↕";
+}
+
+th[aria-sort="ascending"] .table-sort-button::after {
+    color: #0f766e;
+    content: "↑";
+}
+
+th[aria-sort="descending"] .table-sort-button::after {
+    color: #0f766e;
+    content: "↓";
 }
 
 tbody th {

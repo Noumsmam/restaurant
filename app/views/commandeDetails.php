@@ -36,7 +36,7 @@ foreach ($lignes as $ligne) {
                 <a class="button-link" href="/home">Retour à l’accueil</a>
             </section>
         <?php else: ?>
-            <section class="panel">
+            <section class="panel" data-pagination-container>
                 <div class="section-heading">
                     <div>
                         <h2>Commande #<?= $escape($commande['id']) ?></h2>
@@ -46,16 +46,16 @@ foreach ($lignes as $ligne) {
                 </div>
 
                 <div class="table-wrap">
-                    <table>
+                    <table data-sortable>
                         <thead>
                             <tr>
-                                <th scope="col">Plat</th>
-                                <th scope="col">Quantité</th>
-                                <th scope="col">Prix unitaire</th>
-                                <th scope="col">Sous-total</th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="text">Plat</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Quantité</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Prix unitaire</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Sous-total</button></th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody data-pagination-list>
                             <?php if ($lignes === []): ?>
                                 <tr>
                                     <td class="empty-state" colspan="4">Aucun plat dans cette commande.</td>
@@ -67,7 +67,7 @@ foreach ($lignes as $ligne) {
                                     $prixUnitaire = (float) $ligne['prix_unitaire'];
                                     $sousTotal = $prixUnitaire * $quantite;
                                     ?>
-                                    <tr>
+                                    <tr data-pagination-item>
                                         <th scope="row"><?= $escape($ligne['plat']) ?></th>
                                         <td><?= $escape($quantite) ?></td>
                                         <td><?= number_format($prixUnitaire, 0, ',', ' ') ?> Ar</td>
@@ -78,6 +78,9 @@ foreach ($lignes as $ligne) {
                         </tbody>
                     </table>
                 </div>
+                <?php if ($lignes !== []): ?>
+                    <nav class="pagination" data-pagination-controls aria-label="Pagination des articles de la commande"></nav>
+                <?php endif; ?>
             </section>
 
             <footer class="order-footer">
@@ -85,5 +88,9 @@ foreach ($lignes as $ligne) {
             </footer>
         <?php endif; ?>
     </main>
+    <?php if ($commande !== null && $lignes !== []): ?>
+        <script src="/js/table-sort.js" defer></script>
+        <script src="/js/table-pagination.js" defer></script>
+    <?php endif; ?>
 </body>
 </html>

@@ -72,14 +72,14 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                     <p class="hint">Laissez la quantité à 0 pour ne pas ajouter le plat.</p>
                 </div>
                 <div class="table-wrap">
-                    <table>
+                    <table data-sortable>
                         <thead>
                             <tr>
-                                <th scope="col">Plat</th>
-                                <th scope="col">Catégorie</th>
-                                <th scope="col">Prix unitaire</th>
-                                <th scope="col">Quantité</th>
-                                <th scope="col">Sous-total</th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="text">Plat</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="text">Catégorie</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Prix unitaire</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Quantité</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Sous-total</button></th>
                             </tr>
                         </thead>
                         <tbody id="plats-list">
@@ -118,6 +118,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
         </form>
     </main>
 
+    <script src="/js/table-sort.js" defer></script>
     <script src="/js/commande.js" defer></script>
 </body>
 </html>

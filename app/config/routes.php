@@ -33,6 +33,7 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/profil', [$utilisateurControlleur, 'profil']);
 		$router->get('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
+		$router->post('/payer', [CommandeControlleur::class, 'payeCommande']);
 		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
 		$router->delete('/commande/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/modifier-profil', [$utilisateurControlleur, 'modifierProfil']);

@@ -1,6 +1,7 @@
 const searchInput = document.getElementById('recherche');
 const categoryInput = document.getElementById('categorie');
 const rows = [...document.querySelectorAll('#plats-list tr')];
+const table = document.querySelector('#plats-list')?.closest('table');
 const quantityInputs = [...document.querySelectorAll('.quantity')];
 const resultCount = document.getElementById('result-count');
 const emptyState = document.getElementById('empty-state');
@@ -28,7 +29,7 @@ function renderPagination() {
     const pageCount = Math.ceil(filteredRows.length / pageSize);
     pagination.replaceChildren();
 
-    if (pageCount <= 1) {
+    if (pageCount === 0) {
         return;
     }
 
@@ -93,5 +94,9 @@ function filterPlats() {
 searchInput.addEventListener('input', filterPlats);
 categoryInput.addEventListener('change', filterPlats);
 quantityInputs.forEach(input => input.addEventListener('input', updateTotals));
+table?.addEventListener('table:sorted', () => {
+    rows.splice(0, rows.length, ...table.tBodies[0].rows);
+    filterPlats();
+});
 filterPlats();
 updateTotals();

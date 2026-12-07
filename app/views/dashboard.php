@@ -51,7 +51,7 @@ $chiffreAffaires = (float) ($stats['chiffreAffaires'] ?? 0);
             </article>
         </section>
 
-        <section class="orders-panel" aria-labelledby="orders-title">
+        <section class="orders-panel" aria-labelledby="orders-title" data-pagination-container>
             <div class="orders-heading">
                 <div>
                     <p class="eyebrow">Suivi des ventes</p>
@@ -68,19 +68,19 @@ $chiffreAffaires = (float) ($stats['chiffreAffaires'] ?? 0);
                 </div>
             <?php else: ?>
                 <div class="table-wrap">
-                    <table>
+                    <table data-sortable>
                         <thead>
                             <tr>
-                                <th scope="col">N° commande</th>
-                                <th scope="col">Table</th>
-                                <th scope="col">Statut</th>
-                                <th scope="col">Date</th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">N° commande</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="number">Table</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="text">Statut</button></th>
+                                <th scope="col"><button class="table-sort-button" type="button" data-sort-type="date">Date</button></th>
                                 <th scope="col">Action</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody data-pagination-list>
                             <?php foreach ($listeCommande as $row): ?>
-                                <tr>
+                                <tr data-pagination-item>
                                     <th scope="row"><a class="order-number" href="/commande/<?= $escape($row['id']) ?>">#<?= $escape($row['id']) ?></a></th>
                                     <td>Table <?= $escape($row['id_table']) ?></td>
                                     <td><span class="status-badge"><?= $escape($row['libelle']) ?></span></td>
@@ -88,8 +88,6 @@ $chiffreAffaires = (float) ($stats['chiffreAffaires'] ?? 0);
                                     <td>
                                         <?php if (($user['id_role'] ?? null) === 1): ?>
                                             <a class="action-link" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>
-                                        <?php elseif (($user['id_role'] ?? null) === 2): ?>
-                                            <a class="action-link" href="/payer?id=<?= $escape($row['id']) ?>">Payer</a>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
@@ -97,8 +95,11 @@ $chiffreAffaires = (float) ($stats['chiffreAffaires'] ?? 0);
                         </tbody>
                     </table>
                 </div>
+                <nav class="pagination" data-pagination-controls aria-label="Pagination des commandes"></nav>
             <?php endif; ?>
         </section>
     </main>
+    <script src="/js/table-sort.js" defer></script>
+    <script src="/js/table-pagination.js" defer></script>
 </body>
 </html>

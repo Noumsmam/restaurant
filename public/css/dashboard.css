@@ -226,6 +226,44 @@ thead th {
     text-transform: uppercase;
 }
 
+.table-sort-button {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+.table-sort-button:hover {
+    color: #0f766e;
+}
+
+.table-sort-button:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 3px;
+}
+
+.table-sort-button::after {
+    margin-left: 6px;
+    color: #94a3b8;
+    content: "↕";
+}
+
+th[aria-sort="ascending"] .table-sort-button::after {
+    color: #0f766e;
+    content: "↑";
+}
+
+th[aria-sort="descending"] .table-sort-button::after {
+    color: #0f766e;
+    content: "↓";
+}
+
 tbody th,
 tbody td {
     color: #485651;
@@ -278,6 +316,43 @@ tbody tr:last-child td {
     background: #f0f5f3;
     color: #0f766e;
     font-size: 1.3rem;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.pagination:empty {
+    display: none;
+}
+
+.pagination button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #d7e2de;
+    border-radius: 7px;
+    background: #fff;
+    color: #33423e;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled),
+.pagination button[aria-current="page"] {
+    border-color: #0f766e;
+    background: #0f766e;
+    color: #fff;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
 }
 
 .empty-state p {

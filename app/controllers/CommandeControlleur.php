@@ -113,4 +113,20 @@ class CommandeControlleur {
         $commandeModel->deleteCommande($idCommande);
         Flight::redirect('/home');
     }
+
+    public function payeCommande(): void {
+        $idInput = $_POST['id'] ?? null;
+        $idCommande = is_scalar($idInput)
+            ? filter_var((string) $idInput, FILTER_VALIDATE_INT)
+            : false;
+
+        if ($idCommande === false || $idCommande < 1) {
+            Flight::redirect('/home?paiement=indisponible');
+            return;
+        }
+
+        $commandeModel = new CommandeModel();
+        $paiementEffectue = $commandeModel->payerCommande((int) $idCommande);
+        Flight::redirect($paiementEffectue ? '/home?paiement=success' : '/home?paiement=indisponible');
+    }
 }
