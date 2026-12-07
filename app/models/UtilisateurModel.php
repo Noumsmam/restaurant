@@ -74,7 +74,7 @@ class UtilisateurModel
         $stmt->bindValue(':nom', $nom, \PDO::PARAM_STR);
         $stmt->bindValue(':prenom', $prenom, \PDO::PARAM_STR);
         $stmt->bindValue(':email', $email, \PDO::PARAM_STR);
-        $stmt->bindValue(':mot_de_passe', password_hash($motDePasse, PASSWORD_DEFAULT), \PDO::PARAM_STR);
+        $stmt->bindValue(':mot_de_passe', $motDePasse, \PDO::PARAM_STR);
         $stmt->bindValue(':id_role', $idRole, \PDO::PARAM_INT);
         return $stmt->execute();
     }

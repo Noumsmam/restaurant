@@ -141,6 +141,58 @@ class UtilisateurControlleur {
         Flight::redirect('/profil');
     }
 
+    public function nouveauMotDePasse() {
+        Flight::render('modifierMotDePasse');
+    }
+
+    public function updateMotDePasse() {
+        $user = $_SESSION['user'] ?? null;
+        $utilisateurModel = new UtilisateurModel();
+        $utilisateurAvant = $utilisateurModel->getUtilisateurByEmail($user['email']);
+
+        $requestData = Flight::request()->data;
+        $ancienMotDePasse = $requestData->ancien_mot_de_passe ?? '';
+        $nouveauMotDePasse = $requestData->nouveau_mot_de_passe ?? '';
+        $confirmationMotDePasse = $requestData->confirmation_mot_de_passe ?? '';
+
+        $donnees = [
+            'ancien_mot_de_passe' => $ancienMotDePasse,
+            'nouveau_mot_de_passe' => $nouveauMotDePasse,
+            'confirmation_mot_de_passe' => $confirmationMotDePasse
+        ];
+
+        $validator = new Validator($donnees, [], 'fr');
+        $validator->labels([
+            'ancien_mot_de_passe' => 'L’ancien mot de passe',
+            'nouveau_mot_de_passe' => 'Le nouveau mot de passe',
+            'confirmation_mot_de_passe' => 'La confirmation du mot de passe',
+        ]);
+        $validator->rule('required', ['ancien_mot_de_passe', 'nouveau_mot_de_passe', 'confirmation_mot_de_passe']);
+        $validator->rule('lengthMin', ['nouveau_mot_de_passe'], 8);
+        $validator->rule('equals', 'confirmation_mot_de_passe', 'nouveau_mot_de_passe')->message('La confirmation du mot de passe doit correspondre au nouveau mot de passe.');
+
+        if (!$validator->validate()) {
+            Flight::render('modifierMotDePasse', [
+                'errors' => $validator->errors(),
+                'values' => $donnees,
+                'user' => $user,
+            ]);
+            return;
+        }
+
+        if (!password_verify($ancienMotDePasse, $utilisateurAvant['mot_de_passe'])) {
+            Flight::render('modifierMotDePasse', [
+                'error' => 'Il faut saisir le mot de passe actuel correct pour faire la modification.',
+                'user' => $user,
+            ]);
+            return;
+        }
+
+        $utilisateurModel->updateUtilisateur($utilisateurAvant['id'], $utilisateurAvant['nom'], $utilisateurAvant['prenom'], $utilisateurAvant['email'], password_hash($nouveauMotDePasse, PASSWORD_DEFAULT), $utilisateurAvant['id_role']);
+
+        Flight::redirect('/profil');
+    }
+
     public function login() {
         $email = Flight::request()->data->email;
         $motDePasse = Flight::request()->data->mot_de_passe;

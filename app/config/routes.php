@@ -36,6 +36,8 @@ $router->group('', function(Router $router) use ($app) {
 		$router->delete('/commande/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/modifier-profil', [$utilisateurControlleur, 'modifierProfil']);
 		$router->post('/modifier-profil', [$utilisateurControlleur, 'updateProfil']);
+		$router->get('/nouveau-mot-de-passe', [$utilisateurControlleur, 'nouveauMotDePasse']);
+		$router->post('/nouveau-mot-de-passe', [$utilisateurControlleur, 'updateMotDePasse']);
     }, [$authMiddleware, 'before']);
 
 	$router->group('', function (Router $router) {

@@ -73,7 +73,7 @@ if (!is_scalar($errorMessage)) {
                     <p>Vous pourrez modifier le mot de passe de votre compte.</p>
                 </div>
             </div>
-            <button type="button">Modifier le mot de passe</button>
+            <button type="button" onclick="window.location.href='/nouveau-mot-de-passe'">Modifier le mot de passe</button>
         </section>
     </main>
 </body>
