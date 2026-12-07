@@ -41,6 +41,7 @@ $router->group('', function(Router $router) use ($app) {
     }, [$authMiddleware, 'before']);
 
 	$router->group('', function (Router $router) {
+		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
 		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
 		$router->post('/plat', [PlatControlleur::class, 'createPlat']);

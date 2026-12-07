@@ -18,6 +18,17 @@ class HomeControlleur {
         $commandeModel = new CommandeModel();
         $liste = $commandeModel->getAllCommande();
 		$user = $_SESSION['user'];
-        Flight::render('home',['listeCommande' => $liste, 'user' => $user]);
+        Flight::render('home', ['listeCommande' => $liste, 'user' => $user]);
+    }
+
+    public function dashboard() {
+        $commandeModel = new CommandeModel();
+        $liste = $commandeModel->getAllCommande();
+        $user = $_SESSION['user'];
+        Flight::render('dashboard', [
+            'listeCommande' => $liste,
+            'stats' => $commandeModel->getTodaySummary(),
+            'user' => $user,
+        ]);
     }
 }

@@ -16,6 +16,22 @@
             return $stmt->fetchAll(\PDO::FETCH_ASSOC);
         }
 
+        public function getTodaySummary(): array {
+            $query = "SELECT COUNT(DISTINCT commande.id) AS nombre_commandes,
+                             COALESCE(SUM(ligne_commande.quantite * ligne_commande.prix_unitaire), 0) AS chiffre_affaires
+                      FROM commande
+                      LEFT JOIN ligne_commande ON ligne_commande.id_commande = commande.id
+                      WHERE date(commande.date_commande) = date('now', 'localtime')";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute();
+            $summary = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+            return [
+                'nombreCommandes' => (int) $summary['nombre_commandes'],
+                'chiffreAffaires' => (float) $summary['chiffre_affaires'],
+            ];
+        }
+
         public function createCommande(int $idTable, array $lignes): int {
             if ($lignes === []) {
                 throw new \InvalidArgumentException('Une commande doit contenir au moins un plat.');
