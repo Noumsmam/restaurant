@@ -29,10 +29,13 @@ $router->group('', function(Router $router) use ($app) {
 	$router->group('', function (Router $router) use ($utilisateurControlleur) {
 		$router->get('/logout', [$utilisateurControlleur, 'logout']);
 		$router->get('/home', [HomeControlleur::class, 'index']);
+		$router->get('/profil', [$utilisateurControlleur, 'profil']);
 		$router->get('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
 		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
 		$router->delete('/commande/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+		$router->get('/modifier-profil', [$utilisateurControlleur, 'modifierProfil']);
+		$router->post('/modifier-profil', [$utilisateurControlleur, 'updateProfil']);
     }, [$authMiddleware, 'before']);
 
 	$router->group('', function (Router $router) {

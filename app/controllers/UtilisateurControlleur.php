@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use app\models\UtilisateurModel;
+use app\models\RoleModel;
 use flight\Engine;
 use Flight;
 use Valitron\Validator;
@@ -72,6 +73,72 @@ class UtilisateurControlleur {
 
     public function loginPage() {
         Flight::render('login');
+    }
+
+    public function profil() {
+        $roleModel = new RoleModel();
+        $userRole = $roleModel->getRoleById((int) ($_SESSION['user']['id_role'] ?? 0));
+        Flight::render('profil', [
+            'user' => $_SESSION['user'] ?? null,
+            'role' => $userRole['libelle'] ?? 'Client',
+        ]);
+    }
+
+    public function modifierProfil() {
+        $user = $_SESSION['user'] ?? null;
+        Flight::render('modifierProfil', [
+            'user' => $user,
+        ]);
+    }
+
+    public function updateProfil() {
+        $user = $_SESSION['user'] ?? null;
+        $utilisateurModel = new UtilisateurModel();
+        $utilisateurAvant = $utilisateurModel->getUtilisateurByEmail($user['email']);
+
+        $requestData = Flight::request()->data;
+        $nom = $requestData->nom ?? '';
+        $prenom = $requestData->prenom ?? '';
+        $email = $requestData->email ?? '';
+
+        $donnees = [
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'email' => $email
+        ];
+
+        $validator = new Validator($donnees, [], 'fr');
+        $validator->labels([
+            'nom' => 'Le nom',
+            'prenom' => 'Le prénom',
+            'email' => "L’adresse e-mail",
+        ]);
+        $validator->rule('required', ['nom', 'prenom', 'email']);
+        $validator->rule('lengthMin', ['nom', 'prenom'], 2);
+        $validator->rule('lengthMax', ['nom', 'prenom'], 100);
+        $validator->rule('email', 'email');
+
+        if (!$validator->validate()) {
+            Flight::render('modifierProfil', [
+                'errors' => $validator->errors(),
+                'values' => ['nom' => $nom, 'prenom' => $prenom, 'email' => $email],
+                'user' => $user,
+            ]);
+            return;
+        }
+
+        if ($utilisateurModel->utilisateurExists($email, $user['email'])) {
+            Flight::redirect('/modifier-profil?error=Un utilisateur avec cet email existe déjà.');
+            return;
+        }
+
+        $utilisateurModel->updateUtilisateur($utilisateurAvant['id'], $nom, $prenom, $email, $utilisateurAvant['mot_de_passe'], $utilisateurAvant['id_role']);
+
+        $_SESSION['user']['nom'] = $nom;
+        $_SESSION['user']['prenom'] = $prenom;
+        $_SESSION['user']['email'] = $email;
+
+        Flight::redirect('/profil');
     }
 
     public function login() {

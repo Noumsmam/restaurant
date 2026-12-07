@@ -87,4 +87,15 @@ class UtilisateurModel
 
         return $stmt->execute();
     }
+
+    public function utilisateurExists(string $email, string $emailChanger): bool
+    {
+        $query = 'SELECT COUNT(*) FROM utilisateur WHERE email = :email AND email != :emailChanger';
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':email', $email, \PDO::PARAM_STR);
+        $stmt->bindValue(':emailChanger', $emailChanger, \PDO::PARAM_STR);
+        $stmt->execute();
+
+        return (bool) $stmt->fetchColumn();
+    }
 }
