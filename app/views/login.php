@@ -378,6 +378,18 @@
                 </div>
             <?php endif; ?>
 
+            <?php if (!empty($errors)): ?>
+                <div class="form-message" role="alert">
+                    <ul>
+                        <?php foreach ($errors as $fieldErrors): ?>
+                            <?php foreach ($fieldErrors as $errorMessage): ?>
+                                <li><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></li>
+                            <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+
             <form class="login-form" action="/login" method="post">
                 <div class="form-field">
                     <label for="email">Adresse e-mail</label>

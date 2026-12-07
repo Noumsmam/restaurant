@@ -5,6 +5,7 @@ namespace app\controllers;
 use app\models\UtilisateurModel;
 use flight\Engine;
 use Flight;
+use Valitron\Validator;
 
 class UtilisateurControlleur {
 
@@ -19,16 +20,48 @@ class UtilisateurControlleur {
     }
 
 	public function inscrire() {
-        $nom = Flight::request()->data->nom;
-        $prenom = Flight::request()->data->prenom;
-        $email = Flight::request()->data->email;
-        $motDePasse = Flight::request()->data->mot_de_passe;
+        $requestData = Flight::request()->data;
+        $nom = $requestData->nom ?? '';
+        $prenom = $requestData->prenom ?? '';
+        $email = $requestData->email ?? '';
+        $motDePasse = $requestData->mot_de_passe ?? '';
+
+        $donnees = [
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'email' => $email,
+            'mot_de_passe' => $motDePasse
+        ];
+
+        $validator = new Validator($donnees, [], 'fr');
+        $validator->labels([
+            'nom' => 'Le nom',
+            'prenom' => 'Le prénom',
+            'email' => "L’adresse e-mail",
+            'mot_de_passe' => 'Le mot de passe',
+        ]);
+        $validator->rule('required', ['nom', 'prenom', 'email', 'mot_de_passe']);
+        $validator->rule('lengthMin', ['nom', 'prenom'], 2);
+        $validator->rule('lengthMax', ['nom', 'prenom'], 100);
+        $validator->rule('email', 'email');
+        $validator->rule('lengthMin', 'mot_de_passe', 8);
+
+        if (!$validator->validate()) {
+            Flight::render('inscription', [
+                'errors' => $validator->errors(),
+                'values' => ['nom' => $nom, 'prenom' => $prenom, 'email' => $email],
+            ]);
+            return;
+        }
 
         $utilisateurModel = new UtilisateurModel();
         $utilisateurExistant = $utilisateurModel->getUtilisateurByEmail($email);
 
         if ($utilisateurExistant) {
-            Flight::render('inscription', ['error' => 'Un utilisateur avec cet email existe déjà.']);
+            Flight::render('inscription', [
+                'error' => 'Un utilisateur avec cet email existe déjà.',
+                'values' => ['nom' => $nom, 'prenom' => $prenom, 'email' => $email],
+            ]);
             return;
         }
 
@@ -44,6 +77,22 @@ class UtilisateurControlleur {
     public function login() {
         $email = Flight::request()->data->email;
         $motDePasse = Flight::request()->data->mot_de_passe;
+
+        $validator = new Validator(['email' => $email, 'mot_de_passe' => $motDePasse], [], 'fr');
+        $validator->labels([
+            'email' => "L’adresse e-mail",
+            'mot_de_passe' => 'Le mot de passe',
+        ]);
+        $validator->rule('required', ['email', 'mot_de_passe']);
+        $validator->rule('email', 'email');
+
+        if (!$validator->validate()) {
+            Flight::render('login', [
+                'errors' => $validator->errors(),
+                'values' => ['email' => $email],
+            ]);
+            return;
+        }
 
         $utilisateurModel = new UtilisateurModel();
         $utilisateur = $utilisateurModel->getUtilisateurByEmail($email);
