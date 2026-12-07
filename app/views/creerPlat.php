@@ -27,6 +27,9 @@ $prix = $prix ?? '';
         <?php if (!empty($error)): ?>
             <p class="notice error" role="alert"><?= $escape($error) ?></p>
         <?php endif; ?>
+        <?php if (isset($_GET['error'])): ?>
+            <p class="notice error" role="alert"><?= $escape($_GET['error']) ?></p>
+        <?php endif; ?>
 
         <form action="/plats/ajouter" method="post">
             <section class="panel" aria-label="Informations du plat">

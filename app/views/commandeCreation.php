@@ -26,7 +26,9 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
         <?php if ($errorMessage !== null): ?>
             <p class="notice error" role="alert"><?= $escape($errorMessage) ?></p>
         <?php endif; ?>
-
+        <?php if (isset($_GET['error'])): ?>
+            <p class="notice error" role="alert"><?= $escape($_GET['error']) ?></p>
+        <?php endif; ?>
         <form action="/commande" method="post" id="commande-form">
             <section class="panel order-settings" aria-label="Informations de la commande">
                 <div class="field">
