@@ -23,8 +23,9 @@ $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/inscription', [$utilisateurControlleur, 'inscriptionPage']);
 	$router->post('/inscription', [$utilisateurControlleur, 'inscrire']);
-	$router->get('/', [$utilisateurControlleur, 'loginPage']);
+	$router->get('/login', [$utilisateurControlleur, 'loginPage']);
 	$router->post('/login', [$utilisateurControlleur, 'login']);
+	$router->get('/', [PlatControlleur::class, 'menuPublic']);
 	
 	$router->group('', function (Router $router) use ($utilisateurControlleur) {
 		$router->get('/logout', [$utilisateurControlleur, 'logout']);

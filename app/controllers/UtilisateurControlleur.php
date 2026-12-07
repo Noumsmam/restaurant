@@ -68,7 +68,7 @@ class UtilisateurControlleur {
 
         $utilisateurModel->createUtilisateur($nom, $prenom, $email, $motDePasse);
 
-        Flight::redirect('/');
+        Flight::redirect('/login');
     }
 
     public function loginPage() {

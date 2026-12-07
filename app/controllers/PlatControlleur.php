@@ -22,6 +22,12 @@ class PlatControlleur {
         Flight::render('plats', ['plats'=>$plats]);
     }
 
+    public function menuPublic() {
+        $platModel = new PlatModel();
+        $plats = $platModel->getAllPlats();
+        Flight::render('menuPublic', ['plats' => $plats]);
+    }
+
     public function ajouterPlat() {
         $categorieModel = new CategorieModel();
         $categories = $categorieModel->getAllCategories();
