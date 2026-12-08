@@ -12,3 +12,31 @@
 - php Flight
 - js 
 - SQLITE (BD)
+
+## Initialiser la base et les données de test
+
+Depuis la racine du projet, ajoutez les données de démonstration avec :
+
+```bash
+php seed.php
+```
+
+Cette commande ajoute un compte employé et trois commandes de test. Elle ne les
+ajoute qu'une seule fois. Identifiants du compte de test : `demo.employe@resto.local`
+avec le mot de passe `password`.
+
+Pour restaurer la base à son état initial défini dans `base/Base.sql` (cette
+opération supprime les données présentes), exécutez :
+
+```bash
+php seed.php --reset
+```
+
+Pour restaurer la base puis y ajouter les données de démonstration :
+
+```bash
+php seed.php --reset --seed
+```
+
+Le compte administrateur initial est `admin@example.com`, avec le mot de passe
+`password`.

@@ -185,7 +185,7 @@ ligne_commande (id, quantite, prix_unitaire, #id_commande, #id_plat)
 
 - [ x ] Dépôt Git propre, avec un historique de commits lisible
 - [  ] `README` expliquant comment installer et lancer le projet
-- [  ] Base SQLite créée par script
+- [ x ] Base SQLite créée par script
 - [  ] Liste des clients affichée depuis la base
 
 **Adresse du derux pistes de recherche commencées

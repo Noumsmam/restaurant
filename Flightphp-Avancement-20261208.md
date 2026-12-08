@@ -13,7 +13,7 @@
 | Membre 2 (user git) | RL222-star |
 | ETU 2 (numéro étudiant du membre 2) | ETU003904 |
 | Contexte choisi (gargote, papeterie, autre) | gargote |
-| Nom du projet | restaurant |
+| Nom du projet | resto |
 | Adresse du dépôt Git | https://github.com/Noumsmam/restaurant |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
