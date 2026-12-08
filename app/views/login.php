@@ -33,10 +33,9 @@
         }
 
         .login-card {
-            width: min(100%, 900px);
-            min-height: 540px;
+            width: min(100%, 520px);
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
+            grid-template-columns: minmax(0, 1fr);
             overflow: hidden;
             background: var(--paper);
             border: 1px solid rgba(31, 41, 55, 0.08);
@@ -350,21 +349,6 @@
 </head>
 <body>
     <main class="login-card">
-        <section class="welcome-panel" aria-label="Bienvenue chez Resto">
-            <a class="brand" href="/" aria-label="Resto, accueil">
-                <span class="brand-mark" aria-hidden="true">R</span>
-                <span>resto<span class="brand-dot">.</span></span>
-            </a>
-
-            <div class="welcome-copy">
-                <p>Ravi de vous revoir</p>
-                <h1>Votre table vous attend.</h1>
-                <p class="welcome-description">Connectez-vous pour retrouver votre espace et continuer votre expérience chez Resto.</p>
-            </div>
-
-            <div class="plate-art" aria-hidden="true"></div>
-        </section>
-
         <section class="form-panel" aria-labelledby="login-title">
             <header class="form-heading">
                 <p>Votre espace</p>

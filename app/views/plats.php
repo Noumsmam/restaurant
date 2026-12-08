@@ -132,7 +132,7 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
                                         <div class="plate-actions">
                                             <a class="plate-edit"
                                                 href="/plats/modifier/<?= $escape($plat['id']) ?>">Modifier</a>
-                                            <a class="plate-delete"
+                                            <a class="plate-delete" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce plat ?');"
                                                 href="/plat/supprimer/<?= $escape($plat['id']) ?>">Supprimer
                                             </a>
                                         </div>

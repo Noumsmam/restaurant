@@ -284,6 +284,14 @@ tbody tr:last-child td {
     text-decoration: none;
 }
 
+.action-link-danger {
+    color: #b91c1c;
+}
+
+.action-link-danger:hover {
+    color: #991b1b;
+}
+
 .order-number:hover,
 .action-link:hover,
 .text-link:hover {

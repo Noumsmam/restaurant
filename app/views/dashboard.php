@@ -87,7 +87,7 @@ $chiffreAffaires = (float) ($stats['chiffreAffaires'] ?? 0);
                                     <td><?= $escape($row['date_commande']) ?></td>
                                     <td>
                                         <?php if (($user['id_role'] ?? null) === 1): ?>
-                                            <a class="action-link" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>
+                                            <a class="action-link action-link-danger" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
