@@ -34,8 +34,8 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/payer', [CommandeControlleur::class, 'payeCommande']);
+		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
-		$router->delete('/commande/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/modifier-profil', [$utilisateurControlleur, 'modifierProfil']);
 		$router->post('/modifier-profil', [$utilisateurControlleur, 'updateProfil']);
 		$router->get('/nouveau-mot-de-passe', [$utilisateurControlleur, 'nouveauMotDePasse']);
@@ -44,7 +44,6 @@ $router->group('', function(Router $router) use ($app) {
 
 	$router->group('', function (Router $router) {
 		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
-		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
 		$router->post('/plat', [PlatControlleur::class, 'createPlat']);
 		$router->get('/plat/supprimer/@id', [PlatControlleur::class, 'supprimerPlat']);
