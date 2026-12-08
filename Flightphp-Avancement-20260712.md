@@ -86,8 +86,9 @@ Premierement le navigateur envoye une requete via un lien vers le framework, pui
 |---|---|---|---|---|
 | creer commande | … | x | … | x |
 | liste commande | … | x | … | x |
-| supprimer commande | … | x | … | x |
-| payement | … | x | … | … |
+| supprimer commande | … | … | … | x |
+| payement | … | x | … | x |
+| tableau de bord | … | … | … | x |
 
 
 
@@ -96,24 +97,36 @@ Premierement le navigateur envoye une requete via un lien vers le framework, pui
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
 |---|---|---|
-| … | … | … |
+| Authentification | pour stocker le mot de passe en doit le hasher. La difference entre session et jeton est qu un jeton est qu une session c est le server qui le stocke en memoir alors qu un jeton voyage avec l utilisateur | MDN session management |
+| Autorisation | la difference entre authentification et autorisation est qu une authentification c est une verification d'identite d un utilisateur et une autorisation c est les permissions accordees a cette utilisateur. Pour verifier les droit il faut les verifier dans le filtre/middleware | OWASP Cheet sheet |
+| Navigation | une route designe le chemin vers une page ou une action. Pour traiter une adresse inexistante il faut creer un chemin pour les erreurs et une page a afficher  | expressjs.com |
+| Liste | une pagination cote server est necessaire si les donnees sont enorme mais cote client si les donnees sont petite | microsoft.com |
+
+
 
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [ x ] Attributs, types, clés et contraintes définis pour chaque entité
+- [ x ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [ x ] Fichier `schema.sql` écrit
+- [  ] Fichier `seed.sql` avec des données de démonstration
+- [ x ] Base SQLite créée à partir des scripts
+- [ x ] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
-…
+role (id, libelle)
+utilisateur (id, nom, prenom, email, mot_de_passe, #id_role)
+categorie (id, libelle, #id_mere)
+plats (id, libelle, prix, #id_categorie)
+resto_table (id, libelle)
+status_commande (id, libelle)
+commande (id, date_commande, #id_table, #id_status)
+ligne_commande (id, quantite, prix_unitaire, #id_commande, #id_plat)
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :** la creation de la table categorie car il est possible qu une categorie contient plusieur sous categorie exemple boisson/whisky 
 
 ---
 
@@ -121,13 +134,13 @@ Premierement le navigateur envoye une requete via un lien vers le framework, pui
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | … | … |
-| Pagination | [ ] | … | … |
-| Détail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Liste | [ x ] | 5 dec | ETU004015 |
+| Pagination | [ x ] | 7 dec | ETU004015 |
+| Détail | [ x ] | 5 dec | ETU003904 |
+| Page 404 pour un identifiant inexistant | [ x ] | 5 dec | ETU003904 |
+| Formulaire de création avec validation côté serveur | [ x ] | 5 dec / 7 dec | les deux |
+| Modification | [ x ] | 7 dec / 8 dec | ETU003904 |
+| Suppression avec confirmation | [ x ] | 5 dec | ETU003904 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
@@ -136,29 +149,33 @@ Premierement le navigateur envoye une requete via un lien vers le framework, pui
 ---
 
 ## Étape 7 : Authentification et rôles
-
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |ux pistes de recherche commencées
-
 **Droits par rôle :**
-|---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+
+|**Droits par rôle :**
+
+| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) | ux pistes de recherche commencées |
+|---|---|---|---|---|
+| Inscription | [ x ] | 5 dec | ETU003904 | Authentification |
+| Connexion avec mot de passe haché | [ x ] | 5 dec | ETU003904 | authentification |
+| Déconnexion | [ x ] | 5 dec | ETU003904 | authentification |
+| Protection des pages selon le rôle | [ x ] | 5 dec | ETU003904 | autorisation |
+| Contrôle des droits sur chaque route | [ x ] | 5 dec | ETU003904 | autorisation |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
-…
+- connexion avec une fausse adresse
+- acces a un action non autorise
+- injection sql 
+- inspection sur formulaire  
 
 ---
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
-- [ ] Messages de succès et d'erreur présents
-- [ ] État « liste vide » présent
-- [ ] Indicateur de chargement ou retour après une action
+- [  ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
+- [ x ] Messages de succès et d'erreur présents
+- [ x ] État « liste vide » présent
+- [  ] Indicateur de chargement ou retour après une action
 
 **Décisions de design prises (couleurs, polices, composants) :** …
 
@@ -166,10 +183,10 @@ Premierement le navigateur envoye une requete via un lien vers le framework, pui
 
 ## Étape 9 : Jalon de fin de séance
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` expliquant comment installer et lancer le projet
-- [ ] Base SQLite créée par script
-- [ ] Liste des clients affichée depuis la base
+- [ x ] Dépôt Git propre, avec un historique de commits lisible
+- [  ] `README` expliquant comment installer et lancer le projet
+- [  ] Base SQLite créée par script
+- [  ] Liste des clients affichée depuis la base
 
 **Adresse du derux pistes de recherche commencées
 
@@ -183,7 +200,16 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 5 dec | 2h | conception base |||
+| 5dec | 2h | Authentification, autorisation, liste commande |  |  |
+| 5 dec | 2h | crud plat / commande |||
+| 5 dec | 5h  | top bar / page permission / pagination plat / routage || pagination  |
+| 7 dec | 2h | profil / modifier mdp |||
+| 7 dec| 1h30 | validation donnees |||
+| 7 dec | 2h |dashboard / pagination dashboard ||
+| 8 dec | 30min |supprimer plat ajustement + ajustement css |||
+  
+
 
 ---
 
@@ -191,17 +217,17 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | … |
-| Membre 2 | … |
+| Membre 1 | Authentification / autorisation |
+| Membre 2 | Pagination / dashboard / backoffice commande |
 
 ---
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** moitier du travail
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** pagination et gestion de role 
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** routage avec filtre plus approfondie, filtre flight , validation flight, 
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** journal des actions 
