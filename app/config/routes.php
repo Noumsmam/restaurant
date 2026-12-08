@@ -35,6 +35,8 @@ $router->group('', function(Router $router) use ($app) {
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/payer', [CommandeControlleur::class, 'payeCommande']);
 		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+		$router->get('/commande/modifier/@idCommande', [CommandeControlleur::class, 'modifierCommande']);
+		$router->post('/commande/modifier/@idCommande', [CommandeControlleur::class, 'modifierCommande']);
 		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
 		$router->get('/modifier-profil', [$utilisateurControlleur, 'modifierProfil']);
 		$router->post('/modifier-profil', [$utilisateurControlleur, 'updateProfil']);

@@ -32,6 +32,11 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
         <?php elseif (($_GET['paiement'] ?? '') === 'indisponible'): ?>
             <p class="notice error" role="alert">Cette commande n’existe pas ou n’est plus en attente.</p>
         <?php endif; ?>
+        <?php if (($_GET['modification'] ?? '') === 'success'): ?>
+            <p class="notice success" role="status">La commande a bien été modifiée.</p>
+        <?php elseif (($_GET['modification'] ?? '') === 'indisponible'): ?>
+            <p class="notice error" role="alert">Cette commande est introuvable ou n’a pas pu être modifiée.</p>
+        <?php endif; ?>
 
         <section class="panel" data-pagination-container>
             <div class="section-heading">
@@ -63,6 +68,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                                     <td><span class="status-badge"><?= $escape($row['libelle']) ?></span></td>
                                     <td><?= $escape($row['date_commande']) ?></td>
                                     <td>
+                                        <a class="action-link" href="/commande/modifier/<?= $escape($row['id']) ?>">Modifier</a>
                                             <a class="action-link action-link-danger" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>
                                         <?php if ($row['libelle'] === 'En attente'): ?>
                                             <form class="payment-form" method="post" action="/payer">

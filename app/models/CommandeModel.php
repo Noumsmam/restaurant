@@ -114,6 +114,83 @@
             }
         }
 
+        public function updateCommande(int $idCommande, int $idTable, array $lignes): bool {
+            if ($idCommande < 1 || $idTable < 1 || $lignes === []) {
+                throw new \InvalidArgumentException('La commande, la table et les plats sont obligatoires.');
+            }
+
+            foreach ($lignes as $ligne) {
+                if (
+                    !isset($ligne['id_plat'], $ligne['quantite'])
+                    || !is_int($ligne['id_plat'])
+                    || !is_int($ligne['quantite'])
+                    || $ligne['id_plat'] < 1
+                    || $ligne['quantite'] < 1
+                ) {
+                    throw new \InvalidArgumentException('Les plats et quantités de la commande sont invalides.');
+                }
+            }
+
+            $this->db->beginTransaction();
+
+            try {
+                $commandeStmt = $this->db->prepare(
+                    "SELECT id FROM commande WHERE id = :id"
+                );
+                $commandeStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $commandeStmt->execute();
+
+                if ($commandeStmt->fetchColumn() === false) {
+                    $this->db->rollBack();
+                    return false;
+                }
+
+                $updateStmt = $this->db->prepare(
+                    "UPDATE commande SET id_table = :table WHERE id = :id"
+                );
+                $updateStmt->bindValue(':table', $idTable, \PDO::PARAM_INT);
+                $updateStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $updateStmt->execute();
+
+                $deleteLignesStmt = $this->db->prepare(
+                    "DELETE FROM ligne_commande WHERE id_commande = :id"
+                );
+                $deleteLignesStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $deleteLignesStmt->execute();
+
+                $platStmt = $this->db->prepare("SELECT prix FROM plats WHERE id = :id");
+                $ligneStmt = $this->db->prepare(
+                    "INSERT INTO ligne_commande (id_commande, id_plat, quantite, prix_unitaire)
+                     VALUES (:commande, :plat, :quantite, :prix)"
+                );
+
+                foreach ($lignes as $ligne) {
+                    $platStmt->bindValue(':id', $ligne['id_plat'], \PDO::PARAM_INT);
+                    $platStmt->execute();
+                    $prix = $platStmt->fetchColumn();
+
+                    if ($prix === false) {
+                        throw new \InvalidArgumentException('Un des plats sélectionnés est introuvable.');
+                    }
+
+                    $ligneStmt->bindValue(':commande', $idCommande, \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':plat', $ligne['id_plat'], \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':quantite', $ligne['quantite'], \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':prix', $prix);
+                    $ligneStmt->execute();
+                }
+
+                $this->db->commit();
+                return true;
+            } catch (\Throwable $exception) {
+                if ($this->db->inTransaction()) {
+                    $this->db->rollBack();
+                }
+
+                throw $exception;
+            }
+        }
+
         public function getCommandeById(int $idCommande): ?array {
             $query = "SELECT commande.id, id_table, status_commande.libelle AS statut, date_commande
                       FROM commande
@@ -128,7 +205,8 @@
                 return null;
             }
 
-            $ligneQuery = "SELECT plats.libelle AS plat, ligne_commande.quantite, ligne_commande.prix_unitaire
+            $ligneQuery = "SELECT ligne_commande.id_plat, plats.libelle AS plat,
+                                  ligne_commande.quantite, ligne_commande.prix_unitaire
                            FROM ligne_commande
                            JOIN plats ON ligne_commande.id_plat = plats.id
                            WHERE ligne_commande.id_commande = :id";
