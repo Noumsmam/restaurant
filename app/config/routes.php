@@ -34,7 +34,6 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/commande', [CommandeControlleur::class, 'create']);
 		$router->post('/payer', [CommandeControlleur::class, 'payeCommande']);
-		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/commande/modifier/@idCommande', [CommandeControlleur::class, 'modifierCommande']);
 		$router->post('/commande/modifier/@idCommande', [CommandeControlleur::class, 'modifierCommande']);
 		$router->get('/commande/@idCommande', [CommandeControlleur::class, 'getCommandeDetails']);
@@ -45,6 +44,7 @@ $router->group('', function(Router $router) use ($app) {
     }, [$authMiddleware, 'before']);
 
 	$router->group('', function (Router $router) {
+		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
 		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
 		$router->post('/plat', [PlatControlleur::class, 'createPlat']);
