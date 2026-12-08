@@ -18,6 +18,17 @@
     font-weight: 700;
     letter-spacing: -0.03em;
     text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.topbar-brand:hover {
+    color: #0f766e;
+}
+
+.topbar-brand:focus-visible {
+    border-radius: 6px;
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 4px;
 }
 
 .topbar-logo {
@@ -33,7 +44,7 @@
 .topbar-account {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 10px;
 }
 
 .topbar-profile {
@@ -42,12 +53,14 @@
     align-items: center;
     gap: 5px;
     padding: 8px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
     color: #64748b;
     font-size: 0.9rem;
     white-space: nowrap;
     text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .topbar-profile strong {
@@ -57,6 +70,7 @@
 .topbar-profile:hover {
     border-color: #0f766e;
     background: #f0fdfa;
+    color: #334155;
 }
 
 .topbar-profile:focus-visible {
@@ -70,17 +84,27 @@
     align-items: center;
     justify-content: center;
     padding: 8px 14px;
-    border-radius: 7px;
+    border: 1px solid #0f766e;
+    border-radius: 9px;
     background: #0f766e;
     color: #fff;
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(15, 118, 110, 0.16);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .topbar-logout:hover {
+    border-color: #115e59;
     background: #115e59;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.22);
+    transform: translateY(-1px);
+}
+
+.topbar-logout:active {
+    transform: translateY(0);
 }
 
 .topbar-logout:focus-visible {

@@ -18,11 +18,13 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                 <h1>Gestion des commandes</h1>
                 <p>Consultez les commandes du restaurant et leur statut.</p>
             </div>
+            <nav class="page-actions" aria-label="Actions principales">
                 <a class="button-link" href="/commande">+ Créer une commande</a>
-            <?php if ($user['id_role'] === 1) { ?>
-                <a class="button-link" href="/dashboard">Tableau de bord</a>
-                <a class="button-link" href="/plat">Gérer les plats</a>
-            <?php } ?>
+                <?php if ($user['id_role'] === 1) { ?>
+                    <a class="button-link button-link-secondary" href="/dashboard">Tableau de bord</a>
+                    <a class="button-link button-link-secondary" href="/plat">Gérer les plats</a>
+                <?php } ?>
+            </nav>
         </header>
 
         <?php if (($_GET['paiement'] ?? '') === 'success'): ?>

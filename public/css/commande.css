@@ -31,6 +31,13 @@ body {
     margin-bottom: 24px;
 }
 
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
 .back-link {
     color: #0f766e;
     font-size: 0.9rem;
@@ -43,16 +50,45 @@ body {
     align-items: center;
     justify-content: center;
     padding: 10px 18px;
-    border-radius: 7px;
+    border: 1px solid #0f766e;
+    border-radius: 9px;
     background: #0f766e;
     color: #fff;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(15, 118, 110, 0.14);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .button-link:hover {
+    border-color: #115e59;
     background: #115e59;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+    transform: translateY(-1px);
+}
+
+.button-link:active {
+    transform: translateY(0);
+}
+
+.button-link:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 3px;
+}
+
+.button-link-secondary {
+    border-color: #cbd5e1;
+    background: #fff;
+    color: #0f766e;
+    box-shadow: none;
+}
+
+.button-link-secondary:hover {
+    border-color: #0f766e;
+    background: #f0fdfa;
+    color: #115e59;
+    box-shadow: 0 3px 8px rgba(15, 118, 110, 0.12);
 }
 
 .action-link {
@@ -292,8 +328,13 @@ td .quantity {
     min-height: 40px;
     padding: 8px 12px;
     border: 1px solid #cbd5e1;
+    border-radius: 8px;
     background: #fff;
     color: #334155;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
 .pagination button:hover:not(:disabled),
@@ -301,6 +342,15 @@ td .quantity {
     border-color: #0f766e;
     background: #0f766e;
     color: #fff;
+}
+
+.pagination button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.pagination button:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 2px;
 }
 
 .pagination button:disabled {
@@ -372,6 +422,10 @@ button:hover {
     .section-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .page-actions {
+        justify-content: flex-start;
     }
 
     .order-settings {

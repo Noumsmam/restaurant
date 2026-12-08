@@ -74,7 +74,8 @@ h1 {
     font-size: 0.92rem;
     font-weight: 650;
     text-decoration: none;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .button-primary {
@@ -84,6 +85,8 @@ h1 {
 
 .button-primary:hover {
     background: #115e59;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+    transform: translateY(-1px);
 }
 
 .button-secondary {
@@ -95,6 +98,16 @@ h1 {
 .button-secondary:hover {
     border-color: #0f766e;
     background: #f0fdfa;
+    transform: translateY(-1px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 3px;
 }
 
 .summary-grid {
@@ -349,6 +362,7 @@ tbody tr:last-child td {
     font: inherit;
     font-weight: 600;
     cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
 .pagination button:hover:not(:disabled),
@@ -356,6 +370,15 @@ tbody tr:last-child td {
     border-color: #0f766e;
     background: #0f766e;
     color: #fff;
+}
+
+.pagination button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.pagination button:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 2px;
 }
 
 .pagination button:disabled {
