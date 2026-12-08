@@ -185,7 +185,7 @@ ligne_commande (id, quantite, prix_unitaire, #id_commande, #id_plat)
 
 - [ x ] Dépôt Git propre, avec un historique de commits lisible
 - [  ] `README` expliquant comment installer et lancer le projet
-- [ x ] Base SQLite créée par script
+- [  ] Base SQLite créée par script
 - [  ] Liste des clients affichée depuis la base
 
 **Adresse du derux pistes de recherche commencées
@@ -207,7 +207,7 @@ Une ligne par séance de travail.
 | 7 dec | 2h | profil / modifier mdp |||
 | 7 dec| 1h30 | validation donnees |||
 | 7 dec | 2h |dashboard / pagination dashboard ||
-| 8 dec | 30min |supprimer plat ajustement + ajustement css |||
+| 8 dec | 30min |supprimer plat ajustement + ajustement css ||| 
   
 
 
@@ -217,8 +217,8 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | Authentification / autorisation |
-| Membre 2 | Pagination / dashboard / backoffice commande |
+| Membre 1 | Securite / Authentification / CRUD / Profil |
+| Membre 2 | Pagination / dashboard / backoffice commande / Conception base |
 
 ---
 
