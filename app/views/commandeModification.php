@@ -79,8 +79,13 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                                 $quantity = $quantites[(int) $plat['id']] ?? 0;
                                 ?>
                                 <tr data-category="<?= $escape($plat['id_categorie']) ?>"
-                                    data-search="<?= $escape($plat['libelle'] . ' ' . $categoryLabel) ?>">
-                                    <th scope="row"><?= $escape($plat['libelle']) ?></th>
+                                    data-search="<?= $escape($plat['libelle'] . ' ' . $categoryLabel . ' ' . $plat['description']) ?>">
+                                    <th scope="row">
+                                        <?= $escape($plat['libelle']) ?>
+                                        <?php if ($plat['description'] !== ''): ?>
+                                            <small class="plate-description"><?= $escape($plat['description']) ?></small>
+                                        <?php endif; ?>
+                                    </th>
                                     <td><?= $escape($categoryLabel) ?></td>
                                     <td class="price"><?= number_format((float) $plat['prix'], 0, ',', ' ') ?> Ar</td>
                                     <td>

@@ -10,7 +10,7 @@
         }
 
         public function getAllPlats(){
-            $query = "SELECT plats.id, plats.libelle, plats.id_categorie, plats.prix,
+            $query = "SELECT plats.id, plats.libelle, plats.description, plats.id_categorie, plats.prix,
                              categorie.libelle AS categorie,
                              categorie_mere.libelle AS categorie_mere
                       FROM plats
@@ -42,10 +42,12 @@
             return $stmt->fetch(\PDO::FETCH_ASSOC);
         }
 
-        public function createPlats($libelle,$idCategorie,$prix){
-            $query = "INSERT INTO plats (libelle,id_categorie,prix) VALUES (:libelle,:idCategorie,:prix)";
+        public function createPlats($libelle, $description, $idCategorie, $prix){
+            $query = "INSERT INTO plats (libelle,description,id_categorie,prix)
+                      VALUES (:libelle,:description,:idCategorie,:prix)";
             $stmt = $this->db->prepare($query);
             $stmt->bindParam(':libelle', $libelle, \PDO::PARAM_STR);
+            $stmt->bindParam(':description', $description, \PDO::PARAM_STR);
             $stmt->bindParam(':idCategorie', $idCategorie, \PDO::PARAM_STR);
             $stmt->bindParam(':prix', $prix, \PDO::PARAM_STR);
             $stmt->execute();
@@ -58,11 +60,15 @@
             return $stmt->execute();
         }
 
-        public function updatePlats($id, $libelle, $idCategorie, $prix){
-            $query = "UPDATE plats SET libelle = :libelle, id_categorie = :idCategorie, prix = :prix WHERE id = :id";
+        public function updatePlats($id, $libelle, $description, $idCategorie, $prix){
+            $query = "UPDATE plats
+                      SET libelle = :libelle, description = :description,
+                          id_categorie = :idCategorie, prix = :prix
+                      WHERE id = :id";
             $stmt = $this->db->prepare($query);
             $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
             $stmt->bindParam(':libelle', $libelle, \PDO::PARAM_STR);
+            $stmt->bindParam(':description', $description, \PDO::PARAM_STR);
             $stmt->bindParam(':idCategorie', $idCategorie, \PDO::PARAM_STR);
             $stmt->bindParam(':prix', $prix, \PDO::PARAM_STR);
             return $stmt->execute();

@@ -26,6 +26,7 @@ $router->group('', function(Router $router) use ($app) {
 	$router->get('/login', [$utilisateurControlleur, 'loginPage']);
 	$router->post('/login', [$utilisateurControlleur, 'login']);
 	$router->get('/', [PlatControlleur::class, 'menuPublic']);
+	$router->get('/plat/@id', [PlatControlleur::class, 'detailsPlat']);
 	
 	$router->group('', function (Router $router) use ($utilisateurControlleur) {
 		$router->get('/logout', [$utilisateurControlleur, 'logout']);

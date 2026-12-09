@@ -25,6 +25,7 @@ CREATE TABLE categorie (
 CREATE TABLE plats (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     libelle TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
     id_categorie INTEGER NOT NULL,
     prix REAL NOT NULL,
     FOREIGN KEY (id_categorie) REFERENCES categorie(id)
@@ -76,75 +77,75 @@ INSERT INTO categorie (libelle, id_mere) VALUES
 ('Plats à la carte', 2),
 ('Desserts', 2);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Jus Le Fruit 1L', (SELECT id FROM categorie WHERE libelle = 'Jus naturels'), 8000),
-('Jus Le Fruit au verre', (SELECT id FROM categorie WHERE libelle = 'Jus naturels'), 3000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Jus Le Fruit 1L', 'Jus de fruits en bouteille de 1 litre.', (SELECT id FROM categorie WHERE libelle = 'Jus naturels'), 8000),
+('Jus Le Fruit au verre', 'Jus de fruits servi au verre.', (SELECT id FROM categorie WHERE libelle = 'Jus naturels'), 3000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Eau Vive 50cl', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 2500),
-('Eau Vive 1,5L', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 6000),
-('Cristalline 1L', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 5000),
-('Tonic / Cristal 1L', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 6000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Eau Vive 50cl', 'Eau en bouteille de 50 cl.', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 2500),
+('Eau Vive 1,5L', 'Eau en bouteille de 1,5 litre.', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 6000),
+('Cristalline 1L', 'Eau Cristalline en bouteille de 1 litre.', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 5000),
+('Tonic / Cristal 1L', 'Tonic ou eau Cristal en bouteille de 1 litre.', (SELECT id FROM categorie WHERE libelle = 'Eaux minérales et gazeuses'), 6000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - Canette 33cl', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 4500),
-('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 30cl', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 3000),
-('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 50cl', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 3500),
-('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 1L', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 6000),
-('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 1,5L', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 8000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - Canette 33cl', 'Boisson gazeuse au choix, servie en canette de 33 cl.', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 4500),
+('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 30cl', 'Boisson gazeuse au choix, format 30 cl.', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 3000),
+('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 50cl', 'Boisson gazeuse au choix, format 50 cl.', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 3500),
+('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 1L', 'Boisson gazeuse au choix, bouteille de 1 litre.', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 6000),
+('STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 1,5L', 'Boisson gazeuse au choix, bouteille de 1,5 litre.', (SELECT id FROM categorie WHERE libelle = 'Boissons gazeuses'), 8000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Fresh 65cl', (SELECT id FROM categorie WHERE libelle = 'Bières'), 6000),
-('THB 65cl', (SELECT id FROM categorie WHERE libelle = 'Bières'), 8000),
-('Gold Blanche Canette', (SELECT id FROM categorie WHERE libelle = 'Bières'), 7000),
-('Gold Blanche 50cl', (SELECT id FROM categorie WHERE libelle = 'Bières'), 6000),
-('Beaufort Canette', (SELECT id FROM categorie WHERE libelle = 'Bières'), 9000),
-('Beaufort 50cl', (SELECT id FROM categorie WHERE libelle = 'Bières'), 8500);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Fresh 65cl', 'Bière Fresh en bouteille de 65 cl.', (SELECT id FROM categorie WHERE libelle = 'Bières'), 6000),
+('THB 65cl', 'Bière THB en bouteille de 65 cl.', (SELECT id FROM categorie WHERE libelle = 'Bières'), 8000),
+('Gold Blanche Canette', 'Bière blanche Gold servie en canette.', (SELECT id FROM categorie WHERE libelle = 'Bières'), 7000),
+('Gold Blanche 50cl', 'Bière blanche Gold en bouteille de 50 cl.', (SELECT id FROM categorie WHERE libelle = 'Bières'), 6000),
+('Beaufort Canette', 'Bière Beaufort servie en canette.', (SELECT id FROM categorie WHERE libelle = 'Bières'), 9000),
+('Beaufort 50cl', 'Bière Beaufort en bouteille de 50 cl.', (SELECT id FROM categorie WHERE libelle = 'Bières'), 8500);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('JW Red 1L', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 250000),
-('Sir Pitterson 1L', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 220000),
-('John Peter''s Black 70cl', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 85000),
-('John Peter''s Jaune 70cl', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 75000),
-('Saint James Rouge', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 55000),
-('303 Vanille / Coconut / Combava', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 55000),
-('Renala', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 55000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('JW Red 1L', 'Whisky JW Red en bouteille de 1 litre.', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 250000),
+('Sir Pitterson 1L', 'Whisky Sir Pitterson en bouteille de 1 litre.', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 220000),
+('John Peter''s Black 70cl', 'Whisky John Peter''s Black en bouteille de 70 cl.', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 85000),
+('John Peter''s Jaune 70cl', 'Whisky John Peter''s Jaune en bouteille de 70 cl.', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 75000),
+('Saint James Rouge', 'Spiritueux Saint James Rouge.', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 55000),
+('303 Vanille / Coconut / Combava', 'Spiritueux 303 aux parfums vanille, coconut ou combava.', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 55000),
+('Renala', 'Spiritueux Renala.', (SELECT id FROM categorie WHERE libelle = 'Whiskys'), 55000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Matsiatra Blanc / Nectar 75cl', (SELECT id FROM categorie WHERE libelle = 'Vins'), 40000),
-('Matsiatra Rouge 75cl', (SELECT id FROM categorie WHERE libelle = 'Vins'), 35000),
-('Maroparasy Blanc', (SELECT id FROM categorie WHERE libelle = 'Vins'), 40000),
-('Tongasoa Blanc 75cl', (SELECT id FROM categorie WHERE libelle = 'Vins'), 25000),
-('RN7 Rouge 75cl', (SELECT id FROM categorie WHERE libelle = 'Vins'), 20000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Matsiatra Blanc / Nectar 75cl', 'Vin blanc ou Nectar Matsiatra en bouteille de 75 cl.', (SELECT id FROM categorie WHERE libelle = 'Vins'), 40000),
+('Matsiatra Rouge 75cl', 'Vin rouge Matsiatra en bouteille de 75 cl.', (SELECT id FROM categorie WHERE libelle = 'Vins'), 35000),
+('Maroparasy Blanc', 'Vin blanc Maroparasy.', (SELECT id FROM categorie WHERE libelle = 'Vins'), 40000),
+('Tongasoa Blanc 75cl', 'Vin blanc Tongasoa en bouteille de 75 cl.', (SELECT id FROM categorie WHERE libelle = 'Vins'), 25000),
+('RN7 Rouge 75cl', 'Vin rouge RN7 en bouteille de 75 cl.', (SELECT id FROM categorie WHERE libelle = 'Vins'), 20000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Omelette au fromage ou tomates', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 6000),
-('Œufs brouillés', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 5000),
-('Œufs sur plat', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 4000),
-('Boissons chaudes (Thé noir, Thé vert, Café ou Chocolat chaud)', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 3000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Omelette au fromage ou tomates', 'Omelette préparée au fromage ou aux tomates.', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 6000),
+('Œufs brouillés', 'Œufs battus et cuits à la poêle.', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 5000),
+('Œufs sur plat', 'Œufs cuits au plat.', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 4000),
+('Boissons chaudes (Thé noir, Thé vert, Café ou Chocolat chaud)', 'Thé noir, thé vert, café ou chocolat chaud.', (SELECT id FROM categorie WHERE libelle = 'Petits déjeuners'), 3000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Nuggets de poulet', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 9000),
-('Nuggets de poisson', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 9000),
-('Nems croustillants', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 7000),
-('Panier de frites maison', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 5000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Nuggets de poulet', 'Morceaux de poulet panés et croustillants.', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 9000),
+('Nuggets de poisson', 'Morceaux de poisson panés et croustillants.', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 9000),
+('Nems croustillants', 'Nems frits servis croustillants.', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 7000),
+('Panier de frites maison', 'Frites préparées maison.', (SELECT id FROM categorie WHERE libelle = 'Snacks & encas'), 5000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Soupe Spéciale DÉTOUR (Vantan, boulettes de viande, calmars, crevettes, émincé d’œufs, tsatsion)', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 20000),
-('Tsock Gourmand (Boulettes de poisson et viande, crevettes, calmars, tsaisou, croûtons, jaune d’œuf)', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 20000),
-('Mine Sao Spécial Gourmande', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 20000),
-('Mine Sao Classique', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 12000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Soupe Spéciale DÉTOUR (Vantan, boulettes de viande, calmars, crevettes, émincé d’œufs, tsatsion)', 'Soupe avec vantan, boulettes de viande, calmars, crevettes, œufs émincés et tsatsion.', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 20000),
+('Tsock Gourmand (Boulettes de poisson et viande, crevettes, calmars, tsaisou, croûtons, jaune d’œuf)', 'Soupe garnie de boulettes de poisson et de viande, crevettes, calmars, tsaisou, croûtons et jaune d’œuf.', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 20000),
+('Mine Sao Spécial Gourmande', 'Mine Sao dans une version spéciale et gourmande.', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 20000),
+('Mine Sao Classique', 'Mine Sao dans sa version classique.', (SELECT id FROM categorie WHERE libelle = 'Soupes & pâtes'), 12000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Porc caramélisé', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 20000),
-('Bol renversé mixte', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 20000),
-('Poulet crémeux aux champignons', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 15000),
-('Pavé de thon à la crème de coco', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 12000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Porc caramélisé', 'Porc cuisiné avec une sauce caramélisée.', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 20000),
+('Bol renversé mixte', 'Bol renversé préparé avec une garniture mixte.', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 20000),
+('Poulet crémeux aux champignons', 'Poulet accompagné d’une sauce crémeuse aux champignons.', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 15000),
+('Pavé de thon à la crème de coco', 'Pavé de thon servi avec une crème de coco.', (SELECT id FROM categorie WHERE libelle = 'Plats à la carte'), 12000);
 
-INSERT INTO plats (libelle, id_categorie, prix) VALUES
-('Glace (2 boules)', (SELECT id FROM categorie WHERE libelle = 'Desserts'), 10000),
-('Crêpes aux confitures', (SELECT id FROM categorie WHERE libelle = 'Desserts'), 6000),
-('Banane flambée', (SELECT id FROM categorie WHERE libelle = 'Desserts'), 6000);
+INSERT INTO plats (libelle, description, id_categorie, prix) VALUES
+('Glace (2 boules)', 'Deux boules de glace.', (SELECT id FROM categorie WHERE libelle = 'Desserts'), 10000),
+('Crêpes aux confitures', 'Crêpes servies avec des confitures.', (SELECT id FROM categorie WHERE libelle = 'Desserts'), 6000),
+('Banane flambée', 'Banane préparée flambée.', (SELECT id FROM categorie WHERE libelle = 'Desserts'), 6000);
 
 INSERT INTO resto_table (libelle) VALUES
 ('Table 1'),

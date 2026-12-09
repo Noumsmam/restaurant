@@ -1,6 +1,7 @@
 <?php
 $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $libelle = $libelle ?? '';
+$description = $description ?? '';
 $categorieSelectionnee = (string) ($categorieSelectionnee ?? '');
 $prix = $prix ?? '';
 ?>
@@ -42,6 +43,11 @@ $prix = $prix ?? '';
                         value="<?= $escape($libelle) ?>"
                         required
                     >
+                </div>
+
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3"><?= $escape($description) ?></textarea>
                 </div>
 
                 <div class="field">

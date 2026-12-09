@@ -199,7 +199,8 @@ label {
 }
 
 select,
-input {
+input,
+textarea {
     width: 100%;
     min-height: 42px;
     padding: 9px 11px;
@@ -208,6 +209,10 @@ input {
     background: #fff;
     color: inherit;
     font: inherit;
+}
+
+textarea {
+    resize: vertical;
 }
 
 .section-heading {
@@ -287,6 +292,14 @@ th[aria-sort="descending"] .table-sort-button::after {
 tbody th {
     min-width: 230px;
     font-weight: 600;
+}
+
+.plate-description {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.85em;
+    font-weight: 400;
 }
 
 td {
