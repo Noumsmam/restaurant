@@ -268,7 +268,7 @@ Une ligne par séance de travail.
 
 **Points réussis :** presque toute
 
-**Difficultés principales du projet :** la partie pagination 
+**Difficultés principales du projet :** la partie pagination, seed les donnees  
 
 **Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :**  filtre flght , validation donnees flight
 

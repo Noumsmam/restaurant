@@ -110,6 +110,52 @@ h1 {
     outline-offset: 3px;
 }
 
+.date-filter {
+    margin-bottom: 24px;
+    padding: 18px 20px;
+    border: 1px solid #e3ebe8;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.date-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.date-filter-field {
+    display: grid;
+    gap: 6px;
+}
+
+.date-filter-field label {
+    color: #485651;
+    font-size: 0.84rem;
+    font-weight: 650;
+}
+
+.date-filter-field input {
+    min-height: 44px;
+    padding: 9px 11px;
+    border: 1px solid #d7e2de;
+    border-radius: 9px;
+    color: #17211f;
+    font: inherit;
+}
+
+.date-filter-field input:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 2px;
+}
+
+.date-filter-error {
+    margin: 12px 0 0;
+    color: #b91c1c;
+    font-size: 0.9rem;
+}
+
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -341,49 +387,36 @@ tbody tr:last-child td {
 
 .pagination {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 7px;
     margin-top: 18px;
 }
 
-.pagination:empty {
-    display: none;
-}
-
-.pagination button {
-    min-width: 40px;
+.pagination-link {
+    display: inline-flex;
     min-height: 40px;
+    align-items: center;
     padding: 8px 12px;
     border: 1px solid #d7e2de;
     border-radius: 7px;
     background: #fff;
     color: #33423e;
-    font: inherit;
     font-weight: 600;
-    cursor: pointer;
+    text-decoration: none;
     transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.pagination button:hover:not(:disabled),
-.pagination button[aria-current="page"] {
+.pagination-link:hover {
     border-color: #0f766e;
     background: #0f766e;
     color: #fff;
-}
-
-.pagination button:hover:not(:disabled) {
     transform: translateY(-1px);
 }
 
-.pagination button:focus-visible {
+.pagination-link:focus-visible {
     outline: 3px solid rgba(15, 118, 110, 0.3);
     outline-offset: 2px;
-}
-
-.pagination button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
 }
 
 .empty-state p {

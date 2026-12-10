@@ -21,9 +21,9 @@ Depuis la racine du projet, ajoutez les données de démonstration avec :
 php seed.php
 ```
 
-Cette commande ajoute un compte employé et trois commandes de test. Elle ne les
-ajoute qu'une seule fois. Identifiants du compte de test : `demo.employe@resto.local`
-avec le mot de passe `password`.
+Cette commande ajoute un compte employé et trois commandes de test à des dates
+différentes après aujourd'hui. Elle ne les ajoute qu'une seule fois. Identifiants
+du compte de test : `demo.employe@resto.local` avec le mot de passe `password`.
 
 Pour restaurer la base à son état initial défini dans `base/Base.sql` (cette
 opération supprime les données présentes), exécutez :

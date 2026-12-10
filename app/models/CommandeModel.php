@@ -16,6 +16,67 @@
             return $stmt->fetchAll(\PDO::FETCH_ASSOC);
         }
 
+        public function getCurrentLocalDate(): string {
+            return (string) $this->db->query("SELECT date('now', 'localtime')")->fetchColumn();
+        }
+
+        public function getCommandesForDateRange(
+            string $dateDebut,
+            string $dateFinExclusive,
+            int $limit,
+            int $offset
+        ): array {
+            $query = "SELECT commande.id, commande.id_table, status_commande.libelle, commande.date_commande
+                      FROM commande
+                      JOIN status_commande ON commande.id_status = status_commande.id
+                      WHERE commande.date_commande >= :date_debut
+                        AND commande.date_commande < :date_fin
+                      ORDER BY commande.date_commande DESC
+                      LIMIT :limit OFFSET :offset";
+            $stmt = $this->db->prepare($query);
+            $stmt->bindValue(':date_debut', $dateDebut, \PDO::PARAM_STR);
+            $stmt->bindValue(':date_fin', $dateFinExclusive, \PDO::PARAM_STR);
+            $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
+            $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
+            $stmt->execute();
+
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
+
+        public function countCommandesForDateRange(string $dateDebut, string $dateFinExclusive): int {
+            $query = "SELECT COUNT(*)
+                      FROM commande
+                      WHERE date_commande >= :date_debut
+                        AND date_commande < :date_fin";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute([
+                'date_debut' => $dateDebut,
+                'date_fin' => $dateFinExclusive,
+            ]);
+
+            return (int) $stmt->fetchColumn();
+        }
+
+        public function getSummaryForDateRange(string $dateDebut, string $dateFinExclusive): array {
+            $query = "SELECT COUNT(DISTINCT commande.id) AS nombre_commandes,
+                             COALESCE(SUM(ligne_commande.quantite * ligne_commande.prix_unitaire), 0) AS chiffre_affaires
+                      FROM commande
+                      LEFT JOIN ligne_commande ON ligne_commande.id_commande = commande.id
+                      WHERE commande.date_commande >= :date_debut
+                        AND commande.date_commande < :date_fin";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute([
+                'date_debut' => $dateDebut,
+                'date_fin' => $dateFinExclusive,
+            ]);
+            $summary = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+            return [
+                'nombreCommandes' => (int) $summary['nombre_commandes'],
+                'chiffreAffaires' => (float) $summary['chiffre_affaires'],
+            ];
+        }
+
         public function getCommandeEnAttente() {
             $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande FROM commande JOIN status_commande  ON commande.id_status = status_commande.id WHERE status_commande.id = 1 ORDER BY commande.date_commande DESC";
             $stmt = $this->db->prepare($query);

@@ -179,10 +179,13 @@ function seedTestData(PDO $pdo): bool
             'Bol renversé mixte' => getProduct($pdo, 'Bol renversé mixte'),
         ];
 
-        $today = (string) $pdo->query("SELECT date('now', 'localtime')")->fetchColumn();
+        $today = new DateTimeImmutable(
+            (string) $pdo->query("SELECT date('now', 'localtime')")->fetchColumn()
+        );
         $orders = [
             [
                 'table' => 'Table 1',
+                'days_ahead' => 1,
                 'time' => '09:15:00',
                 'status' => 'En attente',
                 'items' => [
@@ -192,6 +195,7 @@ function seedTestData(PDO $pdo): bool
             ],
             [
                 'table' => 'Table 2',
+                'days_ahead' => 2,
                 'time' => '10:30:00',
                 'status' => 'Payée',
                 'items' => [
@@ -201,6 +205,7 @@ function seedTestData(PDO $pdo): bool
             ],
             [
                 'table' => 'Table 3',
+                'days_ahead' => 3,
                 'time' => '11:45:00',
                 'status' => 'En attente',
                 'items' => [
@@ -224,7 +229,8 @@ function seedTestData(PDO $pdo): bool
 
         foreach ($orders as $order) {
             $tableId = getIdByLabel($pdo, 'resto_table', $order['table']);
-            $date = $today . ' ' . $order['time'];
+            $date = $today->modify('+' . $order['days_ahead'] . ' days')->format('Y-m-d')
+                . ' ' . $order['time'];
 
             $existingOrder->execute(['table' => $tableId, 'date' => $date]);
             if ($existingOrder->fetchColumn() !== false) {
@@ -308,7 +314,7 @@ try {
         assertApplicationSchema($pdo);
 
         if (seedTestData($pdo)) {
-            echo "Données de test ajoutées : 3 commandes et un compte employé.\n";
+            echo "Données de test ajoutées : 3 commandes à des dates futures et un compte employé.\n";
             echo "Compte de test : demo.employe@resto.local / password\n";
         } else {
             echo "Les données de test sont déjà présentes ; aucun doublon ajouté.\n";
