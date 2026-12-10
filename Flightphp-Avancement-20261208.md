@@ -156,7 +156,11 @@
 **Requête SQL principale du tableau de bord (à coller) :**
 
 ```sql
-…
+SELECT COUNT(DISTINCT commande.id) AS nombre_commandes,
+                             COALESCE(SUM(ligne_commande.quantite * ligne_commande.prix_unitaire), 0) AS chiffre_affaires
+                      FROM commande
+                      LEFT JOIN ligne_commande ON ligne_commande.id_commande = commande.id
+                      WHERE date(commande.date_commande) = date('now', 'localtime')";
 ```
 
 ---
@@ -189,10 +193,10 @@
 ## Étape 9 : Design finalisé
 
 - [ x ] Charte d'une page (logo, couleur principale, couleur d'accent, ton des messages)
-- [ ] Composants cohérents (trois niveaux de boutons au maximum, champs et tableaux homogènes)
+- [ x ] Composants cohérents (trois niveaux de boutons au maximum, champs et tableaux homogènes)
 - [ ] Contraste du texte vérifié avec un outil (valeur mesurée : …)
 - [ ] Affichage correct sur téléphone
-- [ ] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
+- [ x ] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
 
 **Remarques de la personne qui a testé et corrections apportées :**
 
@@ -212,7 +216,7 @@
 
 - [ x ] S'inscrire, puis se connecter
 - [ x ] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
-- [ ] Créer une commande de deux lignes pour ce client
+- [ x ] Créer une commande de deux lignes pour ce client
 - [ ] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
 - [ x ] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
 - [ x ] Supprimer un élément avec confirmation et vérifier le comportement des données liées
@@ -233,11 +237,11 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+cote design de bouton. Le placement des boutons non coherente 
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-…
+notion de validation sur flight 
 
 ---
 
@@ -262,10 +266,10 @@ Une ligne par séance de travail.
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** presque toute
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** la partie pagination 
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :**  filtre flght , validation donnees flight
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** journal d action 
