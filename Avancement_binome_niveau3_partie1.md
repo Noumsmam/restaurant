@@ -38,8 +38,8 @@
 |---|---|---|---|
 | 1 | Mot de passe oublié | Termine | 7 dec |
 | 2 | Vérification de l'adresse e-mail | A faire |  |
-| 3 | Journal des actions sensibles | À faire | … |
-| 4 | Historique des changements de statut des commandes | À faire | … |
+| 3 | Journal des actions sensibles | Termine | 11 dec |
+| 4 | Historique des changements de statut des commandes | Terminer | 11 dec |
 | 5 | Tests de sécurité de la partie 1 | Termine | 7 dec |
 | 6 | Jalon de la partie 1 | Termine | 7 dec |
 
@@ -90,19 +90,21 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table `AuditLog` ajoutée au schéma | [ ] | … | … |
+| Table `AuditLog` ajoutée au schéma | [ x ] | 11 dec | ETU004015 |
 | Connexions échouées enregistrées | [ ] | … | … |
-| Suppressions (logiques et définitives) enregistrées | [ ] | … | … |
+| Suppressions (logiques et définitives) enregistrées | [ x ] | 11 dec | ETU004015 |
 | Changements de rôle enregistrés | [ ] | … | … |
-| Écran `/admin/journal` réservé à l'administrateur | [ ] | … | … |
+| Écran `/admin/journal` réservé à l'administrateur | [ x ] | 11 dec | ETU004015 |
 | Liste paginée avec filtre par action, utilisateur et date | [ ] | … | … |
-| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [ ] | … | … |
+| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [ x ] | 11 dec | ETU004015 |
 
 **Liste des actions journalisées et justification de chacune :**
 
 | Action | Raison de la journaliser |
 |---|---|
-| … | … |
+| suppression | il est important de voir qui supprime et touche a la base |
+| connexion | suivie des connexion des utilisateur |
+
 
 ---
 
@@ -110,16 +112,16 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [ ] | … | … |
-| Enregistrement automatique à chaque changement de statut | [ ] | … | … |
+| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [ x ] | 11 dec | ETU004015 |
+| Enregistrement automatique à chaque changement de statut | [ x ] | 11 dec | ETU004015 |
 | Affichage chronologique dans le détail d'une commande | [ ] | … | … |
-| Transitions de statut autorisées définies et contrôlées côté serveur | [ ] | … | … |
+| Transitions de statut autorisées définies et contrôlées côté serveur | [ x ] | 7 dec | ETU004015 |
 
 **Transitions autorisées (à compléter) :**
 
 | Statut de départ | Statuts possibles ensuite | Rôle autorisé |
 |---|---|---|
-| … | … | … |
+| en attente | paye | admin et employe |
 
 ---
 
@@ -131,8 +133,8 @@
 | Jeton de réinitialisation déjà utilisé | Refusé | … |
 | Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | … |
 | Plusieurs demandes rapprochées | Limite appliquée | … |
-| Accès au journal avec un compte non administrateur | Refus (403) | … |
-| Changement de statut non autorisé par un utilisateur | Refus | … |
+| Accès au journal avec un compte non administrateur | Refus (403) | acces refuse |
+| Changement de statut non autorisé par un utilisateur | Refus | erreur de permission |
 
 **Autres tests réalisés :** …
 
@@ -140,10 +142,10 @@
 
 ## Étape 6 : Jalon de la partie 1
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [ x ] Dépôt Git propre, avec un historique de commits lisible
 - [ ] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
-- [ ] `schema.sql` et `seed.sql` à jour
-- [ ] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
+- [ x ] `schema.sql` et `seed.sql` à jour
+- [ x ] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
 **Adresse du dernier commit : …**
 
@@ -155,7 +157,9 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| generation de code/ explication | copilote | comment ajouter ces tables sans drop le base | pas de doublon de table | service.php |
+|idee de conception|claude|donne moi un exemple de table pour un historique d action|---|---|
+
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
@@ -169,7 +173,8 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 11 dec | 2h30 | historique | … | … |
+| 11 dec | 3h10 | token | … | gestion de la duree et des doublons |
 
 ---
 
@@ -177,8 +182,8 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre 1 (ETU 1) | authentification/backoffice utilisateur et role  |
+| Membre 2 (ETU 2) | affichage/backoffice commande/ pagination |
 
 ---
 
@@ -186,8 +191,8 @@ Une ligne par séance de travail.
 
 **Points réussis :** …
 
-**Difficultés principales :** …
+**Difficultés principales :** la gestion de token
 
-**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** …
+**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** gestion de token
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** gestion de token + journal audit
