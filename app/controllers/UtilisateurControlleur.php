@@ -4,6 +4,7 @@ namespace app\controllers;
 
 use app\models\UtilisateurModel;
 use app\models\RoleModel;
+use app\models\PasswordResetModel;
 use flight\Engine;
 use Flight;
 use Valitron\Validator;
@@ -73,6 +74,136 @@ class UtilisateurControlleur {
 
     public function loginPage() {
         Flight::render('login');
+    }
+
+    public function motDePasseOubliePage() {
+        Flight::render('motDePasseOublie');
+    }
+
+    public function mdpOublier(){
+        $email = Flight::request()->data->email;
+        $utilisateurModel = new UtilisateurModel();
+        $utilisateur = $utilisateurModel->getUtilisateurByEmail($email);
+
+        $validator = new Validator(['email' => $email], [], 'fr');
+        $validator->labels([
+            'email' => "L’adresse e-mail",
+        ]);
+        $validator->rule('required', ['email']);
+        $validator->rule('email', 'email');
+
+        if (!$validator->validate()) {
+            Flight::render('motDePasseOublie', [
+                'errors' => $validator->errors(),
+                'values' => ['email' => $email],
+            ]);
+            return;
+        }
+
+        if (!$utilisateur) {
+            Flight::render('motDePasseOublie', [
+                'error' => 'Aucun utilisateur trouvé avec cet email.',
+                'values' => ['email' => $email],
+            ]);
+            return;
+        }
+
+        $jeton = bin2hex(random_bytes(32));
+        $expiration = date('Y-m-d H:i:s', time() + 10000);
+
+        $passwordResetModel = new PasswordResetModel();
+        $passwordResetModel->createPasswordReset($email, $jeton, $expiration);
+
+        $lien = "http://localhost:8000/nouveau-mot-de-passe?token=$jeton";
+
+        file_put_contents(
+            __DIR__ . '/../../storage/password-reset.log',
+            $email . ': [' . date('Y-m-d H:i:s') . '] ' . $lien . PHP_EOL,
+            FILE_APPEND
+        );
+
+        Flight::render('motDePasseOublie', [
+            'message' => 'Un lien de réinitialisation a été envoyé à votre adresse e-mail.',
+        ]);
+    }
+
+    public function nouveauMotDePassePage() {
+        $token = Flight::request()->query->token ?? '';
+        if (!is_string($token) || $token === '') {
+            $this->app->response()->status(400);
+            Flight::render('erreurs/invalidToken');
+            return;
+        }
+
+        $passwordResetModel = new PasswordResetModel();
+        $passwordReset = $passwordResetModel->getPasswordResetByToken($token);
+
+        if (!$passwordReset || strtotime($passwordReset['expiration_date']) < time()) {
+            $this->app->response()->status(410);
+            Flight::render('erreurs/invalidToken');
+            return;
+        }
+
+        Flight::render('nouveauMotDePasse', ['token' => $token]);
+    }
+
+    public function updateMotDePasseOublie() {
+        $token = Flight::request()->data->token ?? '';
+        $nouveauMotDePasse = Flight::request()->data->nouveau_mot_de_passe ?? '';
+        $confirmationMotDePasse = Flight::request()->data->confirmation_mot_de_passe ?? '';
+
+        $validator = new Validator([
+            'token' => $token,
+            'nouveau_mot_de_passe' => $nouveauMotDePasse,
+            'confirmation_mot_de_passe' => $confirmationMotDePasse
+        ], [], 'fr');
+        $validator->labels([
+            'token' => 'Le jeton',
+            'nouveau_mot_de_passe' => 'Le nouveau mot de passe',
+            'confirmation_mot_de_passe' => 'La confirmation du mot de passe',
+        ]);
+        $validator->rule('required', ['token', 'nouveau_mot_de_passe', 'confirmation_mot_de_passe']);
+        $validator->rule('lengthMin', ['nouveau_mot_de_passe'], 8);
+        $validator->rule('equals', 'confirmation_mot_de_passe', 'nouveau_mot_de_passe')->message('La confirmation du mot de passe doit correspondre au nouveau mot de passe.');
+
+        if (!$validator->validate()) {
+            Flight::render('nouveauMotDePasse', [
+                'errors' => $validator->errors(),
+                'token' => $token,
+            ]);
+            return;
+        }
+
+        if (!is_string($token) || $token === '') {
+            $this->app->response()->status(400);
+            Flight::render('erreurs/invalidToken');
+            return;
+        }
+
+        $passwordResetModel = new PasswordResetModel();
+        $passwordReset = $passwordResetModel->getPasswordResetByToken($token);
+
+        if (!$passwordReset || strtotime($passwordReset['expiration_date']) < time()) {
+            $this->app->response()->status(410);
+            Flight::render('erreurs/invalidToken');
+            return;
+        }
+
+        if ($nouveauMotDePasse !== $confirmationMotDePasse) {
+            Flight::render('nouveauMotDePasse', [
+                'error' => 'La confirmation du mot de passe ne correspond pas.',
+                'token' => $token,
+            ]);
+            return;
+        }
+
+        $utilisateurModel = new UtilisateurModel();
+        $utilisateur = $utilisateurModel->getUtilisateurByEmail($passwordReset['email']);
+        $utilisateurModel->updateUtilisateur($utilisateur['id'], $utilisateur['nom'], $utilisateur['prenom'], $utilisateur['email'], password_hash($nouveauMotDePasse, PASSWORD_DEFAULT), $utilisateur['id_role']);
+
+        $passwordResetModel->deletePasswordResetByToken($token);
+
+        Flight::redirect('/login');
     }
 
     public function profil() {
