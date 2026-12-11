@@ -54,7 +54,7 @@
 |---|---|---|---|
 | Tables `Category` et `Product` ajoutées au schéma | [ x ] | 5 dec | ETU004015 |
 | Liste des produits avec leur catégorie | [ x ] | 5 dec | ETU004015 |
-| Détail d'un produit | [ ] | … | … |
+| Détail d'un produit | [ x ] | 9 dec | ETU003904 |
 | Création et modification d'un produit (prix, stock, catégorie) | [ x ] | 5 dec | ETU003904 |
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ X ] | 5 dec | ETU003904 |
 
