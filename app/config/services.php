@@ -100,48 +100,6 @@ if ($platsTable !== false) {
 	}
 }
 
-$db->exec(
-	'CREATE TABLE IF NOT EXISTS type_action (
-		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		libelle TEXT NOT NULL
-	)'
-);
-$db->exec(
-	"INSERT INTO type_action (libelle)
-	 SELECT 'SUPPRESSION'
-	 WHERE NOT EXISTS (
-		SELECT 1 FROM type_action WHERE libelle = 'SUPPRESSION'
-	)"
-);
-$db->exec(
-	"INSERT INTO type_action (libelle)
-	 SELECT 'CONNEXION'
-	 WHERE NOT EXISTS (
-		SELECT 1 FROM type_action WHERE libelle = 'CONNEXION'
-	)"
-);
-$db->exec(
-	'CREATE TABLE IF NOT EXISTS action_sensible (
-		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		id_user INTEGER NOT NULL,
-		date_action TEXT NOT NULL,
-		id_type INTEGER,
-		FOREIGN KEY (id_type) REFERENCES type_action(id),
-		FOREIGN KEY (id_user) REFERENCES utilisateur(id)
-	)'
-);
-$db->exec(
-	'CREATE TABLE IF NOT EXISTS histo_changement_commande (
-		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		id_commande INTEGER NOT NULL,
-		id_user INTEGER NOT NULL,
-		id_status INTEGER NOT NULL,
-		date_changement TEXT NOT NULL,
-		FOREIGN KEY (id_commande) REFERENCES commande(id),
-		FOREIGN KEY (id_user) REFERENCES utilisateur(id),
-		FOREIGN KEY (id_status) REFERENCES status_commande(id)
-	)'
-);
 
 /**********************************************
  *         Third-Party Integrations           *
