@@ -31,6 +31,16 @@ body {
     margin-bottom: 30px;
 }
 
+.back-link {
+    color: #0f766e;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
 .eyebrow {
     margin: 0 0 8px;
     color: #0f766e;

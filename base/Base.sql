@@ -158,3 +158,14 @@ INSERT INTO role (libelle) VALUES ('Employé');
 
 --le mot de passe est "password"
 INSERT INTO utilisateur (nom, prenom, email, mot_de_passe, id_role) VALUES ('Admin', 'User', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1);
+
+CREATE TABLE histo_changement_commande (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_commande INTEGER NOT NULL,
+    id_user INTEGER NOT NULL,
+    id_status INTEGER NOT NULL,
+    date_changement TEXT NOT NULL,
+    FOREIGN KEY (id_commande) REFERENCES commande(id),
+    FOREIGN KEY (id_user) REFERENCES utilisateur(id),
+    FOREIGN KEY (id_status) REFERENCES status_commande(id)
+);
