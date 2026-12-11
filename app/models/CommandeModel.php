@@ -10,7 +10,11 @@
         }
 
         public function getAllCommande(){
-            $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande FROM commande JOIN status_commande  ON commande.id_status = status_commande.id ORDER BY commande.date_commande DESC";
+            $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande
+                      FROM commande
+                      JOIN status_commande ON commande.id_status = status_commande.id
+                      WHERE commande.delete_at IS NULL
+                      ORDER BY commande.date_commande DESC";
             $stmt = $this->db->prepare($query);
             $stmt->execute();
             return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -31,6 +35,7 @@
                       JOIN status_commande ON commande.id_status = status_commande.id
                       WHERE commande.date_commande >= :date_debut
                         AND commande.date_commande < :date_fin
+                        AND commande.delete_at IS NULL
                       ORDER BY commande.date_commande DESC
                       LIMIT :limit OFFSET :offset";
             $stmt = $this->db->prepare($query);
@@ -46,7 +51,8 @@
         public function countCommandesForDateRange(string $dateDebut, string $dateFinExclusive): int {
             $query = "SELECT COUNT(*)
                       FROM commande
-                      WHERE date_commande >= :date_debut
+                      WHERE delete_at IS NULL
+                        AND date_commande >= :date_debut
                         AND date_commande < :date_fin";
             $stmt = $this->db->prepare($query);
             $stmt->execute([
@@ -62,7 +68,8 @@
                              COALESCE(SUM(ligne_commande.quantite * ligne_commande.prix_unitaire), 0) AS chiffre_affaires
                       FROM commande
                       LEFT JOIN ligne_commande ON ligne_commande.id_commande = commande.id
-                      WHERE commande.date_commande >= :date_debut
+                      WHERE commande.delete_at IS NULL
+                        AND commande.date_commande >= :date_debut
                         AND commande.date_commande < :date_fin";
             $stmt = $this->db->prepare($query);
             $stmt->execute([
@@ -78,7 +85,11 @@
         }
 
         public function getCommandeEnAttente() {
-            $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande FROM commande JOIN status_commande  ON commande.id_status = status_commande.id WHERE status_commande.id = 1 ORDER BY commande.date_commande DESC";
+            $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande
+                      FROM commande
+                      JOIN status_commande ON commande.id_status = status_commande.id
+                      WHERE status_commande.id = 1 AND commande.delete_at IS NULL
+                      ORDER BY commande.date_commande DESC";
             $stmt = $this->db->prepare($query);
             $stmt->execute();
             return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -89,7 +100,8 @@
                              COALESCE(SUM(ligne_commande.quantite * ligne_commande.prix_unitaire), 0) AS chiffre_affaires
                       FROM commande
                       LEFT JOIN ligne_commande ON ligne_commande.id_commande = commande.id
-                      WHERE date(commande.date_commande) = date('now', 'localtime')";
+                      WHERE commande.delete_at IS NULL
+                        AND date(commande.date_commande) = date('now', 'localtime')";
             $stmt = $this->db->prepare($query);
             $stmt->execute();
             $summary = $stmt->fetch(\PDO::FETCH_ASSOC);
@@ -145,7 +157,9 @@
                 $commandeStmt->execute();
                 $idCommande = (int) $this->db->lastInsertId();
 
-                $platStmt = $this->db->prepare("SELECT prix FROM plats WHERE id = :id");
+                $platStmt = $this->db->prepare(
+                    "SELECT prix FROM plats WHERE id = :id AND delete_at IS NULL"
+                );
                 $ligneStmt = $this->db->prepare(
                     "INSERT INTO ligne_commande (id_commande, id_plat, quantite, prix_unitaire)
                      VALUES (:commande, :plat, :quantite, :prix)"
@@ -202,7 +216,7 @@
 
             try {
                 $commandeStmt = $this->db->prepare(
-                    "SELECT id FROM commande WHERE id = :id"
+                    "SELECT id FROM commande WHERE id = :id AND delete_at IS NULL"
                 );
                 $commandeStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
                 $commandeStmt->execute();
@@ -213,11 +227,24 @@
                 }
 
                 $updateStmt = $this->db->prepare(
-                    "UPDATE commande SET id_table = :table WHERE id = :id"
+                    "UPDATE commande
+                     SET id_table = :table
+                     WHERE id = :id AND delete_at IS NULL"
                 );
                 $updateStmt->bindValue(':table', $idTable, \PDO::PARAM_INT);
                 $updateStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
                 $updateStmt->execute();
+
+                $deletedPlatLinesStmt = $this->db->prepare(
+                    "SELECT ligne_commande.id_plat, ligne_commande.quantite, ligne_commande.prix_unitaire
+                     FROM ligne_commande
+                     JOIN plats ON plats.id = ligne_commande.id_plat
+                     WHERE ligne_commande.id_commande = :id
+                       AND plats.delete_at IS NOT NULL"
+                );
+                $deletedPlatLinesStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $deletedPlatLinesStmt->execute();
+                $deletedPlatLines = $deletedPlatLinesStmt->fetchAll(\PDO::FETCH_ASSOC);
 
                 $deleteLignesStmt = $this->db->prepare(
                     "DELETE FROM ligne_commande WHERE id_commande = :id"
@@ -225,7 +252,9 @@
                 $deleteLignesStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
                 $deleteLignesStmt->execute();
 
-                $platStmt = $this->db->prepare("SELECT prix FROM plats WHERE id = :id");
+                $platStmt = $this->db->prepare(
+                    "SELECT prix FROM plats WHERE id = :id AND delete_at IS NULL"
+                );
                 $ligneStmt = $this->db->prepare(
                     "INSERT INTO ligne_commande (id_commande, id_plat, quantite, prix_unitaire)
                      VALUES (:commande, :plat, :quantite, :prix)"
@@ -247,6 +276,14 @@
                     $ligneStmt->execute();
                 }
 
+                foreach ($deletedPlatLines as $ligne) {
+                    $ligneStmt->bindValue(':commande', $idCommande, \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':plat', (int) $ligne['id_plat'], \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':quantite', (int) $ligne['quantite'], \PDO::PARAM_INT);
+                    $ligneStmt->bindValue(':prix', $ligne['prix_unitaire']);
+                    $ligneStmt->execute();
+                }
+
                 $this->db->commit();
                 return true;
             } catch (\Throwable $exception) {
@@ -262,7 +299,7 @@
             $query = "SELECT commande.id, id_table, status_commande.libelle AS statut, date_commande
                       FROM commande
                       JOIN status_commande ON commande.id_status = status_commande.id
-                      WHERE commande.id = :id";
+                      WHERE commande.id = :id AND commande.delete_at IS NULL";
             $stmt = $this->db->prepare($query);
             $stmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
             $stmt->execute();
@@ -289,30 +326,39 @@
         }
 
         public function deleteCommande(int $idCommande): bool {
-            $this->db->beginTransaction();
+            $stmt = $this->db->prepare(
+                "UPDATE commande
+                 SET delete_at = datetime('now', 'localtime')
+                 WHERE id = :id AND delete_at IS NULL"
+            );
+            $stmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+            $stmt->execute();
 
-            try {
-                $deleteLignesStmt = $this->db->prepare(
-                    "DELETE FROM ligne_commande WHERE id_commande = :id"
-                );
-                $deleteLignesStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
-                $deleteLignesStmt->execute();
+            return $stmt->rowCount() === 1;
+        }
 
-                $deleteCommandeStmt = $this->db->prepare(
-                    "DELETE FROM commande WHERE id = :id"
-                );
-                $deleteCommandeStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
-                $deleteCommandeStmt->execute();
+        public function getDeletedCommandes(): array {
+            $query = "SELECT commande.id, commande.id_table, status_commande.libelle,
+                             commande.date_commande, commande.delete_at
+                      FROM commande
+                      JOIN status_commande ON status_commande.id = commande.id_status
+                      WHERE commande.delete_at IS NOT NULL
+                      ORDER BY commande.delete_at DESC, commande.id DESC";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute();
 
-                $this->db->commit();
-                return true;
-            } catch (\Throwable $exception) {
-                if ($this->db->inTransaction()) {
-                    $this->db->rollBack();
-                }
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
 
-                throw $exception;
-            }
+        public function restoreCommande(int $idCommande): bool {
+            $stmt = $this->db->prepare(
+                "UPDATE commande SET delete_at = NULL
+                 WHERE id = :id AND delete_at IS NOT NULL"
+            );
+            $stmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+            $stmt->execute();
+
+            return $stmt->rowCount() === 1;
         }
 
         public function payerCommande(int $idCommande, int $idUser): bool {
@@ -339,6 +385,7 @@
                     "UPDATE commande
                      SET id_status = :id_status
                      WHERE id = :id
+                       AND delete_at IS NULL
                        AND id_status = (
                            SELECT id FROM status_commande WHERE libelle = 'En attente' LIMIT 1
                        )"

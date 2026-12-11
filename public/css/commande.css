@@ -110,6 +110,25 @@ body {
     text-decoration: underline;
 }
 
+.action-form {
+    display: inline;
+    margin: 0;
+}
+
+.action-form button.action-link {
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.action-form button.action-link:hover {
+    background: transparent;
+}
+
 .payment-form {
     display: inline;
     margin-left: 10px;

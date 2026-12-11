@@ -23,6 +23,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                 <?php if ($user['id_role'] === 1) { ?>
                     <a class="button-link button-link-secondary" href="/dashboard">Tableau de bord</a>
                     <a class="button-link button-link-secondary" href="/plat">Gérer les plats</a>
+                    <a class="button-link button-link-secondary" href="/corbeille">Corbeille</a>
                 <?php } ?>
             </nav>
         </header>
@@ -70,7 +71,11 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                                     <td>
                                         <a class="action-link" href="/commande/modifier/<?= $escape($row['id']) ?>">Modifier</a>
                                         <?php if ($user['id_role'] === 1): ?>
-                                            <a class="action-link action-link-danger" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>                                        <?php endif; ?>
+                                            <form class="action-form" method="post" action="/commande/supprimer/<?= $escape($row['id']) ?>"
+                                                onsubmit="return confirm('Déplacer cette commande dans la corbeille ?');">
+                                                <button class="action-link action-link-danger" type="submit">Supprimer</button>
+                                            </form>
+                                        <?php endif; ?>
                                         <?php if ($row['libelle'] === 'En attente'): ?>
                                             <form class="payment-form" method="post" action="/payer">
                                                 <input type="hidden" name="id" value="<?= $escape($row['id']) ?>">

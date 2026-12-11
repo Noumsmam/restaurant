@@ -41,5 +41,7 @@ php seed.php --reset --seed
 Le compte administrateur initial est `admin@example.com`, avec le mot de passe
 `password`.
 
-Lors du démarrage, l'application ajoute automatiquement la colonne `description`
-à une table `plats` déjà existante, sans supprimer les données.
+Lors du démarrage, l'application ajoute automatiquement, sans supprimer les données,
+les colonnes manquantes `description` et `delete_at` à la table `plats`, ainsi que
+`delete_at` à la table `commande`. Les suppressions de plats et de commandes sont
+réversibles depuis la corbeille accessible aux administrateurs.
