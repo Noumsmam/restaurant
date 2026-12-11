@@ -31,6 +31,16 @@ body {
     margin-bottom: 30px;
 }
 
+.back-link {
+    color: #0f766e;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
 .eyebrow {
     margin: 0 0 8px;
     color: #0f766e;
@@ -58,9 +68,17 @@ h1 {
 }
 
 .dashboard-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+    width: min(100%, 460px);
+    flex: 0 1 460px;
+}
+
+.dashboard-actions .button {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
 }
 
 .button {
@@ -74,7 +92,8 @@ h1 {
     font-size: 0.92rem;
     font-weight: 650;
     text-decoration: none;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
 .button-primary {
@@ -84,6 +103,8 @@ h1 {
 
 .button-primary:hover {
     background: #115e59;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+    transform: translateY(-1px);
 }
 
 .button-secondary {
@@ -95,6 +116,62 @@ h1 {
 .button-secondary:hover {
     border-color: #0f766e;
     background: #f0fdfa;
+    transform: translateY(-1px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 3px;
+}
+
+.date-filter {
+    margin-bottom: 24px;
+    padding: 18px 20px;
+    border: 1px solid #e3ebe8;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.date-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.date-filter-field {
+    display: grid;
+    gap: 6px;
+}
+
+.date-filter-field label {
+    color: #485651;
+    font-size: 0.84rem;
+    font-weight: 650;
+}
+
+.date-filter-field input {
+    min-height: 44px;
+    padding: 9px 11px;
+    border: 1px solid #d7e2de;
+    border-radius: 9px;
+    color: #17211f;
+    font: inherit;
+}
+
+.date-filter-field input:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 2px;
+}
+
+.date-filter-error {
+    margin: 12px 0 0;
+    color: #b91c1c;
+    font-size: 0.9rem;
 }
 
 .summary-grid {
@@ -284,6 +361,14 @@ tbody tr:last-child td {
     text-decoration: none;
 }
 
+.action-link-danger {
+    color: #b91c1c;
+}
+
+.action-link-danger:hover {
+    color: #991b1b;
+}
+
 .order-number:hover,
 .action-link:hover,
 .text-link:hover {
@@ -320,43 +405,52 @@ tbody tr:last-child td {
 
 .pagination {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 7px;
     margin-top: 18px;
 }
 
-.pagination:empty {
-    display: none;
-}
-
-.pagination button {
-    min-width: 40px;
+.pagination-link {
+    display: inline-flex;
     min-height: 40px;
+    align-items: center;
     padding: 8px 12px;
     border: 1px solid #d7e2de;
     border-radius: 7px;
     background: #fff;
     color: #33423e;
-    font: inherit;
     font-weight: 600;
-    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.pagination button:hover:not(:disabled),
-.pagination button[aria-current="page"] {
+.pagination-link:hover {
     border-color: #0f766e;
     background: #0f766e;
     color: #fff;
+    transform: translateY(-1px);
 }
 
-.pagination button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
+.pagination-link:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, 0.3);
+    outline-offset: 2px;
 }
 
 .empty-state p {
     margin-bottom: 8px;
+}
+
+@media (max-width: 960px) {
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-actions {
+        width: min(100%, 460px);
+        flex: initial;
+    }
 }
 
 @media (max-width: 700px) {
@@ -373,10 +467,7 @@ tbody tr:last-child td {
 
     .dashboard-actions {
         width: 100%;
-    }
-
-    .dashboard-actions .button {
-        flex: 1;
+        grid-template-columns: 1fr;
     }
 
     .summary-grid {

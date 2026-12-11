@@ -76,9 +76,11 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
                                 <?php $categorie = $plat['categorie']; ?>
                                 <tr
                                     data-category="<?= $escape($plat['id_categorie']) ?>"
-                                    data-search="<?= $escape($plat['libelle'] . ' ' . $categorie) ?>"
+                                    data-search="<?= $escape($plat['libelle'] . ' ' . $categorie . ' ' . $plat['description']) ?>"
                                 >
-                                    <th scope="row"><?= $escape($plat['libelle']) ?></th>
+                                    <th scope="row">
+                                        <a href="/plat/<?= $escape($plat['id']) ?>"><?= $escape($plat['libelle']) ?></a>
+                                    </th>
                                     <td><?= $escape($categorie) ?></td>
                                     <td><?= number_format((float) $plat['prix'], 0, ',', ' ') ?> Ar</td>
                                 </tr>

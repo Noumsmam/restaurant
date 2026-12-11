@@ -84,6 +84,33 @@ $dsn = 'sqlite:' . $config['database']['file_path'];
 $pdoClass = Debugger::$showBar === true ? PdoQueryCapture::class : PdoWrapper::class;
 $app->register('db', $pdoClass, [ $dsn ]);
 
+$db = Flight::db();
+$platsTableQuery = $db->prepare(
+	"SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'plats'"
+);
+$platsTableQuery->execute();
+$platsTable = $platsTableQuery->fetchColumn();
+
+if ($platsTable !== false) {
+	$platColumnsQuery = $db->prepare('PRAGMA table_info(plats)');
+	$platColumnsQuery->execute();
+	$platColumns = $platColumnsQuery->fetchAll(\PDO::FETCH_COLUMN, 1);
+	if (!in_array('description', $platColumns, true)) {
+		$db->exec("ALTER TABLE plats ADD COLUMN description TEXT NOT NULL DEFAULT ''");
+	}
+	if (!in_array('delete_at', $platColumns, true)) {
+		$db->exec('ALTER TABLE plats ADD COLUMN delete_at TEXT');
+	}
+
+	$commandeColumnsQuery = $db->prepare('PRAGMA table_info(commande)');
+	$commandeColumnsQuery->execute();
+	$commandeColumns = $commandeColumnsQuery->fetchAll(\PDO::FETCH_COLUMN, 1);
+	if ($commandeColumns !== [] && !in_array('delete_at', $commandeColumns, true)) {
+		$db->exec('ALTER TABLE commande ADD COLUMN delete_at TEXT');
+	}
+}
+
+
 /**********************************************
  *         Third-Party Integrations           *
  **********************************************/

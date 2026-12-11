@@ -2,6 +2,7 @@
 $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $plat = $plat ?? null;
 $categories = $categories ?? [];
+$error = $_GET['error'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -23,6 +24,10 @@ $categories = $categories ?? [];
             </div>
         </header>
 
+        <?php if (is_string($error) && $error !== ''): ?>
+            <p class="notice error" role="alert"><?= $escape($error) ?></p>
+        <?php endif; ?>
+
         <?php if (!$plat): ?>
             <section class="panel">
                 <p class="notice error" role="alert">Le plat demandé est introuvable.</p>
@@ -40,6 +45,11 @@ $categories = $categories ?? [];
                             value="<?= $escape($plat['libelle']) ?>"
                             required
                         >
+                    </div>
+
+                    <div class="field">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="3"><?= $escape($plat['description'] ?? '') ?></textarea>
                     </div>
 
                     <div class="field">

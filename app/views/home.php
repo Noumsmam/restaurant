@@ -18,17 +18,25 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                 <h1>Gestion des commandes</h1>
                 <p>Consultez les commandes du restaurant et leur statut.</p>
             </div>
+            <nav class="page-actions" aria-label="Actions principales">
                 <a class="button-link" href="/commande">+ Créer une commande</a>
-            <?php if ($user['id_role'] === 1) { ?>
-                <a class="button-link" href="/dashboard">Tableau de bord</a>
-                <a class="button-link" href="/plat">Gérer les plats</a>
-            <?php } ?>
+                <?php if ($user['id_role'] === 1) { ?>
+                    <a class="button-link button-link-secondary" href="/dashboard">Tableau de bord</a>
+                    <a class="button-link button-link-secondary" href="/plat">Gérer les plats</a>
+                    <a class="button-link button-link-secondary" href="/corbeille">Corbeille</a>
+                <?php } ?>
+            </nav>
         </header>
 
         <?php if (($_GET['paiement'] ?? '') === 'success'): ?>
             <p class="notice success" role="status">La commande a été marquée comme payée.</p>
         <?php elseif (($_GET['paiement'] ?? '') === 'indisponible'): ?>
             <p class="notice error" role="alert">Cette commande n’existe pas ou n’est plus en attente.</p>
+        <?php endif; ?>
+        <?php if (($_GET['modification'] ?? '') === 'success'): ?>
+            <p class="notice success" role="status">La commande a bien été modifiée.</p>
+        <?php elseif (($_GET['modification'] ?? '') === 'indisponible'): ?>
+            <p class="notice error" role="alert">Cette commande est introuvable ou n’a pas pu être modifiée.</p>
         <?php endif; ?>
 
         <section class="panel" data-pagination-container>
@@ -61,9 +69,13 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
                                     <td><span class="status-badge"><?= $escape($row['libelle']) ?></span></td>
                                     <td><?= $escape($row['date_commande']) ?></td>
                                     <td>
-                                        <?php if ($user['id_role'] === 1){ ?>
-                                            <a class="action-link" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>
-                                        <?php } ?>
+                                        <a class="action-link" href="/commande/modifier/<?= $escape($row['id']) ?>">Modifier</a>
+                                        <?php if ($user['id_role'] === 1): ?>
+                                            <form class="action-form" method="post" action="/commande/supprimer/<?= $escape($row['id']) ?>"
+                                                onsubmit="return confirm('Déplacer cette commande dans la corbeille ?');">
+                                                <button class="action-link action-link-danger" type="submit">Supprimer</button>
+                                            </form>
+                                        <?php endif; ?>
                                         <?php if ($row['libelle'] === 'En attente'): ?>
                                             <form class="payment-form" method="post" action="/payer">
                                                 <input type="hidden" name="id" value="<?= $escape($row['id']) ?>">

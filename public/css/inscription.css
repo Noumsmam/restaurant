@@ -33,10 +33,9 @@ a {
 }
 
 .inscription-card {
-    width: min(100%, 1040px);
-    min-height: 650px;
+    width: min(100%, 560px);
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: minmax(0, 1fr);
     overflow: hidden;
     background: var(--paper);
     border: 1px solid rgba(31, 41, 55, 0.08);

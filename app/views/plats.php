@@ -73,6 +73,7 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
     <main class="page">
         <header class="page-header">
             <div>
+                <a class="back-link" href="javascript:history.back()">← Retour</a>
                 <h1>Gestion des plats</h1>
                 <p>Consultez et gérez les plats du restaurant.</p>
             </div>
@@ -124,17 +125,25 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
                                     : $plat['categorie'];
                                 ?>
                                 <tr data-category="<?= $escape($plat['id_categorie']) ?>"
-                                    data-search="<?= $escape($plat['libelle'] . ' ' . $categorie) ?>">
-                                    <th scope="row"><?= $escape($plat['libelle']) ?></th>
+                                    data-search="<?= $escape($plat['libelle'] . ' ' . $categorie . ' ' . $plat['description']) ?>">
+                                    <th scope="row">
+                                        <a href="/plat/<?= $escape($plat['id']) ?>">
+                                            <?= $escape($plat['libelle']) ?>
+                                        </a>
+                                        <!-- <?php if ($plat['description'] !== ''): ?>
+                                            <small class="plate-description"><?= $escape($plat['description']) ?></small>
+                                        <?php endif; ?> -->
+                                    </th>
                                     <td><?= $escape($categorie) ?></td>
                                     <td><?= number_format((float) $plat['prix'], 0, ',', ' ') ?> Ar</td>
                                     <td>
                                         <div class="plate-actions">
                                             <a class="plate-edit"
                                                 href="/plats/modifier/<?= $escape($plat['id']) ?>">Modifier</a>
-                                            <a class="plate-delete"
-                                                href="/plat/supprimer/<?= $escape($plat['id']) ?>">Supprimer
-                                            </a>
+                                            <form class="action-form" method="post" action="/plat/supprimer/<?= $escape($plat['id']) ?>"
+                                                onsubmit="return confirm('Déplacer ce plat dans la corbeille ?');">
+                                                <button class="plate-delete" type="submit">Supprimer</button>
+                                            </form>
                                         </div>
                                     </td>
                                 </tr>

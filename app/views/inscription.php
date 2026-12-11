@@ -10,32 +10,9 @@
 <body>
     <main class="inscription-page">
         <section class="inscription-card" aria-labelledby="inscription-title">
-            <div class="inscription-intro">
-                <a class="brand" href="/" aria-label="Resto, accueil">
-                    <span class="brand-mark" aria-hidden="true">R</span>
-                    <span>resto<span class="brand-dot">.</span></span>
-                </a>
-
-                <div class="intro-copy">
-                    <p class="eyebrow">Bienvenue chez Resto</p>
-                    <h1>Les bons moments commencent autour d’une table.</h1>
-                    <p>Créez votre compte pour rejoindre notre espace et profiter pleinement de votre expérience.</p>
-                </div>
-
-                <div class="plate-art" aria-hidden="true">
-                    <span class="plate plate-outer"></span>
-                    <span class="plate plate-inner"></span>
-                    <span class="plate plate-center"></span>
-                    <span class="plate-leaf leaf-one"></span>
-                    <span class="plate-leaf leaf-two"></span>
-                </div>
-
-                <p class="intro-footnote">Une expérience simple, chaleureuse et à votre image.</p>
-            </div>
-
             <div class="inscription-form-panel">
-                <a class="back-link" href="/">
-                    <span aria-hidden="true">&larr;</span> Retour à l’accueil
+                <a class="back-link" href="/login">
+                    <span aria-hidden="true">&larr;</span> Se connecter
                 </a>
 
                 <div class="form-heading">
