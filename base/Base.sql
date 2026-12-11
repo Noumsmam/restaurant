@@ -62,6 +62,13 @@ CREATE TABLE ligne_commande (
     FOREIGN KEY (id_plat) REFERENCES plats(id)
 );
 
+CREATE TABLE password_reset (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL,
+    token TEXT NOT NULL,
+    expiration_date TEXT NOT NULL
+);
+
 INSERT INTO categorie (libelle, id_mere) VALUES
 ('Boisson',NULL),
 ('Plats',NULL),

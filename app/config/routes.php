@@ -25,6 +25,10 @@ $router->group('', function(Router $router) use ($app) {
 	$router->post('/inscription', [$utilisateurControlleur, 'inscrire']);
 	$router->get('/login', [$utilisateurControlleur, 'loginPage']);
 	$router->post('/login', [$utilisateurControlleur, 'login']);
+	$router->get('/mot-de-passe-oublie', [$utilisateurControlleur, 'motDePasseOubliePage']);
+	$router->post('/mot-de-passe-oublie', [$utilisateurControlleur, 'mdpOublier']);
+	$router->get('/nouveau-mot-de-passe', [$utilisateurControlleur, 'nouveauMotDePassePage']);
+	$router->post('/nouveau-mot-de-passe', [$utilisateurControlleur, 'updateMotDePasseOublie']);
 	$router->get('/', [PlatControlleur::class, 'menuPublic']);
 	$router->get('/plat/@id', [PlatControlleur::class, 'detailsPlat']);
 	

@@ -282,6 +282,23 @@
             text-decoration: underline;
         }
 
+        .forgot-password-link {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 0.84rem;
+            text-align: center;
+        }
+
+        .forgot-password-link a {
+            color: var(--accent-dark);
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .forgot-password-link a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 680px) {
             body {
                 padding: 20px;
@@ -407,6 +424,10 @@
             <p class="signup-link">
                 Vous n’avez pas encore de compte ?
                 <a href="/inscription">Créer un compte</a>
+            </p>
+
+            <p class="forgot-password-link">
+                <a href="/mot-de-passe-oublie">Mot de passe oublié ?</a>
             </p>
         </section>
     </main>
