@@ -16,6 +16,7 @@
                       FROM plats
                       JOIN categorie ON categorie.id = plats.id_categorie
                       LEFT JOIN categorie AS categorie_mere ON categorie_mere.id = categorie.id_mere
+                      WHERE plats.delete_at IS NULL
                       ORDER BY categorie.libelle, plats.libelle";
             $stmt = $this->db->prepare($query);
             $stmt->execute();
@@ -28,6 +29,7 @@
                       FROM categorie
                       JOIN plats ON plats.id_categorie = categorie.id
                       LEFT JOIN categorie AS categorie_mere ON categorie_mere.id = categorie.id_mere
+                      WHERE plats.delete_at IS NULL
                       ORDER BY categorie_mere.libelle, categorie.libelle";
             $stmt = $this->db->prepare($query);
             $stmt->execute();
@@ -35,7 +37,7 @@
         }
 
         public function getplatsById($id){
-            $query = "SELECT * FROM plats WHERE id = :id";
+            $query = "SELECT * FROM plats WHERE id = :id AND delete_at IS NULL";
             $stmt = $this->db->prepare($query);
             $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
             $stmt->execute();
@@ -54,17 +56,42 @@
         }
 
         public function deletePlats($id){
-            $query = "DELETE FROM plats WHERE id = :id";
+            $query = "UPDATE plats
+                      SET delete_at = datetime('now', 'localtime')
+                      WHERE id = :id AND delete_at IS NULL";
             $stmt = $this->db->prepare($query);
             $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
-            return $stmt->execute();
+            $stmt->execute();
+            return $stmt->rowCount() === 1;
+        }
+
+        public function getDeletedPlats(): array {
+            $query = "SELECT plats.id, plats.libelle, plats.prix, plats.delete_at,
+                             categorie.libelle AS categorie
+                      FROM plats
+                      JOIN categorie ON categorie.id = plats.id_categorie
+                      WHERE plats.delete_at IS NOT NULL
+                      ORDER BY plats.delete_at DESC, plats.id DESC";
+            $stmt = $this->db->prepare($query);
+            $stmt->execute();
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
+
+        public function restorePlat(int $id): bool {
+            $stmt = $this->db->prepare(
+                "UPDATE plats SET delete_at = NULL WHERE id = :id AND delete_at IS NOT NULL"
+            );
+            $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+            $stmt->execute();
+
+            return $stmt->rowCount() === 1;
         }
 
         public function updatePlats($id, $libelle, $description, $idCategorie, $prix){
             $query = "UPDATE plats
                       SET libelle = :libelle, description = :description,
                           id_categorie = :idCategorie, prix = :prix
-                      WHERE id = :id";
+                      WHERE id = :id AND delete_at IS NULL";
             $stmt = $this->db->prepare($query);
             $stmt->bindParam(':id', $id, \PDO::PARAM_INT);
             $stmt->bindParam(':libelle', $libelle, \PDO::PARAM_STR);

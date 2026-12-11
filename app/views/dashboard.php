@@ -32,6 +32,7 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
                 <a class="button button-primary" href="/commande">+ Nouvelle commande</a>
                 <?php if (($user['id_role'] ?? null) === 1): ?>
                     <a class="button button-secondary" href="/plat">Gérer les plats</a>
+                    <a class="button button-secondary" href="/corbeille">Corbeille</a>
                     <a class="button button-secondary" href="/historique-actions-sensibles">Historique des actions</a>
                     <a class="button button-secondary" href="/historique-changements-commandes">Historique des commandes</a>
                 <?php endif; ?>
@@ -113,7 +114,10 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
                                     <td><?= $escape($row['date_commande']) ?></td>
                                     <td>
                                         <?php if (($user['id_role'] ?? null) === 1): ?>
-                                            <a class="action-link action-link-danger" href="/commande/supprimer/<?= $escape($row['id']) ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?');">Supprimer</a>
+                                            <form class="action-form" method="post" action="/commande/supprimer/<?= $escape($row['id']) ?>"
+                                                onsubmit="return confirm('Déplacer cette commande dans la corbeille ?');">
+                                                <button class="action-link action-link-danger" type="submit">Supprimer</button>
+                                            </form>
                                         <?php endif; ?>
                                     </td>
                                 </tr>

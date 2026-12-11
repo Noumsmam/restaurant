@@ -6,6 +6,7 @@ use flight\Engine;
 use flight\net\Router;
 use app\controllers\HomeControlleur;
 use app\controllers\CommandeControlleur;
+use app\controllers\CorbeilleControlleur;
 use app\controllers\UtilisateurControlleur;
 use app\controllers\PlatControlleur;
 
@@ -49,13 +50,16 @@ $router->group('', function(Router $router) use ($app) {
     }, [$authMiddleware, 'before']);
 
 	$router->group('', function (Router $router) {
-		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+		$router->post('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
+		$router->get('/corbeille', [CorbeilleControlleur::class, 'index']);
+		$router->post('/commande/restaurer/@idCommande', [CorbeilleControlleur::class, 'restaurerCommande']);
+		$router->post('/plat/restaurer/@id', [CorbeilleControlleur::class, 'restaurerPlat']);
 		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
 		$router->get('/historique-actions-sensibles', [HomeControlleur::class, 'historiqueActionsSensibles']);
 		$router->get('/historique-changements-commandes', [HomeControlleur::class, 'historiqueChangementsCommandes']);
 		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
 		$router->post('/plat', [PlatControlleur::class, 'createPlat']);
-		$router->get('/plat/supprimer/@id', [PlatControlleur::class, 'supprimerPlat']);
+		$router->post('/plat/supprimer/@id', [PlatControlleur::class, 'supprimerPlat']);
 		$router->get('/plats/ajouter', [PlatControlleur::class, 'ajouterPlat']);
 		$router->post('/plats/ajouter', [PlatControlleur::class, 'createPlat']);
 		$router->get('/plats/modifier/@id', [PlatControlleur::class, 'modifierPlat']);

@@ -69,7 +69,7 @@ class PlatControlleur {
         Flight::redirect('/plat');
     }
 
-    public function supprimerPlat($id) {
+    public function supprimerPlat(int $id): void {
         $platModel = new PlatModel();
         if ($platModel->deletePlats($id)) {
             (new ActionSensibleModel())->ajouterActionSenssible(

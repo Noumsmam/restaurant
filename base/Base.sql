@@ -28,6 +28,7 @@ CREATE TABLE plats (
     description TEXT NOT NULL DEFAULT '',
     id_categorie INTEGER NOT NULL,
     prix REAL NOT NULL,
+    delete_at TEXT,
     FOREIGN KEY (id_categorie) REFERENCES categorie(id)
 );
 
@@ -48,6 +49,7 @@ CREATE TABLE commande (
     id_table INTEGER NOT NULL,
     id_status INTEGER NOT NULL,
     date_commande TEXT NOT NULL,
+    delete_at TEXT,
     FOREIGN KEY (id_table) REFERENCES resto_table(id),
     FOREIGN KEY (id_status) REFERENCES status_commande(id)
 );

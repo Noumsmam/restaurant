@@ -98,6 +98,16 @@ if ($platsTable !== false) {
 	if (!in_array('description', $platColumns, true)) {
 		$db->exec("ALTER TABLE plats ADD COLUMN description TEXT NOT NULL DEFAULT ''");
 	}
+	if (!in_array('delete_at', $platColumns, true)) {
+		$db->exec('ALTER TABLE plats ADD COLUMN delete_at TEXT');
+	}
+
+	$commandeColumnsQuery = $db->prepare('PRAGMA table_info(commande)');
+	$commandeColumnsQuery->execute();
+	$commandeColumns = $commandeColumnsQuery->fetchAll(\PDO::FETCH_COLUMN, 1);
+	if ($commandeColumns !== [] && !in_array('delete_at', $commandeColumns, true)) {
+		$db->exec('ALTER TABLE commande ADD COLUMN delete_at TEXT');
+	}
 }
 
 

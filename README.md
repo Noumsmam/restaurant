@@ -38,6 +38,7 @@ php seed.php --reset --seed
 recréer la base. N'utilisez pas cette commande si vous souhaitez conserver des
 données.
 
+<<<<<<< HEAD
 Si la base est déjà initialisée et que vous voulez seulement ajouter les données
 de démonstration :
 
@@ -82,3 +83,9 @@ Le compte employé est ajouté par `php seed.php` ou par `php seed.php --reset
 L'envoi du lien de réinitialisation est simulé : le lien est écrit dans
 `storage/password-reset.log` au lieu d'être envoyé par e-mail. Cette méthode est
 destinée au développement et aux tests, pas à la production.
+=======
+Lors du démarrage, l'application ajoute automatiquement, sans supprimer les données,
+les colonnes manquantes `description` et `delete_at` à la table `plats`, ainsi que
+`delete_at` à la table `commande`. Les suppressions de plats et de commandes sont
+réversibles depuis la corbeille accessible aux administrateurs.
+>>>>>>> nomena
