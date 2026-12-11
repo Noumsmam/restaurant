@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\ActionSensibleModel;
 use app\models\PlatModel;
 use app\models\CategorieModel;
 use flight\Engine;
@@ -70,7 +71,12 @@ class PlatControlleur {
 
     public function supprimerPlat($id) {
         $platModel = new PlatModel();
-        $platModel->deletePlats($id);
+        if ($platModel->deletePlats($id)) {
+            (new ActionSensibleModel())->ajouterActionSenssible(
+                (int) $_SESSION['user']['id'],
+                'SUPPRESSION'
+            );
+        }
         Flight::redirect('/plat');
     }
 

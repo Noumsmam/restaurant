@@ -100,7 +100,7 @@
             ];
         }
 
-        public function createCommande(int $idTable, array $lignes): int {
+        public function createCommande(int $idTable, array $lignes, int $idUser): int {
             if ($lignes === []) {
                 throw new \InvalidArgumentException('Une commande doit contenir au moins un plat.');
             }
@@ -132,6 +132,9 @@
                 );
                 $statusStmt->execute();
                 $idStatus = $statusStmt->fetchColumn();
+                if ($idStatus === false) {
+                    throw new \RuntimeException('Le statut initial de la commande est introuvable.');
+                }
 
                 $commandeStmt = $this->db->prepare(
                     "INSERT INTO commande (id_table, id_status, date_commande)
@@ -164,6 +167,9 @@
                     $ligneStmt->execute();
                 }
 
+                if (!$this->ajouterHistoriqueChangementCommande($idCommande, $idUser, (int) $idStatus)) {
+                    throw new \RuntimeException('Impossible d’enregistrer l’historique de la commande.');
+                }
                 $this->db->commit();
                 return $idCommande;
             } catch (\Throwable $exception) {
@@ -309,7 +315,7 @@
             }
         }
 
-        public function payerCommande(int $idCommande): bool {
+        public function payerCommande(int $idCommande, int $idUser): bool {
             $this->db->beginTransaction();
 
             try {
@@ -320,16 +326,24 @@
                                 )";
                 $this->db->exec($statusQuery);
 
+                $statusStmt = $this->db->prepare(
+                    "SELECT id FROM status_commande WHERE libelle = 'Payée' LIMIT 1"
+                );
+                $statusStmt->execute();
+                $idStatus = $statusStmt->fetchColumn();
+                if ($idStatus === false) {
+                    throw new \RuntimeException('Le statut payé de la commande est introuvable.');
+                }
+
                 $updateStmt = $this->db->prepare(
                     "UPDATE commande
-                     SET id_status = (
-                         SELECT id FROM status_commande WHERE libelle = 'Payée' LIMIT 1
-                     )
+                     SET id_status = :id_status
                      WHERE id = :id
                        AND id_status = (
                            SELECT id FROM status_commande WHERE libelle = 'En attente' LIMIT 1
                        )"
                 );
+                $updateStmt->bindValue(':id_status', (int) $idStatus, \PDO::PARAM_INT);
                 $updateStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
                 $updateStmt->execute();
 
@@ -338,6 +352,9 @@
                     return false;
                 }
 
+                if (!$this->ajouterHistoriqueChangementCommande($idCommande, $idUser, (int) $idStatus)) {
+                    throw new \RuntimeException('Impossible d’enregistrer l’historique de la commande.');
+                }
                 $this->db->commit();
                 return true;
             } catch (\Throwable $th) {
@@ -347,6 +364,48 @@
 
                 throw $th;
             }
+        }
+
+        public function ajouterHistoriqueChangementCommande(
+            int $idCommande,
+            int $idUser,
+            int $idStatus
+        ): bool {
+            $query = "INSERT INTO histo_changement_commande
+                      (id_commande, id_user, id_status, date_changement)
+                      VALUES (:id_commande, :id_user, :id_status, datetime('now', 'localtime'))";
+            $stmt = $this->db->prepare($query);
+            $stmt->bindValue(':id_commande', $idCommande, \PDO::PARAM_INT);
+            $stmt->bindValue(':id_user', $idUser, \PDO::PARAM_INT);
+            $stmt->bindValue(':id_status', $idStatus, \PDO::PARAM_INT);
+
+            return $stmt->execute();
+        }
+
+        public function getHistoriqueChangementsCommandes(int $limit, int $offset): array {
+            $query = "SELECT histo.id, histo.id_commande, histo.date_changement,
+                             status_commande.libelle AS statut,
+                             COALESCE(resto_table.libelle, 'Commande supprimée') AS table_libelle,
+                             utilisateur.nom, utilisateur.prenom
+                      FROM histo_changement_commande AS histo
+                      LEFT JOIN commande ON commande.id = histo.id_commande
+                      LEFT JOIN resto_table ON resto_table.id = commande.id_table
+                      JOIN utilisateur ON utilisateur.id = histo.id_user
+                      JOIN status_commande ON status_commande.id = histo.id_status
+                      ORDER BY histo.date_changement DESC, histo.id DESC
+                      LIMIT :limit OFFSET :offset";
+            $stmt = $this->db->prepare($query);
+            $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
+            $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
+            $stmt->execute();
+
+            return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        }
+
+        public function countHistoriqueChangementsCommandes(): int {
+            $stmt = $this->db->query('SELECT COUNT(*) FROM histo_changement_commande');
+
+            return (int) $stmt->fetchColumn();
         }
     }
 ?>

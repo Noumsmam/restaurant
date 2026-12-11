@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\ActionSensibleModel;
 use app\models\CommandeModel;
 use app\models\PlatModel;
 use app\models\TableModel;
@@ -85,7 +86,11 @@ class CommandeControlleur {
             }
 
             if ($errorMessage === null) {
-                $commandeModel->createCommande((int) $tableId, $lignes);
+                $commandeModel->createCommande(
+                    (int) $tableId,
+                    $lignes,
+                    (int) $_SESSION['user']['id']
+                );
                 Flight::redirect('/commande?success=1');
                 return;
             }
@@ -194,7 +199,12 @@ class CommandeControlleur {
 
     public function supprimerCommande(int $idCommande): void {
         $commandeModel = new CommandeModel();
-        $commandeModel->deleteCommande($idCommande);
+        if ($commandeModel->deleteCommande($idCommande)) {
+            (new ActionSensibleModel())->ajouterActionSenssible(
+                (int) $_SESSION['user']['id'],
+                'SUPPRESSION'
+            );
+        }
         Flight::redirect('/home');
     }
 
@@ -210,7 +220,10 @@ class CommandeControlleur {
         }
 
         $commandeModel = new CommandeModel();
-        $paiementEffectue = $commandeModel->payerCommande((int) $idCommande);
+        $paiementEffectue = $commandeModel->payerCommande(
+            (int) $idCommande,
+            (int) $_SESSION['user']['id']
+        );
         Flight::redirect($paiementEffectue ? '/home?paiement=success' : '/home?paiement=indisponible');
     }
 }

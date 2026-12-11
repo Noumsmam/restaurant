@@ -47,6 +47,8 @@ $router->group('', function(Router $router) use ($app) {
 	$router->group('', function (Router $router) {
 		$router->get('/commande/supprimer/@idCommande', [CommandeControlleur::class, 'supprimerCommande']);
 		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
+		$router->get('/historique-actions-sensibles', [HomeControlleur::class, 'historiqueActionsSensibles']);
+		$router->get('/historique-changements-commandes', [HomeControlleur::class, 'historiqueChangementsCommandes']);
 		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
 		$router->post('/plat', [PlatControlleur::class, 'createPlat']);
 		$router->get('/plat/supprimer/@id', [PlatControlleur::class, 'supprimerPlat']);

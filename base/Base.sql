@@ -169,3 +169,21 @@ CREATE TABLE histo_changement_commande (
     FOREIGN KEY (id_user) REFERENCES utilisateur(id),
     FOREIGN KEY (id_status) REFERENCES status_commande(id)
 );
+
+CREATE TABLE type_action (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL
+);
+
+INSERT INTO type_action (libelle) VALUES
+('SUPPRESSION'),
+('CONNEXION');
+
+CREATE TABLE action_sensible (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_user INTEGER NOT NULL,
+    date_action TEXT NOT NULL,
+    id_type INTEGER,
+    FOREIGN KEY (id_type) REFERENCES type_action(id),
+    FOREIGN KEY (id_user) REFERENCES utilisateur(id)
+);

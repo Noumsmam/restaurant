@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\ActionSensibleModel;
 use app\models\UtilisateurModel;
 use app\models\RoleModel;
 use flight\Engine;
@@ -220,6 +221,8 @@ class UtilisateurControlleur {
             Flight::render('login', ['error' => 'Email ou mot de passe incorrect.']);
             return;
         }
+
+        (new ActionSensibleModel())->ajouterActionSenssible((int) $utilisateur['id'], 'CONNEXION');
 
         session_start();
         $_SESSION['user'] = [
