@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\ActionSensibleModel;
 use app\models\CommandeModel;
 use flight\Engine;
 use Flight;
@@ -81,6 +82,54 @@ class HomeControlleur {
             'page' => $page,
             'nombrePages' => $nombrePages,
             'user' => $user,
+        ]);
+    }
+
+    public function historiqueActionsSensibles(): void
+    {
+        $actionSensibleModel = new ActionSensibleModel();
+        $nombreParPage = 20;
+        $pageInput = $_GET['page'] ?? '1';
+        $page = \is_scalar($pageInput) ? filter_var((string) $pageInput, FILTER_VALIDATE_INT) : false;
+        $page = $page !== false && $page > 0 ? $page : 1;
+        $totalActions = $actionSensibleModel->countActionsSensibles();
+        $nombrePages = max(1, (int) ceil($totalActions / $nombreParPage));
+        $page = min($page, $nombrePages);
+        $actions = $actionSensibleModel->getActionsSensibles(
+            $nombreParPage,
+            ($page - 1) * $nombreParPage
+        );
+
+        Flight::render('historiqueActionsSensibles', [
+            'actions' => $actions,
+            'totalActions' => $totalActions,
+            'page' => $page,
+            'nombrePages' => $nombrePages,
+            'user' => $_SESSION['user'],
+        ]);
+    }
+
+    public function historiqueChangementsCommandes(): void
+    {
+        $commandeModel = new CommandeModel();
+        $nombreParPage = 20;
+        $pageInput = $_GET['page'] ?? '1';
+        $page = \is_scalar($pageInput) ? filter_var((string) $pageInput, FILTER_VALIDATE_INT) : false;
+        $page = $page !== false && $page > 0 ? $page : 1;
+        $totalChangements = $commandeModel->countHistoriqueChangementsCommandes();
+        $nombrePages = max(1, (int) ceil($totalChangements / $nombreParPage));
+        $page = min($page, $nombrePages);
+        $changements = $commandeModel->getHistoriqueChangementsCommandes(
+            $nombreParPage,
+            ($page - 1) * $nombreParPage
+        );
+
+        Flight::render('historiqueChangementsCommandes', [
+            'changements' => $changements,
+            'totalChangements' => $totalChangements,
+            'page' => $page,
+            'nombrePages' => $nombrePages,
+            'user' => $_SESSION['user'],
         ]);
     }
 }

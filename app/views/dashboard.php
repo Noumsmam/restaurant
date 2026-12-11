@@ -32,6 +32,8 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
                 <a class="button button-primary" href="/commande">+ Nouvelle commande</a>
                 <?php if (($user['id_role'] ?? null) === 1): ?>
                     <a class="button button-secondary" href="/plat">Gérer les plats</a>
+                    <a class="button button-secondary" href="/historique-actions-sensibles">Historique des actions</a>
+                    <a class="button button-secondary" href="/historique-changements-commandes">Historique des commandes</a>
                 <?php endif; ?>
             </div>
         </header>

@@ -68,9 +68,17 @@ h1 {
 }
 
 .dashboard-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+    width: min(100%, 460px);
+    flex: 0 1 460px;
+}
+
+.dashboard-actions .button {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
 }
 
 .button {
@@ -433,6 +441,18 @@ tbody tr:last-child td {
     margin-bottom: 8px;
 }
 
+@media (max-width: 960px) {
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-actions {
+        width: min(100%, 460px);
+        flex: initial;
+    }
+}
+
 @media (max-width: 700px) {
     .dashboard-page {
         width: min(100% - 28px, 560px);
@@ -447,10 +467,7 @@ tbody tr:last-child td {
 
     .dashboard-actions {
         width: 100%;
-    }
-
-    .dashboard-actions .button {
-        flex: 1;
+        grid-template-columns: 1fr;
     }
 
     .summary-grid {
