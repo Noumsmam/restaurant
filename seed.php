@@ -51,6 +51,8 @@ function resetDatabase(PDO $pdo, string $schemaPath): void
     }
 
     $tablesToDrop = [
+        'histo_changement_commande',
+        'password_reset',
         'ligne_commande',
         'commande',
         'plats',
