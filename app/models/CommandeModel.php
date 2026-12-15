@@ -9,6 +9,34 @@
             $this->db = Flight::db();
         }
 
+        public static function valider(array $data): array
+        {
+            $erreurs = [];
+            $lignes = [];
+            foreach (($data['lignes'] ?? []) as $ligne) {
+                if (!isset($ligne['id_plat']) || !is_int($ligne['id_plat']) || $ligne['id_plat'] < 1) {
+                    $erreurs['lignes'] = 'Un idPlat invalide a ete fourni';
+                    return $erreurs;
+                }
+
+                if (!isset($ligne['quantite']) || !is_int($ligne['quantite']) || $ligne['quantite'] < 1) {
+                    $erreurs['lignes'] = 'Une quantité invalide a ete fournie';
+                    return $erreurs;
+                }
+
+                $lignes[] = [
+                    'id_plat' => (int) ($ligne['id_plat'] ?? 0),
+                    'quantite' => (int) ($ligne['quantite'] ?? 0),
+                ];
+            }
+
+            if (!isset($data['idTable']) || !is_int($data['idTable']) || $data['idTable'] < 1) {
+                $erreurs['idTable'] = 'Un idTable invalide a été fourni';
+            }
+            return $erreurs;
+        }
+
+
         public function getAllCommande(){
             $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande
                       FROM commande
@@ -112,21 +140,16 @@
             ];
         }
 
-        public function createCommande(int $idTable, array $lignes, int $idUser): int {
-            if ($lignes === []) {
-                throw new \InvalidArgumentException('Une commande doit contenir au moins un plat.');
-            }
+        public function createCommande(int $idTable, array $lignes, int $idUser) {
+            $data = [
+                'idTable' => $idTable,
+                'lignes' => $lignes,
+                'idUser' => $idUser,
+            ];
 
-            foreach ($lignes as $ligne) {
-                if (
-                    !isset($ligne['id_plat'], $ligne['quantite'])
-                    || !is_int($ligne['id_plat'])
-                    || !is_int($ligne['quantite'])
-                    || $ligne['id_plat'] < 1
-                    || $ligne['quantite'] < 1
-                ) {
-                    throw new \InvalidArgumentException('Les plats et quantités de la commande sont invalides.');
-                }
+            $erreurs = self::valider($data);
+            if (!empty($erreurs)) {
+                return $erreurs;
             }
 
             $this->db->beginTransaction();
@@ -195,9 +218,15 @@
             }
         }
 
-        public function updateCommande(int $idCommande, int $idTable, array $lignes): bool {
-            if ($idCommande < 1 || $idTable < 1 || $lignes === []) {
-                throw new \InvalidArgumentException('La commande, la table et les plats sont obligatoires.');
+        public function updateCommande(int $idCommande, int $idTable, array $lignes) {
+            $data = [
+                'idTable' => $idTable,
+                'lignes' => $lignes,
+            ];
+
+            $erreurs = self::valider($data);
+            if (!empty($erreurs)) {
+                return $erreurs;
             }
 
             foreach ($lignes as $ligne) {

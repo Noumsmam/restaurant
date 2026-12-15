@@ -8,6 +8,7 @@
         Flight::route('GET /commandes/@id',  [CommandeControllerV1::class, 'lire']);
         Flight::route('DELETE /commandes/@id', [CommandeControllerV1::class, 'supprimer']);
         Flight::route('POST /commandes',     [CommandeControllerV1::class, 'creer']);
+        Flight::route('PUT /commandes/@id',  [CommandeControllerV1::class, 'modifier']);
     });
 
     Flight::map('notFound', function () {
