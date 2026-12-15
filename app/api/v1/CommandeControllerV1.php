@@ -68,4 +68,33 @@
                 Response::erreur('Erreur lors de la création de la commande',400);
             }
         }
+
+        public static function modifier(int $id): void
+        {
+            $commandeModel = new CommandeModel();
+            $data = json_decode(Flight::request()->getBody(), true);
+            if (!is_array($data)) {
+                Response::erreur('Corps JSON invalide', 400);
+                return;
+            }
+            $idTable = $data['idTable'];
+            $lignes = [];
+            foreach (($data['lignes'] ?? []) as $ligne) {
+                if (!is_array($ligne)) {
+                    Response::erreur('Une ligne de commande est invalide', 400);
+                    return;
+                }
+
+                $lignes[] = [
+                    'id_plat' => (int) ($ligne['idPlat'] ?? 0),
+                    'quantite' => (int) ($ligne['quantite'] ?? 0),
+                ];
+            }
+            $commande = $commandeModel->updateCommande($id, $idTable, $lignes);
+            if($commande) {
+                Response::ok($commande, 200);
+            } else {
+                Response::erreur('Erreur lors de la modification de la commande',400);
+            }
+        }
     }
