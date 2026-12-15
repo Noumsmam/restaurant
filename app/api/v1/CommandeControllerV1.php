@@ -27,4 +27,15 @@
             }
 
         }
+
+        public static function supprimer(int $id) : void {
+            $cm = new CommandeModel();
+            $commande = $cm->getCommandeById($id);
+            if($commande) {
+                $cm->deleteCommande($id);
+                Response::ok('commande supprimee',204);
+            } else {
+                Response::erreur('commande introuvable',404);
+            }
+        } 
     }
