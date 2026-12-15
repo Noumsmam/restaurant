@@ -1,7 +1,7 @@
 <?php
     use app\Api\V1\CommandeControllerV1;
     use app\middlewares\AuthMiddleware;
-    use app\controllers\api\Response;
+    use app\api\Response;
 
 
     Flight::group('/api/v1', function () {

@@ -1,5 +1,5 @@
 <?php
-namespace app\controllers\api;
+namespace app\api;
 
 use Flight;
 
