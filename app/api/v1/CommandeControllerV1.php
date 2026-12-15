@@ -73,6 +73,13 @@
         {
             $commandeModel = new CommandeModel();
             $data = json_decode(Flight::request()->getBody(), true);
+
+            $verification = $commandeModel->getCommandeById($id);
+            if(!$verification) {
+                Response::erreur('Commande introuvable',404);
+                return;
+            }
+
             if (!is_array($data)) {
                 Response::erreur('Corps JSON invalide', 400);
                 return;
