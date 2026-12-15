@@ -38,4 +38,34 @@
                 Response::erreur('commande introuvable',404);
             }
         } 
+
+        public static function creer(): void
+        {
+            $commandeModel = new CommandeModel();
+            $data = json_decode(Flight::request()->getBody(), true);
+            if (!is_array($data)) {
+                Response::erreur('Corps JSON invalide', 400);
+                return;
+            }
+            $idTable = $data['idTable'];
+            $lignes = [];
+            foreach (($data['lignes'] ?? []) as $ligne) {
+                if (!is_array($ligne)) {
+                    Response::erreur('Une ligne de commande est invalide', 400);
+                    return;
+                }
+
+                $lignes[] = [
+                    'id_plat' => (int) ($ligne['idPlat'] ?? 0),
+                    'quantite' => (int) ($ligne['quantite'] ?? 0),
+                ];
+            }
+            $iduser = $data['idUser'];
+            $commande = $commandeModel->createCommande($idTable, $lignes, $iduser);
+            if($commande) {
+                Response::ok($commande, 201);
+            } else {
+                Response::erreur('Erreur lors de la création de la commande',400);
+            }
+        }
     }
