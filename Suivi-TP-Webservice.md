@@ -1,8 +1,8 @@
 # Suivi — TP Webservices REST avec versions
 
-**Binôme** : ………………………………………………
-**Classe / promotion** : ………………………………………………
-**Dépôt Git** : ………………………………………………
+**Binôme** : ETU004015/ETU003904
+**Classe / promotion** : p18 B
+**Dépôt Git** : https://github.com/Noumsmam/restaurant/tree/etape-1-webservice
 
 > Remplissez ce fichier au fil du TP, après chaque partie. Il sera récupéré en fin de séance.
 > Statuts possibles : `À faire` · `En cours` · `Fait` · `Bloqué`
@@ -13,10 +13,10 @@
 
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
-| 0 | Préparation | À faire | | |
-| 1 | Isoler le modèle | À faire | | |
-| 2 | Première route API v1 | À faire | | |
-| 3 | Codes HTTP et erreurs JSON | À faire | | |
+| 0 | Préparation | Fait |40 min | |
+| 1 | Isoler le modèle | Fait | 10 min | |
+| 2 | Première route API v1 | Fait | 30 min | feat(api): GET /api/v1/commandes |
+| 3 | Codes HTTP et erreurs JSON | Fait | 5 min | feat(api): GET /api/v1/commandes |
 | 4 | POST, PUT, DELETE | À faire | | |
 | 5 | Validation et format d'erreur v1 | À faire | | |
 | 6 | Pourquoi versionner (exercice) | À faire | | |
@@ -31,16 +31,34 @@
 
 Collez, pour chaque partie terminée, la commande `curl` utilisée et les premières lignes de la réponse (code de statut compris).
 
+
 ### Partie 2 — `GET /api/v1/commandes`
 
 ```
-(commande + réponse)
-```
+curl -i http://localhost:8080/api/v1/commandes
+HTTP/1.1 200 OK
+Host: localhost:8080
+Date: Tue, 15 Dec 2026 08:03:53 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=6021ffee54; expires=Wed, 15 Dec 2027 14:03:53 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+[{"id":2,"id_table":3,"libelle":"En attente","date_commande":"2026-12-11 17:07:24"},{"id":1,"id_table":1,"libelle":"En attente","date_commande":"2026-12-11 12:03:46"}]```
 
 ### Partie 3 — 404 JSON
 
 ```
-(commande + réponse)
+curl -i http://localhost:8080/api/v1/commandes/99999
+HTTP/1.1 404 Not Found
+Host: localhost:8080
+Date: Tue, 15 Dec 2026 08:04:21 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=8ded3ef4db; expires=Wed, 15 Dec 2027 14:04:21 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+{"erreur":"Commande introuvable"}
 ```
 
 ### Partie 4 — POST / PUT / DELETE
