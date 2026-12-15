@@ -1,7 +1,9 @@
 <?php
-    namespace App\Api\V1;
+    namespace app\api\v1;
+
     use app\models\CommandeModel;
     use Flight;
+    use app\api\Response;
     class CommandeControllerV1
     {
         public static function lister(): void
@@ -15,5 +17,14 @@
         {
             // TODO : trouver la commande, répondre 200 avec l'objet
             //        ou 404 si elle n'existe pas (voir partie 3)
+            
+            $cm = new CommandeModel();
+            $commande = $cm->getCommandeById($id);
+            if($commande) {
+                Response::ok($commande);
+            } else {
+                Response::erreur('Commande introuvable',404);
+            }
+
         }
     }
