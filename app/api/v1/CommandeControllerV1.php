@@ -62,6 +62,12 @@
             }
             $iduser = $data['idUser'];
             $commande = $commandeModel->createCommande($idTable, $lignes, $iduser);
+
+            if (isset($commande['lignes']) || isset($commande['idTable'])) {
+                Response::erreur($commande['lignes'] ?? $commande['idTable'], 400);
+                return;
+            }
+
             if($commande) {
                 Response::ok($commande, 201);
             } else {
@@ -98,6 +104,12 @@
                 ];
             }
             $commande = $commandeModel->updateCommande($id, $idTable, $lignes);
+
+            if (is_array($commande) && isset($commande['erreurs'])) {
+                Response::erreur($commande['erreurs'], 400);
+                return;
+            }
+
             if($commande) {
                 Response::ok($commande, 200);
             } else {

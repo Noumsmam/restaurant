@@ -64,13 +64,47 @@ Content-Type: application/json
 ### Partie 4 — POST / PUT / DELETE
 
 ```
-(commandes + codes de statut obtenus)
+HTTP/1.1 201 Created
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 16:36:47 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=7e4c511785; expires=Wed, 15 Dec 2027 22:36:47 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
 ```
 
 ### Partie 5 — Validation (400)
 
 ```
-(commande + réponse)
+curl -i -X POST "http://localhost:8000/api/v1/commandes" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "idTable": 4,
+    "idUser": 1,
+    "lignes": [
+      {
+        "idPlat": 1,
+        "quantite": -2,
+        "prixUnitaire": 15000
+      },
+      {
+        "idPlat": 7,
+        "quantite": 1,
+        "prixUnitaire": 8500
+      }
+    ]
+  }'
+HTTP/1.1 400 Bad Request
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 17:08:20 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=5112e7e3d8; expires=Wed, 15 Dec 2027 23:08:20 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+{"erreur":"Une quantite invalide a ete fournie"}
+
 ```
 
 ### Partie 7 — Liste v2 avec pagination et filtre

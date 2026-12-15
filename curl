@@ -1,4 +1,4 @@
-curl -X POST "http://localhost:8000/api/v1/commandes" \
+curl -i -X POST "http://localhost:8000/api/v1/commandes" \
   -H "Content-Type: application/json" \
   -d '{
     "idTable": 4,
@@ -6,7 +6,7 @@ curl -X POST "http://localhost:8000/api/v1/commandes" \
     "lignes": [
       {
         "idPlat": 1,
-        "quantite": 2,
+        "quantite": -2,
         "prixUnitaire": 15000
       },
       {

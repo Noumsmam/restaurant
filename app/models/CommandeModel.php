@@ -20,7 +20,7 @@
                 }
 
                 if (!isset($ligne['quantite']) || !is_int($ligne['quantite']) || $ligne['quantite'] < 1) {
-                    $erreurs['lignes'] = 'Une quantité invalide a ete fournie';
+                    $erreurs['lignes'] = 'Une quantite invalide a ete fournie';
                     return $erreurs;
                 }
 
