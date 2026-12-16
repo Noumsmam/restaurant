@@ -110,7 +110,17 @@ Content-Type: application/json
 ### Partie 7 — Liste v2 avec pagination et filtre
 
 ```
-(commande + réponse)
+curl -i -s "http://localhost:8000/api/v2/commandes?page=1&limit=2&statut=En%20attente"
+HTTP/1.1 200 OK
+Host: localhost:8000
+Date: Wed, 16 Dec 2026 12:29:30 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=7326c95a5e; expires=Thu, 16 Dec 2027 18:29:30 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+{"data":[{"id":3,"idTable":4,"statut":"En attente","date_commande":"2026-12-15 11:51:09","lignes":[{"idPlat":1,"plat":"Jus Le Fruit 1L","quantite":2,"prix_unitaire":{"valeur":8000,"devise":"MGA"}},{"idPlat":7,"plat":"STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - Canette 33cl","quantite":1,"prix_unitaire":{"valeur":4500,"devise":"MGA"}}]},{"id":2,"idTable":3,"statut":"En attente","date_commande":"2026-12-11 17:07:24","lignes":[{"idPlat":11,"plat":"STAR / World Cola / Caprice Orange / Caprice Ananas / Bonbon Anglais - 1,5L","quantite":2,"prix_unitaire":{"valeur":8000,"devise":"MGA"}},{"idPlat":43,"plat":"Bol renvers\u00e9 mixte","quantite":3,"prix_unitaire":{"valeur":20000,"devise":"MGA"}}]}],"meta":{"total":2}}
+
 ```
 
 ### Partie 8 — En-têtes de dépréciation sur la v1
@@ -138,18 +148,20 @@ Content-Type: application/json
 
 **Partie 2 — Que renvoie l'API quand la table est vide ? Est-ce du JSON valide ?**
 
+L'API renvoie un tableau vide, oui c'est du JSON valide
 …
 
 **Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
 
+Ce n'est pas necessaire car il y a les presentateurs v1 et v2 qui adaptent les donnees au format de leur version
 …
 
 **Partie 7 — Où modifier le code si une nouvelle règle de validation apparaît ? Combien de fichiers sont concernés ?**
-
+Il faut modifier le code dans la fonction qui valide les commandes (CommandeModel.php) et modifier le controlleur de la commande au niveau de l'affichage des erreurs
 …
 
 **Partie 7 — Quel changement du cahier aurait pu être ajouté à la v1 sans la casser ? Pourquoi ne l'a-t-on pas fait ?**
-
+Il s'agit de la pagination et du filtre. On ne l'a pas fait pour voir leurs evolutions distinct
 …
 
 ---
@@ -158,12 +170,12 @@ Content-Type: application/json
 
 | Appel testé | Réponse identique avant/après la v2 ? (oui/non) | Si non, correction apportée |
 |-------------|-----------------------------------------------|-----------------------------|
-| Liste | | |
-| Un élément | | |
-| Élément inexistant (404) | | |
-| Création | | |
-| Validation (400) | | |
-| Suppression | | |
+| Liste | oui | |
+| Un élément | oui | |
+| Élément inexistant (404) | oui | |
+| Création | oui | |
+| Validation (400) | oui | |
+| Suppression | oui | |
 
 ---
 
@@ -183,8 +195,8 @@ L'IA est autorisée. Notez chaque usage significatif.
 
 | Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
 |--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
-| | | | | |
-| | | | | |
+| 7 | copilot | peut tu me creer le script .sh demande dans le .md | adaptee | test |
+| 7 | copilot | peut tu m'ajouter la pagination et le filtre a la fonction getAllCommande dit dans le .md | adaptee | curl |
 | | | | | |
 
 Question : citez une proposition de l'IA que vous avez dû corriger, et expliquez l'erreur.
