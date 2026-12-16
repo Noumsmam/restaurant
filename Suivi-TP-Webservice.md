@@ -125,12 +125,12 @@ Content-Type: application/json
 
 | # | Changement | Compatible ou cassant | Justification (1 phrase) |
 |---|------------|-----------------------|--------------------------|
-| 1 | Ajouter le champ `email` | | |
-| 2 | Renommer `date_cmd` en `date_commande` | | |
-| 3 | Passer `montant` à un objet `{valeur, devise}` | | |
-| 4 | Ajouter le paramètre facultatif `?statut=` | | |
-| 5 | Entourer la liste d'un objet `{ "data": [...] }` | | |
-| 6 | Renvoyer 404 au lieu d'une liste vide | | |
+| 1 | Ajouter le champ `email` | Compatible | le client utilise toujours les anciens champs qui sont encore correct donc l'ajout du champ email ne casse pas |
+| 2 | Renommer `date_cmd` en `date_commande` | cassant | le client ne reconnait plus la date de la commande car elle a utilise date_cmd mais non pas date_commande |
+| 3 | Passer `montant` à un objet `{valeur, devise}` | cassant | le client tombe en panne car pour le montant le client attent une variable de type int mais non pas un objet {valeur, devise} |
+| 4 | Ajouter le paramètre facultatif `?statut=` | Compatible | le client peut toujours recevoir les memes donnees (inchanger)comme auparavant et aussi prendre status s'il le veut |
+| 5 | Entourer la liste d'un objet `{ "data": [...] }` | Cassant | le client attend une liste directement, mais reçoit maintenant un objet |
+| 6 | Renvoyer 404 au lieu d'une liste vide | Compatible | Une liste vide signifie qu'il n'y a pas cette ressource alors c'est a peu pres comme une erreur 404 donc ca devrait passer |
 
 ---
 
