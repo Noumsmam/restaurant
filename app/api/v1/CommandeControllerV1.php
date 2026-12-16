@@ -10,6 +10,7 @@
         {
             $commandeModel = new CommandeModel();
             $liste = $commandeModel->getAllCommande();
+            $liste = array_map([CommandePresenterV1::class, 'presenter'], $liste);
             Flight::json($liste);
         }
 

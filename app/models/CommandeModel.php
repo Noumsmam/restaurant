@@ -36,15 +36,30 @@
             return $erreurs;
         }
 
-
-        public function getAllCommande(){
+        public function getAllCommande(?string $statut = null, ?int $limite = null, int $decalage = 0): array
+        {
             $query = "SELECT commande.id,id_table,status_commande.libelle,date_commande
                       FROM commande
                       JOIN status_commande ON commande.id_status = status_commande.id
-                      WHERE commande.delete_at IS NULL
-                      ORDER BY commande.date_commande DESC";
+                      WHERE commande.delete_at IS NULL";
+            if ($statut !== null) {
+                $query .= " AND status_commande.libelle = :statut";
+            }
+            $query .= " ORDER BY commande.date_commande DESC";
+            if ($limite !== null) {
+                $query .= " LIMIT :limite OFFSET :decalage";
+            }
+
             $stmt = $this->db->prepare($query);
+            if ($statut !== null) {
+                $stmt->bindValue(':statut', $statut, \PDO::PARAM_STR);
+            }
+            if ($limite !== null) {
+                $stmt->bindValue(':limite', $limite, \PDO::PARAM_INT);
+                $stmt->bindValue(':decalage', $decalage, \PDO::PARAM_INT);
+            }
             $stmt->execute();
+
             return $stmt->fetchAll(\PDO::FETCH_ASSOC);
         }
 

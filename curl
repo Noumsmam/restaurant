@@ -6,7 +6,7 @@ curl -i -X POST "http://localhost:8000/api/v1/commandes" \
     "lignes": [
       {
         "idPlat": 1,
-        "quantite": -2,
+        "quantite": 2,
         "prixUnitaire": 15000
       },
       {
