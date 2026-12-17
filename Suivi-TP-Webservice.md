@@ -209,8 +209,8 @@ Question : citez une proposition de l'IA que vous avez dû corriger, et explique
 
 | Membre | Parties principalement réalisées | Parties relues ou testées pour l'autre |
 |--------|----------------------------------|----------------------------------------|
-| | | |
-| | | |
+| 4015 | partie 2/3 | |
+| 3904 | | partie 4/5/6/7 |
 
 ---
 
