@@ -14,7 +14,7 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion des plats | Resto</title>
-    <link rel="stylesheet" href="/css/topbar.css">
+    <link rel="stylesheet" href="/css/sidebar.css">
     <link rel="stylesheet" href="/css/commande.css">
     <style>
         .plate-actions {
@@ -69,7 +69,7 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
     </style>
 </head>
 <body>
-    <?php include __DIR__ . '/partials/topbar.php'; ?>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
     <main class="page">
         <header class="page-header">
             <div>

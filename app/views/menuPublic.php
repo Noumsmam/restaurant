@@ -13,19 +13,11 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu | Resto</title>
-    <link rel="stylesheet" href="/css/topbar.css">
+    <link rel="stylesheet" href="/css/sidebar.css">
     <link rel="stylesheet" href="/css/commande.css">
 </head>
 <body>
-    <header class="topbar">
-        <a class="topbar-brand" href="/menu" aria-label="Resto, menu">
-            <span class="topbar-logo" aria-hidden="true">R</span>
-            <span>Resto</span>
-        </a>
-        <div class="topbar-account">
-            <a class="topbar-logout" href="/login">Se connecter</a>
-        </div>
-    </header>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <main class="page">
         <header class="page-header">

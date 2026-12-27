@@ -7,11 +7,11 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modifier la commande #<?= $escape($idCommande) ?></title>
-    <link rel="stylesheet" href="/css/topbar.css">
+    <link rel="stylesheet" href="/css/sidebar.css">
     <link rel="stylesheet" href="/css/commande.css">
 </head>
 <body>
-    <?php include __DIR__ . '/partials/topbar.php'; ?>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
     <main class="page">
         <header class="page-header">
             <div>

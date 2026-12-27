@@ -15,11 +15,11 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tableau de bord | Resto</title>
-    <link rel="stylesheet" href="/css/topbar.css">
+    <link rel="stylesheet" href="/css/sidebar.css">
     <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
-    <?php include __DIR__ . '/partials/topbar.php'; ?>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
     <main class="dashboard-page">
         <header class="dashboard-header">
             <div>
@@ -27,15 +27,6 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
                 <h1>Tableau de bord</h1>
                 <p class="dashboard-subtitle">Suivez l’activité de votre restaurant sur une période.</p>
                 <p class="eyebrow">Vue d’ensemble · <?= $escape($periode) ?></p>
-            </div>
-            <div class="dashboard-actions">
-                <a class="button button-primary" href="/commande">+ Nouvelle commande</a>
-                <?php if (($user['id_role'] ?? null) === 1): ?>
-                    <a class="button button-secondary" href="/plat">Gérer les plats</a>
-                    <a class="button button-secondary" href="/corbeille">Corbeille</a>
-                    <a class="button button-secondary" href="/historique-actions-sensibles">Historique des actions</a>
-                    <a class="button button-secondary" href="/historique-changements-commandes">Historique des commandes</a>
-                <?php endif; ?>
             </div>
         </header>
 

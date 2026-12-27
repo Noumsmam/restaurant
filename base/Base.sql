@@ -71,6 +71,34 @@ CREATE TABLE password_reset (
     expiration_date TEXT NOT NULL
 );
 
+CREATE TABLE ingredient (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL,
+    unite TEXT NOT NULL,
+    alerte_stock INTEGER NOT NULL
+);
+
+CREATE TABLE stock (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_ingredient INTEGER NOT NULL,
+    quantite REAL NOT NULL,
+    date TEXT NOT NULL,
+    montant REAL NOT NULL,
+    FOREIGN KEY (id_ingredient) REFERENCES ingredient(id)
+);
+
+INSERT INTO ingredient (libelle, unite, alerte_stock) VALUES
+('Jus de fruits', 'Litre', 10),
+('Eau minérale', 'Litre', 20),
+('Boisson gazeuse', 'Litre', 15),
+('Bière', 'Litre', 5),
+('Whisky', 'Litre', 2),
+('Vin', 'Litre', 3),
+('Œufs', 'Pièce', 30),
+('Farine', 'Kg', 10),
+('Sucre', 'Kg', 10),
+('Beurre', 'Kg', 5);
+
 INSERT INTO categorie (libelle, id_mere) VALUES
 ('Boisson',NULL),
 ('Plats',NULL),

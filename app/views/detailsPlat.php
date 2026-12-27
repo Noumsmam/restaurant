@@ -9,14 +9,12 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $plat ? $escape($plat['libelle']) . ' | Détails du plat' : 'Plat introuvable' ?> | Resto</title>
-    <link rel="stylesheet" href="/css/topbar.css">
+    <link rel="stylesheet" href="/css/sidebar.css">
     <link rel="stylesheet" href="/css/commande.css">
     <link rel="stylesheet" href="/css/profil.css">
 </head>
 <body>
-    <?php if (isset($_SESSION['user'])): ?>
-        <?php include __DIR__ . '/partials/topbar.php'; ?>
-    <?php endif; ?>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
     <main class="page">
         <header class="page-header">
             <div>
