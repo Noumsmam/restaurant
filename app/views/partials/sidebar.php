@@ -12,6 +12,7 @@ if ($sidebarIsAdmin) {
     $sidebarLinks = array_merge($sidebarLinks, [
         ['/dashboard', 'T', 'Tableau de bord'],
         ['/plat', 'D', 'Gérer les plats'],
+        ['/stock', 'S', 'Stock'],
         ['/corbeille', 'C', 'Corbeille'],
         ['/historique-actions-sensibles', 'A', 'Historique des actions'],
         ['/historique-changements-commandes', 'H', 'Historique des commandes'],

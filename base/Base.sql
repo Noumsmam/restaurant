@@ -83,7 +83,7 @@ CREATE TABLE stock (
     id_ingredient INTEGER NOT NULL,
     quantite REAL NOT NULL,
     date TEXT NOT NULL,
-    montant REAL NOT NULL,
+    montant REAL,
     FOREIGN KEY (id_ingredient) REFERENCES ingredient(id)
 );
 
@@ -98,6 +98,18 @@ INSERT INTO ingredient (libelle, unite, alerte_stock) VALUES
 ('Farine', 'Kg', 10),
 ('Sucre', 'Kg', 10),
 ('Beurre', 'Kg', 5);
+
+INSERT INTO stock (id_ingredient, quantite, date, montant) VALUES
+((SELECT id FROM ingredient WHERE libelle = 'Jus de fruits'), 50, '2024-01-01', 100000),
+((SELECT id FROM ingredient WHERE libelle = 'Eau minérale'), 100, '2024-01-01', 50000),
+((SELECT id FROM ingredient WHERE libelle = 'Boisson gazeuse'), 80, '2024-01-01', 80000),
+((SELECT id FROM ingredient WHERE libelle = 'Bière'), 30, '2024-01-01', 60000),
+((SELECT id FROM ingredient WHERE libelle = 'Whisky'), 10, '2024-01-01', 200000),
+((SELECT id FROM ingredient WHERE libelle = 'Vin'), 15, '2024-01-01', 150000),
+((SELECT id FROM ingredient WHERE libelle = 'Œufs'), 200, '2024-01-01', 40000),
+((SELECT id FROM ingredient WHERE libelle = 'Farine'), 20, '2024-01-01', 30000),
+((SELECT id FROM ingredient WHERE libelle = 'Sucre'), 25, '2024-01-01', 25000),
+((SELECT id FROM ingredient WHERE libelle = 'Beurre'), 10, '2024-01-01', 50000);
 
 INSERT INTO categorie (libelle, id_mere) VALUES
 ('Boisson',NULL),

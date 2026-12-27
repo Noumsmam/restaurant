@@ -9,6 +9,8 @@ use app\controllers\CommandeControlleur;
 use app\controllers\CorbeilleControlleur;
 use app\controllers\UtilisateurControlleur;
 use app\controllers\PlatControlleur;
+use app\controllers\StockControlleur;
+use app\controllers\IngredientApiControlleur;
 
 /** 
  * @var Router $router 
@@ -55,6 +57,10 @@ $router->group('', function(Router $router) use ($app) {
 		$router->post('/commande/restaurer/@idCommande', [CorbeilleControlleur::class, 'restaurerCommande']);
 		$router->post('/plat/restaurer/@id', [CorbeilleControlleur::class, 'restaurerPlat']);
 		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
+		$router->get('/stock/charger', [StockControlleur::class, 'charger']);
+		$router->get('/stock', [StockControlleur::class, 'index']);
+		$router->post('/stock/store', [StockControlleur::class, 'store']);
+		$router->get('/api/ingredients/@id/unite', [IngredientApiControlleur::class, 'getUnite']);
 		$router->get('/historique-actions-sensibles', [HomeControlleur::class, 'historiqueActionsSensibles']);
 		$router->get('/historique-changements-commandes', [HomeControlleur::class, 'historiqueChangementsCommandes']);
 		$router->get('/plat', [PlatControlleur::class, 'getPlats']);
