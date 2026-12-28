@@ -220,10 +220,16 @@ class CommandeControlleur {
         }
 
         $commandeModel = new CommandeModel();
-        $paiementEffectue = $commandeModel->payerCommande(
-            (int) $idCommande,
-            (int) $_SESSION['user']['id']
-        );
+        try {
+            $paiementEffectue = $commandeModel->payerCommande(
+                (int) $idCommande,
+                (int) $_SESSION['user']['id']
+            );
+        } catch (\DomainException $exception) {
+            Flight::redirect('/home?paiement=recette_manquante');
+            return;
+        }
+
         Flight::redirect($paiementEffectue ? '/home?paiement=success' : '/home?paiement=indisponible');
     }
 }

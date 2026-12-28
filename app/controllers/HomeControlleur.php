@@ -40,6 +40,10 @@ class HomeControlleur {
         };
         $dateDebutValidee = $parseDate($dateDebut);
         $dateFinValidee = $parseDate($dateFin);
+        $clotureJournee = ($_GET['cloture'] ?? '') === '1';
+        $chiffreAffairesCloture = $clotureJournee
+            ? $commandeModel->getPaidRevenueForDate($today)
+            : 0.0;
         $erreurDate = null;
         $liste = [];
         $stats = ['nombreCommandes' => 0, 'chiffreAffaires' => 0.0];
@@ -82,6 +86,9 @@ class HomeControlleur {
             'page' => $page,
             'nombrePages' => $nombrePages,
             'user' => $user,
+            'clotureJournee' => $clotureJournee,
+            'chiffreAffairesCloture' => $chiffreAffairesCloture,
+            'dateCloture' => $today,
         ]);
     }
 

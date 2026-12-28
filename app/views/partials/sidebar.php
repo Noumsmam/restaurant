@@ -13,6 +13,7 @@ if ($sidebarIsAdmin) {
         ['/dashboard', 'T', 'Tableau de bord'],
         ['/plat', 'D', 'Gérer les plats'],
         ['/stock', 'S', 'Stock'],
+        ['/historique-mouvements-stock', 'M', 'Mouvements de stock'],
         ['/corbeille', 'C', 'Corbeille'],
         ['/historique-actions-sensibles', 'A', 'Historique des actions'],
         ['/historique-changements-commandes', 'H', 'Historique des commandes'],

@@ -90,10 +90,12 @@ class StockModel
     public function quantiteStock(): array
     {
         $stmt = $this->db->prepare(
-            'SELECT ingredient.libelle ,SUM(quantite) AS total_quantite, ingredient.unite
-             FROM stock
-             JOIN ingredient ON ingredient.id = stock.id_ingredient
-             GROUP BY stock.id_ingredient'
+            'SELECT ingredient.libelle, COALESCE(SUM(stock.quantite), 0) AS total_quantite,
+                    ingredient.unite, ingredient.alerte_stock
+             FROM ingredient
+             LEFT JOIN stock ON stock.id_ingredient = ingredient.id
+             GROUP BY ingredient.id, ingredient.libelle, ingredient.unite, ingredient.alerte_stock
+             ORDER BY ingredient.libelle'
         );
         $stmt->execute();
         $result = $stmt->fetchAll(\PDO::FETCH_ASSOC);

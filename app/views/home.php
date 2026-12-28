@@ -30,6 +30,8 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
 
         <?php if (($_GET['paiement'] ?? '') === 'success'): ?>
             <p class="notice success" role="status">La commande a été marquée comme payée.</p>
+        <?php elseif (($_GET['paiement'] ?? '') === 'recette_manquante'): ?>
+            <p class="notice error" role="alert">Paiement impossible : la recette d’au moins un plat de la commande n’est pas configurée.</p>
         <?php elseif (($_GET['paiement'] ?? '') === 'indisponible'): ?>
             <p class="notice error" role="alert">Cette commande n’existe pas ou n’est plus en attente.</p>
         <?php endif; ?>

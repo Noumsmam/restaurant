@@ -18,13 +18,16 @@
             </div>
         </header>
 
-        <section class="panel" aria-labelledby="stock-title">
+        <section class="panel" aria-labelledby="stock-title" data-pagination-container>
             <div class="section-heading">
                 <div>
                     <h2 id="stock-title">Ingrédients en stock</h2>
-                    <p>Exemple de stock — ces données sont statiques.</p>
+                    <p>Les quantités tiennent compte des approvisionnements et des commandes payées.</p>
                 </div>
-                <a class="button-link" href="/stock/charger">Charger le stock</a>
+                <div class="page-actions">
+                    <a class="button-link button-link-secondary" href="/historique-mouvements-stock">Historique des mouvements</a>
+                    <a class="button-link" href="/stock/charger">Charger le stock</a>
+                </div>
             </div>
 
             <div class="table-wrap">
@@ -36,10 +39,16 @@
                             <th scope="col">Unité</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody data-pagination-list>
                         <?php foreach ($stocks as $stock): ?>
-                            <tr>
-                                <th scope="row"><?= htmlspecialchars($stock['libelle']) ?></th>
+                            <?php $stockAlerte = (float) $stock['total_quantite'] <= (float) $stock['alerte_stock']; ?>
+                            <tr class="<?= $stockAlerte ? 'stock-alert' : '' ?>" data-pagination-item>
+                                <th scope="row">
+                                    <?= htmlspecialchars($stock['libelle']) ?>
+                                    <?php if ($stockAlerte): ?>
+                                        <span class="stock-alert-label">— Stock bas</span>
+                                    <?php endif; ?>
+                                </th>
                                 <td><?= htmlspecialchars($stock['total_quantite']) ?></td>
                                 <td><?= htmlspecialchars($stock['unite']) ?></td>
                             </tr>
@@ -47,7 +56,11 @@
                     </tbody>
                 </table>
             </div>
+            <?php if ($stocks !== []): ?>
+                <nav class="pagination" data-pagination-controls aria-label="Pagination des stocks"></nav>
+            <?php endif; ?>
         </section>
     </main>
+    <script src="/js/table-pagination.js" defer></script>
 </body>
 </html>

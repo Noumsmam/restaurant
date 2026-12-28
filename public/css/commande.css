@@ -320,6 +320,25 @@ tbody th {
     font-weight: 600;
 }
 
+.stock-alert {
+    color: #b91c1c;
+}
+
+.stock-alert-label {
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.stock-movement-entry {
+    color: #047857;
+    font-weight: 600;
+}
+
+.stock-movement-exit {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
 .plate-description {
     display: block;
     margin-top: 4px;

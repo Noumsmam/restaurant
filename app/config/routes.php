@@ -59,6 +59,7 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/dashboard', [HomeControlleur::class, 'dashboard']);
 		$router->get('/stock/charger', [StockControlleur::class, 'charger']);
 		$router->get('/stock', [StockControlleur::class, 'index']);
+		$router->get('/historique-mouvements-stock', [StockControlleur::class, 'historiqueMouvements']);
 		$router->post('/stock/store', [StockControlleur::class, 'store']);
 		$router->get('/api/ingredients/@id/unite', [IngredientApiControlleur::class, 'getUnite']);
 		$router->get('/historique-actions-sensibles', [HomeControlleur::class, 'historiqueActionsSensibles']);

@@ -112,6 +112,27 @@
             ];
         }
 
+        public function getPaidRevenueForDate(string $date): float {
+            $query = "SELECT COALESCE(SUM(ligne_commande.quantite * ligne_commande.prix_unitaire), 0)
+                      FROM commande
+                      JOIN ligne_commande ON ligne_commande.id_commande = commande.id
+                      WHERE commande.delete_at IS NULL
+                        AND EXISTS (
+                            SELECT 1
+                            FROM histo_changement_commande
+                            JOIN status_commande
+                              ON status_commande.id = histo_changement_commande.id_status
+                            WHERE histo_changement_commande.id_commande = commande.id
+                              AND status_commande.libelle = 'Payée'
+                              AND date(histo_changement_commande.date_changement) = :date
+                        )";
+            $stmt = $this->db->prepare($query);
+            $stmt->bindValue(':date', $date, \PDO::PARAM_STR);
+            $stmt->execute();
+
+            return (float) $stmt->fetchColumn();
+        }
+
         public function createCommande(int $idTable, array $lignes, int $idUser): int {
             if ($lignes === []) {
                 throw new \InvalidArgumentException('Une commande doit contenir au moins un plat.');
@@ -397,6 +418,50 @@
                 if ($updateStmt->rowCount() !== 1) {
                     $this->db->rollBack();
                     return false;
+                }
+
+                $missingRecipeStmt = $this->db->prepare(
+                    "SELECT COUNT(*)
+                     FROM ligne_commande AS ligne
+                     WHERE ligne.id_commande = :id
+                       AND NOT EXISTS (
+                           SELECT 1
+                           FROM ingredient_plats
+                           WHERE ingredient_plats.id_plat = ligne.id_plat
+                       )"
+                );
+                $missingRecipeStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $missingRecipeStmt->execute();
+
+                if ((int) $missingRecipeStmt->fetchColumn() > 0) {
+                    throw new \DomainException('La recette d’un ou plusieurs plats de la commande est incomplète.');
+                }
+
+                $ingredientsStmt = $this->db->prepare(
+                    "SELECT ingredient_plats.id_ingredient,
+                            SUM(ingredient_plats.quantite * ligne_commande.quantite) AS quantite
+                     FROM ligne_commande
+                     JOIN ingredient_plats ON ingredient_plats.id_plat = ligne_commande.id_plat
+                     WHERE ligne_commande.id_commande = :id
+                     GROUP BY ingredient_plats.id_ingredient"
+                );
+                $ingredientsStmt->bindValue(':id', $idCommande, \PDO::PARAM_INT);
+                $ingredientsStmt->execute();
+                $ingredients = $ingredientsStmt->fetchAll(\PDO::FETCH_ASSOC);
+
+                if ($ingredients === []) {
+                    throw new \DomainException('La commande ne contient aucun plat associé à une recette.');
+                }
+
+                $stockStmt = $this->db->prepare(
+                    'INSERT INTO stock (id_ingredient, quantite, "date", montant)
+                     VALUES (:id_ingredient, :quantite, datetime(\'now\', \'localtime\'), NULL)'
+                );
+
+                foreach ($ingredients as $ingredient) {
+                    $stockStmt->bindValue(':id_ingredient', (int) $ingredient['id_ingredient'], \PDO::PARAM_INT);
+                    $stockStmt->bindValue(':quantite', -(float) $ingredient['quantite']);
+                    $stockStmt->execute();
                 }
 
                 if (!$this->ajouterHistoriqueChangementCommande($idCommande, $idUser, (int) $idStatus)) {

@@ -174,10 +174,23 @@ h1 {
     font-size: 0.9rem;
 }
 
+.date-filter-actions {
+    margin-top: 16px;
+}
+
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+    margin-bottom: 24px;
+}
+
+.closing-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 0;
+}
+
+.day-closing-panel {
     margin-bottom: 24px;
 }
 

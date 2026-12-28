@@ -25,6 +25,14 @@ class StockControlleur
         Flight::render('stock', ['stocks' => $stocks]);
     }
 
+    public function historiqueMouvements(): void
+    {
+        $stockModel = new StockModel();
+        Flight::render('historiqueMouvementsStock', [
+            'mouvements' => $stockModel->getAllStocks(),
+        ]);
+    }
+
     public function charger(): void
     {
         $ingredientModel = new IngredientModel();

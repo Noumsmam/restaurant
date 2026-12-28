@@ -2,6 +2,8 @@
 $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $nombreCommandes = (int) ($stats['nombreCommandes'] ?? 0);
 $chiffreAffaires = (float) ($stats['chiffreAffaires'] ?? 0);
+$chiffreAffairesCloture = (float) ($chiffreAffairesCloture ?? 0);
+$montantParTiers = round(($chiffreAffairesCloture / 3) / 5) * 5;
 $periode = $dateDebut === $dateFin ? $dateDebut : $dateDebut . ' au ' . $dateFin;
 $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_build_query([
     'date_debut' => $dateDebut,
@@ -46,6 +48,9 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
             <?php if ($erreurDate !== null): ?>
                 <p class="date-filter-error" role="alert"><?= $escape($erreurDate) ?></p>
             <?php endif; ?>
+            <div class="date-filter-actions">
+                <a class="button button-primary" href="/dashboard?cloture=1">Clôturer la journée</a>
+            </div>
         </section>
 
         <section class="summary-grid" aria-label="Indicateurs de la période">
@@ -69,6 +74,34 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
                 <p class="summary-caption">Commande<?= $nombreCommandes === 1 ? '' : 's' ?> enregistrée<?= $nombreCommandes === 1 ? '' : 's' ?> sur cette période</p>
             </article>
         </section>
+
+        <?php if ($clotureJournee): ?>
+            <section class="orders-panel day-closing-panel" aria-labelledby="day-closing-title">
+                <div class="orders-heading">
+                    <div>
+                        <p class="eyebrow">Clôture du <?= $escape($dateCloture) ?></p>
+                        <h2 id="day-closing-title">Répartition du chiffre d’affaires encaissé</h2>
+                    </div>
+                    <span class="orders-count">
+                        Chiffre d’affaires payé : <?= number_format($chiffreAffairesCloture, 0, ',', ' ') ?> Ar
+                    </span>
+                </div>
+                <div class="summary-grid closing-summary-grid">
+                    <article class="summary-card">
+                        <p class="summary-label">Bénéfice (1/3)</p>
+                        <p class="summary-value"><?= number_format($montantParTiers, 0, ',', ' ') ?> <span>Ar</span></p>
+                    </article>
+                    <article class="summary-card">
+                        <p class="summary-label">Charges fixes (1/3)</p>
+                        <p class="summary-value"><?= number_format($montantParTiers, 0, ',', ' ') ?> <span>Ar</span></p>
+                    </article>
+                    <article class="summary-card">
+                        <p class="summary-label">Approvisionnement (1/3)</p>
+                        <p class="summary-value"><?= number_format($montantParTiers, 0, ',', ' ') ?> <span>Ar</span></p>
+                    </article>
+                </div>
+            </section>
+        <?php endif; ?>
 
         <section class="orders-panel" aria-labelledby="orders-title">
             <div class="orders-heading">
