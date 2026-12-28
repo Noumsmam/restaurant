@@ -30,6 +30,15 @@
                 </div>
             </div>
 
+            <?php if ($stocks !== []): ?>
+                <div class="panel order-settings" aria-label="Recherche dans le stock">
+                    <div class="field">
+                        <label for="recherche-stock">Rechercher un ingrédient</label>
+                        <input type="search" id="recherche-stock" placeholder="Nom de l’ingrédient">
+                    </div>
+                </div>
+            <?php endif; ?>
+
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -42,7 +51,8 @@
                     <tbody data-pagination-list>
                         <?php foreach ($stocks as $stock): ?>
                             <?php $stockAlerte = (float) $stock['total_quantite'] <= (float) $stock['alerte_stock']; ?>
-                            <tr class="<?= $stockAlerte ? 'stock-alert' : '' ?>" data-pagination-item>
+                            <tr class="<?= $stockAlerte ? 'stock-alert' : '' ?>" data-pagination-item
+                                data-search="<?= htmlspecialchars($stock['libelle'], ENT_QUOTES, 'UTF-8') ?>">
                                 <th scope="row">
                                     <?= htmlspecialchars($stock['libelle']) ?>
                                     <?php if ($stockAlerte): ?>
@@ -55,12 +65,13 @@
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+                <p class="empty-state" id="stock-empty-state" hidden>Aucun ingrédient ne correspond à votre recherche.</p>
             </div>
             <?php if ($stocks !== []): ?>
                 <nav class="pagination" data-pagination-controls aria-label="Pagination des stocks"></nav>
             <?php endif; ?>
         </section>
     </main>
-    <script src="/js/table-pagination.js" defer></script>
+    <script src="/js/stock.js" defer></script>
 </body>
 </html>
