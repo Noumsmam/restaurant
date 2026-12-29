@@ -4,6 +4,12 @@ $libelle = $libelle ?? '';
 $description = $description ?? '';
 $categorieSelectionnee = (string) ($categorieSelectionnee ?? '');
 $prix = $prix ?? '';
+$values = $values ?? [];
+$libelle = $values['libelle'] ?? $libelle;
+$description = $values['description'] ?? $description;
+$categorieSelectionnee = (string) ($values['id_categorie'] ?? $categorieSelectionnee);
+$prix = $values['prix'] ?? $prix;
+$ingredientValues = $values['ingredients'] ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -80,7 +86,55 @@ $prix = $prix ?? '';
                         required
                     >
                 </div>
+
+                <fieldset class="field">
+                    <legend>Ingrédients du plat</legend>
+                    <div id="ingredients-plat" aria-live="polite"></div>
+                </fieldset>
             </section>
+
+            <template id="ingredient-row-template">
+                <div class="ingredient-row">
+                    <div class="field">
+                        <label data-label="ingredient">Ingrédient</label>
+                        <select data-name="id_ingredient" required>
+                            <option value="">Choisir un ingrédient</option>
+                            <?php foreach ($ingredients as $ingredient): ?>
+                                <option
+                                    value="<?= $escape($ingredient['id']) ?>"
+                                >
+                                    <?= $escape($ingredient['libelle']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label data-label="quantite">Quantité <span data-unite aria-live="polite"></span></label>
+                        <input data-name="quantite" type="number" min="0.001" step="any" required>
+                        <span class="field-error" data-unit-error role="alert" hidden></span>
+                    </div>
+                    <div class="ingredient-row-actions">
+                        <button
+                            type="button"
+                            class="ingredient-add-button"
+                            data-action="add"
+                            aria-label="Ajouter un ingrédient"
+                            title="Ajouter un ingrédient"
+                        >+</button>
+                        <button
+                            type="button"
+                            class="ingredient-remove-button"
+                            data-action="remove"
+                            aria-label="Retirer cet ingrédient"
+                            title="Retirer cet ingrédient"
+                        >−</button>
+                    </div>
+                </div>
+            </template>
+            <script type="application/json" id="ingredients-initiaux"><?= json_encode(
+                $ingredientValues,
+                JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+            ) ?></script>
 
             <footer class="order-footer">
                 <a class="back-link" href="/plat">Annuler</a>
@@ -88,5 +142,6 @@ $prix = $prix ?? '';
             </footer>
         </form>
     </main>
+    <script src="/js/creer-plat.js" defer></script>
 </body>
 </html>

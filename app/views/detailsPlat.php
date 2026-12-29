@@ -55,6 +55,19 @@ session_start();
                         <dt>Prix</dt>
                         <dd><?= number_format((float) $plat['prix'], 0, ',', ' ') ?> Ar</dd>
                     </div>
+                    <div>
+                        <dt>Ingrédients</dt>
+                        <dd>
+                            <?php if (!empty($ingredients)): ?>
+                                <ul>
+                                    <?php foreach ($ingredients as $ingredient): ?>
+                                        <li><?= $escape($ingredient['libelle']) ?> - <?= $escape($ingredient['quantite']) ?> <?= $escape($ingredient['unite']) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php else: ?>
+                                Aucun ingrédient associé à ce plat.
+                            <?php endif; ?>
+                        </dd>
                 </dl>
             </section>
         <?php endif; ?>

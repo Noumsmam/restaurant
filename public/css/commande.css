@@ -217,6 +217,39 @@ label {
     min-width: 0;
 }
 
+.ingredient-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(90px, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.ingredient-row .field label {
+    margin-bottom: 4px;
+}
+
+.ingredient-row select,
+.ingredient-row input {
+    min-height: 36px;
+    padding: 6px 8px;
+}
+
+.ingredient-row-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.ingredient-add-button,
+.ingredient-remove-button {
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
 .field-error {
     display: block;
     margin-top: 6px;
@@ -502,5 +535,23 @@ button:hover {
 
     .order-footer button {
         width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .ingredient-row {
+        grid-template-columns: minmax(0, 1.3fr) minmax(70px, 0.9fr) auto;
+        gap: 5px;
+    }
+
+    .ingredient-row-actions {
+        gap: 3px;
+    }
+
+    .ingredient-add-button,
+    .ingredient-remove-button {
+        width: 30px;
+        min-width: 30px;
+        min-height: 34px;
     }
 }
