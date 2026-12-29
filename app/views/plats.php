@@ -73,7 +73,7 @@ asort($categoriesFiltre, SORT_NATURAL | SORT_FLAG_CASE);
     <main class="page">
         <header class="page-header">
             <div>
-                <a class="back-link" href="javascript:history.back()">← Retour</a>
+                <!-- <a class="back-link" href="javascript:history.back()">← Retour</a> -->
                 <h1>Gestion des plats</h1>
                 <p>Consultez et gérez les plats du restaurant.</p>
             </div>

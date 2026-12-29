@@ -15,7 +15,7 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
     <main class="page">
         <header class="page-header">
             <div>
-                <a class="back-link" href="/home">← Retour aux commandes</a>
+                <!-- <a class="back-link" href="/home">← Retour aux commandes</a> -->
                 <h1>Corbeille</h1>
                 <p>Les commandes et plats supprimés peuvent être restaurés ici.</p>
             </div>

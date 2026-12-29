@@ -504,6 +504,7 @@
                       LEFT JOIN resto_table ON resto_table.id = commande.id_table
                       JOIN utilisateur ON utilisateur.id = histo.id_user
                       JOIN status_commande ON status_commande.id = histo.id_status
+                      WHERE commande.delete_at IS NULL
                       ORDER BY histo.date_changement DESC, histo.id DESC
                       LIMIT :limit OFFSET :offset";
             $stmt = $this->db->prepare($query);

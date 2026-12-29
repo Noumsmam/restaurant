@@ -18,8 +18,7 @@ $paginationUrl = static fn(int $targetPage): string => '/historique-actions-sens
     <main class="dashboard-page">
         <header class="dashboard-header">
             <div>
-                <a class="back-link" href="/dashboard">← Retour au tableau de bord</a>
-                <p class="eyebrow">Administration</p>
+                <!-- <a class="back-link" href="/dashboard">← Retour au tableau de bord</a> -->
                 <h1>Historique des actions sensibles</h1>
                 <p class="dashboard-subtitle">Connexions et suppressions effectuées dans l’application.</p>
             </div>

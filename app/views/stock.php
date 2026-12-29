@@ -12,7 +12,7 @@
     <main class="page">
         <header class="page-header">
             <div>
-                <a class="back-link" href="/dashboard">← Retour au tableau de bord</a>
+                <!-- <a class="back-link" href="/dashboard">← Retour au tableau de bord</a> -->
                 <h1>Stock</h1>
                 <p>Consultez les quantités d’ingrédients disponibles.</p>
             </div>

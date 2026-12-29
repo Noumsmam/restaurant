@@ -18,8 +18,8 @@ $paginationUrl = static fn(int $targetPage): string => '/historique-changements-
     <main class="dashboard-page">
         <header class="dashboard-header">
             <div>
-                <a class="back-link" href="/dashboard">← Retour au tableau de bord</a>
-                <p class="eyebrow">Administration</p>
+                <!-- <a class="back-link" href="/dashboard">← Retour au tableau de bord</a>
+                <p class="eyebrow">Administration</p> -->
                 <h1>Historique des changements de commande</h1>
                 <p class="dashboard-subtitle">Consultez les changements de statut, leur date et l’utilisateur associé.</p>
             </div>
@@ -54,7 +54,7 @@ $paginationUrl = static fn(int $targetPage): string => '/historique-changements-
                         <tbody>
                             <?php foreach ($changements as $changement): ?>
                                 <tr>
-                                    <th scope="row">#<?= $escape($changement['id_commande']) ?></th>
+                                    <th scope="row"><a href="/commande/<?= $escape($changement['id_commande']) ?>">#<?= $escape($changement['id_commande']) ?></a></th>
                                     <td><?= $escape($changement['table_libelle']) ?></td>
                                     <td><span class="status-badge"><?= $escape($changement['statut']) ?></span></td>
                                     <td><?= $escape($changement['prenom'] . ' ' . $changement['nom']) ?></td>

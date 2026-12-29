@@ -6,14 +6,13 @@ $sidebarPath = is_string($sidebarPath) ? $sidebarPath : '/';
 $sidebarIsAdmin = (int) ($sidebarUser['id_role'] ?? 0) === 1;
 $sidebarLinks = $sidebarUser === null
     ? [['/', 'M', 'Menu']]
-    : [['/home', 'C', 'Commandes'], ['/commande', '+', 'Créer une commande'], ['/profil', 'P', 'Mon profil']];
+    : [['/home', 'C', 'Commandes'], ['/profil', 'P', 'Mon profil']];
 
 if ($sidebarIsAdmin) {
     $sidebarLinks = array_merge($sidebarLinks, [
         ['/dashboard', 'T', 'Tableau de bord'],
         ['/plat', 'D', 'Gérer les plats'],
         ['/stock', 'S', 'Stock'],
-        ['/historique-mouvements-stock', 'M', 'Mouvements de stock'],
         ['/corbeille', 'C', 'Corbeille'],
         ['/historique-actions-sensibles', 'A', 'Historique des actions'],
         ['/historique-changements-commandes', 'H', 'Historique des commandes'],

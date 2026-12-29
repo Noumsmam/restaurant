@@ -22,7 +22,7 @@ foreach ($lignes as $ligne) {
     <main class="page">
         <header class="page-header">
             <div>
-                <a class="back-link" href="/home">← Retour aux commandes</a>
+                <a class="back-link" href="javascript:history.back()">← Retour</a>
                 <h1>Détails de la commande</h1>
             </div>
             <?php if ($commande !== null): ?>

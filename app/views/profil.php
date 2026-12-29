@@ -17,7 +17,7 @@ $initiales = strtoupper(substr((string) ($user['prenom'] ?? ''), 0, 1) . substr(
     <main class="page">
         <header class="page-header">
             <div>
-                <a class="back-link" href="/home">← Retour à l’accueil</a>
+                <!-- <a class="back-link" href="/home">← Retour à l’accueil</a> -->
                 <h1>Mon profil</h1>
                 <p>Consultez les informations de votre compte.</p>
             </div>

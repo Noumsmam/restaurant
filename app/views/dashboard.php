@@ -25,7 +25,7 @@ $paginationUrl = static fn(int $targetPage): string => '/dashboard?' . http_buil
     <main class="dashboard-page">
         <header class="dashboard-header">
             <div>
-                <a class="back-link" href="/home">← Retour à l’accueil</a>
+                <!-- <a class="back-link" href="/home">← Retour à l’accueil</a> -->
                 <h1>Tableau de bord</h1>
                 <p class="dashboard-subtitle">Suivez l’activité de votre restaurant sur une période.</p>
                 <p class="eyebrow">Vue d’ensemble · <?= $escape($periode) ?></p>
